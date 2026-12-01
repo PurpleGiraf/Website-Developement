@@ -1,10 +1,23 @@
 // Password gate for the whole site (Vercel Routing Middleware, runs before every request).
 // The client proposal at /proposals/AWIW/1/ stays open so the link sent to AWIW keeps working;
-// everything else (the draft agency site, templates, other proposal versions) asks for the password.
-// Only a SHA-256 hash of the password is stored here. To change the password, replace PASSWORD_HASH with
-// sha256('pg-site-gate:v1:' + newPassword) in hex; everyone will then need to sign in again.
+// everything else (the draft agency site, templates, other proposal versions, the Duco proposal at
+// /proposals/DUCO/) asks for the password. Add a proposal to PUBLIC when its link is ready to send.
+//
+// Environment variables (set these in Vercel, Project Settings, Environment Variables):
+//   SITE_GATE_SECRET         Required in production. Signs the sign-in cookie (HMAC-SHA256).
+//                            Any long random string, for example `openssl rand -hex 32`.
+//                            Without it the middleware falls back to a secret generated per
+//                            instance: the gate still holds, but people sign in again more often.
+//   SITE_GATE_PASSWORD_HASH  Optional. sha256('pg-site-gate:v1:' + password) in hex, which lets the
+//                            password be rotated without a deploy. Falls back to the value below.
+//
+// The cookie holds a signed expiry, not the password hash, so knowing the hash (which is in this
+// file and in the repository) is no longer enough to get in.
 
-const PASSWORD_HASH = '7974bb4feeae3916a73696bf45d410b5e23b71a40e8616f3e05522c134fc67df';
+const env = (typeof process !== 'undefined' && process.env) || {};
+const PASSWORD_HASH = env.SITE_GATE_PASSWORD_HASH || '7974bb4feeae3916a73696bf45d410b5e23b71a40e8616f3e05522c134fc67df';
+// Falls back to a random secret so a missing variable can never make the cookie forgeable.
+const SECRET = env.SITE_GATE_SECRET || crypto.randomUUID() + crypto.randomUUID();
 const COOKIE = 'pg_site_gate';
 const LOGIN_PATH = '/__site-login';
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
@@ -17,9 +30,37 @@ export const config = { matcher: '/:path*' };
 // Same as next() from @vercel/functions: let the request continue to the static file.
 const next = () => new Response(null, { headers: { 'x-middleware-next': '1' } });
 
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+
 async function sha256(text) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  return hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+}
+
+// Signed session cookie: "v2.<expiry seconds>.<hmac>", so it cannot be forged from anything in this file.
+async function sign(payload) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return hex(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('pg-site-gate:v2:' + payload)));
+}
+
+// Compares two strings in constant time, so a wrong value cannot be guessed byte by byte.
+function sameString(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function makeCookieValue() {
+  const expiry = String(Math.floor(Date.now() / 1000) + MAX_AGE);
+  return 'v2.' + expiry + '.' + (await sign(expiry));
+}
+
+async function cookieIsValid(value) {
+  const parts = String(value || '').split('.');
+  if (parts.length !== 3 || parts[0] !== 'v2') return false;
+  const expiry = Number(parts[1]);
+  if (!Number.isFinite(expiry) || expiry * 1000 < Date.now()) return false;
+  return sameString(parts[2], await sign(parts[1]));
 }
 
 function readCookie(request, name) {
@@ -83,12 +124,12 @@ export default async function middleware(request) {
       password = String(form.get('password') || '');
       nextPath = safePath(String(form.get('next') || '/'));
     } catch (e) { /* treat as a wrong password */ }
-    if ((await sha256('pg-site-gate:v1:' + password)) === PASSWORD_HASH) {
+    if (sameString(await sha256('pg-site-gate:v1:' + password), PASSWORD_HASH)) {
       return new Response(null, {
         status: 303,
         headers: {
           location: nextPath,
-          'set-cookie': `${COOKIE}=${PASSWORD_HASH}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
+          'set-cookie': `${COOKIE}=${await makeCookieValue()}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
           'cache-control': 'no-store',
         },
       });
@@ -96,7 +137,7 @@ export default async function middleware(request) {
     return loginPage(nextPath, true);
   }
 
-  if (readCookie(request, COOKIE) === PASSWORD_HASH) {
+  if (await cookieIsValid(readCookie(request, COOKIE))) {
     if (path === LOGIN_PATH) return new Response(null, { status: 303, headers: { location: '/' } });
     return next();
   }

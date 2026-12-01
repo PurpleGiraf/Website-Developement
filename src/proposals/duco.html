@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<!--
+  Duco website proposal (PG-WEB-2026-002), built from pack/DUCO-PROPOSAL-BRIEF.md and Alice
+  Fulton-Sherriff's structure email of 30 November 2026.
+
+  Self-contained page, served raw at /proposals/DUCO/ by src/pages/proposals/DUCO/index.astro.
+  Assets live in /public/proposals/DUCO/ (fonts, images, PDF builder).
+
+  Before this link goes to Duco:
+    1. Resolve every item in CONFIG.confirm below, then set CONFIG.reviewMode = false.
+       reviewMode shows the internal review banner and the amber [CONFIRM] chips. Duco must not see them.
+    2. Drop Duco's real logo files into /public/proposals/DUCO/img/ (duco-wordmark.svg, duco-icon.svg)
+       and set CONFIG.ducoLogo. Until then the page draws a typographic stand-in.
+    3. Add Lynda's signature image as /public/proposals/DUCO/img/lynda-signature.png and set
+       CONFIG.signature. It is deliberately not committed while the repository is public.
+    4. Add /^\/proposals\/DUCO(\/.*)?$/ to PUBLIC in middleware.js so Duco can open it without the
+       site password.
+-->
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Duco &middot; Website proposal &middot; Purple Giraffe</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Nordique Pro';src:url('/proposals/DUCO/fonts/NordiquePro-Light.otf') format('opentype');font-weight:300;font-display:swap}
+@font-face{font-family:'Nordique Pro';src:url('/proposals/DUCO/fonts/NordiquePro-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Nordique Pro';src:url('/proposals/DUCO/fonts/NordiquePro-Semibold.otf') format('opentype');font-weight:600;font-display:swap}
+@font-face{font-family:'Nordique Pro';src:url('/proposals/DUCO/fonts/NordiquePro-Bold.otf') format('opentype');font-weight:700;font-display:swap}
+
+:root{
+  /* Purple Giraffe: the proposal itself */
+  --pg-ink:#2E1A47; --pg-purple:#6B4E91; --pg-text:#3D3449; --pg-muted:#5E5470; --pg-muted-2:#6E6380;
+  --pg-soft-1:#F8F5FA; --pg-soft-2:#F6F4F8; --pg-soft-3:#F3F0F7; --pg-line:#ECEAF0; --pg-line-2:#E4E0EA;
+  --pg-success:#1F7A55; --pg-warn:#A8650C; --pg-blush:#F4B6C8;
+  /* Duco: only where we picture Duco's new website */
+  --duco-navy:#131136; --duco-blue:#0057A4; --duco-grey:#CDCCCA; --duco-electric:#3018F4;
+  --duco-lilac:#B296FC; --duco-mid:#3B6CB1; --duco-mid-2:#6986C0; --duco-pale:#C6CDE7; --duco-pale-2:#E8E7E5;
+  --rail:300px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#fff;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--pg-text);font-family:'Nordique Pro',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--pg-ink);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--pg-purple)}
+button,input,select{font-family:inherit;font-size:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--pg-purple);outline-offset:3px}
+::selection{background:#FCDBD5;color:var(--pg-ink)}
+h1,h2,h3,h4{color:var(--pg-ink);margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+p{margin:0 0 1em}
+.skip{position:absolute;left:-9999px;top:0;background:var(--pg-ink);color:#fff;padding:12px 18px;border-radius:0 0 12px 0;z-index:200}
+.skip:focus{left:0;color:#fff}
+
+/* ---------- layout ---------- */
+#main{margin-left:0}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+@media (min-width:1100px){#main{margin-left:var(--rail)}.wrap{width:min(980px,100% - 72px)}}
+section{padding:clamp(56px,8vw,112px) 0;border-top:1px solid rgba(46,26,71,.06)}
+.soft{background:var(--pg-soft-1)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pg-purple);margin:0 0 18px}
+.display{font-size:clamp(32px,4.6vw,60px);font-weight:600;line-height:1;letter-spacing:-.02em}
+.display .alt{color:var(--pg-purple);display:block}
+.lead{font-size:clamp(18px,2vw,22px);color:var(--pg-muted);max-width:62ch;line-height:1.5}
+.intro{max-width:70ch;color:var(--pg-muted)}
+.card{background:#fff;border:1px solid rgba(46,26,71,.08);border-radius:18px;padding:24px}
+.soft .card{background:#fff}
+.grid{display:grid;gap:18px}
+@media (min-width:720px){.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:980px){.g4{grid-template-columns:repeat(4,1fr)}}
+.num{font-family:'Nordique Pro',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--pg-purple)}
+.small{font-size:14px;color:var(--pg-muted-2);line-height:1.5}
+.tiny{font-size:12.5px;color:var(--pg-muted-2);line-height:1.5}
+ul.ticks{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+ul.ticks li{position:relative;padding-left:26px;font-size:15.5px;color:var(--pg-text);line-height:1.5}
+ul.ticks li::before{content:'';position:absolute;left:4px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--pg-purple);opacity:.5}
+.pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--pg-ink);background:var(--pg-ink);color:#fff;border-radius:999px;padding:13px 22px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:#3d2660;color:#fff}
+.btn.ghost{background:transparent;color:var(--pg-ink)}
+.btn.ghost:hover{background:rgba(46,26,71,.06);color:var(--pg-ink)}
+.btn.sm{padding:9px 16px;font-size:13.5px}
+[data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+[data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}[data-reveal]{opacity:1;transform:none}}
+
+/* ---------- review banner ---------- */
+#review{background:#fffaf0;border-bottom:1px solid #f0d9a8;color:#6b4a06;font-size:14px;padding:14px 0;margin-left:0}
+@media (min-width:1100px){#review{margin-left:var(--rail)}}
+#review .wrap{display:grid;gap:10px}
+#review b{color:#5a3d04}
+#review ol{margin:0;padding-left:20px;display:grid;gap:4px;columns:2;column-gap:28px}
+@media (max-width:860px){#review ol{columns:1}}
+.confirm{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--pg-warn);background:rgba(168,101,12,.1);border:1px solid rgba(168,101,12,.25);border-radius:6px;padding:2px 6px;vertical-align:middle;margin-left:6px;white-space:nowrap}
+.hide{display:none!important}
+
+/* ---------- contents rail ---------- */
+#rail{display:none}
+@media (min-width:1100px){
+  #rail{display:flex;position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:40;background:#fff;border-right:1px solid var(--pg-line);flex-direction:column;gap:20px;padding:26px 20px 22px;overflow-y:auto}
+}
+#rail .logo img{height:58px;width:auto}
+.prep{display:grid;gap:7px;padding:0 10px}
+.prep span{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--pg-muted-2)}
+.wordmark{font-weight:600;letter-spacing:-.02em;color:var(--duco-navy);line-height:1}
+.prep .wordmark{font-size:30px}
+.progress{display:grid;gap:6px;padding:0 10px}
+.progress .row{display:flex;justify-content:space-between;font-size:12px;color:var(--pg-muted-2)}
+.bar{height:3px;border-radius:3px;background:var(--pg-line);overflow:hidden}
+.bar i{display:block;height:3px;border-radius:3px;background:var(--pg-purple);width:0;transition:width .2s linear}
+#railNav{display:grid;gap:2px}
+#railNav a{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--pg-muted);font-size:14.5px;font-weight:600;transition:background .25s,color .25s}
+#railNav a:hover{background:var(--pg-soft-2)}
+#railNav a.on{background:rgba(46,26,71,.09);color:var(--pg-ink)}
+#railNav a i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-style:normal;font-weight:600;background:var(--pg-line);color:var(--pg-ink);flex:none}
+#railNav a.on i{background:var(--pg-ink);color:#fff}
+.rail-foot{margin-top:auto;display:grid;gap:8px;padding:0 6px}
+.rail-foot .tiny{padding:0 4px}
+
+/* ---------- mobile bar and drawer ---------- */
+#topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--pg-line);display:flex;align-items:center;gap:12px;padding:10px 16px}
+@media (min-width:1100px){#topbar{display:none}}
+#topbar img{height:34px;width:auto}
+#topbar .sp{flex:1}
+#drawer{position:fixed;inset:0;z-index:90;background:rgba(46,26,71,.4);display:none}
+#drawer.on{display:block}
+#drawer .panel{position:absolute;left:0;top:0;bottom:0;width:min(320px,88vw);background:#fff;padding:20px 18px;overflow-y:auto;display:grid;gap:16px;align-content:start;animation:slideIn .25s ease}
+@keyframes slideIn{from{transform:translateX(-100%)}to{transform:none}}
+#drawer .panel a.item{display:flex;align-items:center;gap:11px;padding:10px;border-radius:12px;text-decoration:none;color:var(--pg-text);font-weight:600;font-size:15px}
+#drawer .panel a.item i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-style:normal;background:var(--pg-line);color:var(--pg-ink);flex:none}
+.xbtn{border:1px solid var(--pg-line-2);background:#fff;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;color:var(--pg-ink);font-size:18px;line-height:1}
+
+/* ---------- sticky actions ---------- */
+#sticky{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;gap:10px;flex-direction:column;align-items:flex-end}
+@media (max-width:620px){#sticky{right:12px;bottom:12px;left:12px;flex-direction:row}#sticky .btn{flex:1;justify-content:center}}
+#sticky .btn{box-shadow:0 18px 40px -22px rgba(46,26,71,.6)}
+
+/* ---------- command palette ---------- */
+#palette{position:fixed;inset:0;z-index:100;background:rgba(46,26,71,.35);display:none;padding:12vh 16px 16px}
+#palette.on{display:block}
+#palette .box{width:min(560px,100%);margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 40px 90px -40px rgba(46,26,71,.6);overflow:hidden}
+#palette input{width:100%;border:0;border-bottom:1px solid var(--pg-line);padding:16px 18px;outline:none;color:var(--pg-ink)}
+#palette ul{list-style:none;margin:0;padding:6px;max-height:50vh;overflow-y:auto}
+#palette li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:15px}
+#palette li.sel{background:rgba(107,78,145,.12)}
+#palette li span.n{font-size:11px;color:var(--pg-muted-2);width:22px}
+
+/* ---------- cover ---------- */
+#top{min-height:100svh;display:flex;align-items:center;padding:clamp(40px,7vw,80px) 0;border-top:0}
+.coverbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:clamp(28px,5vw,56px)}
+.coverbar .meta{font-size:12px;color:var(--pg-muted-2);letter-spacing:.04em}
+.cover-grid{display:grid;gap:clamp(28px,4vw,48px)}
+@media (min-width:980px){.cover-grid{grid-template-columns:1.05fr .95fr;align-items:center}}
+.metarow{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--pg-line);padding-top:18px;margin-top:28px}
+.metarow div span{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--pg-muted-2);margin-bottom:4px}
+.metarow div b{font-weight:600;color:var(--pg-ink);font-size:15px}
+
+/* homepage illustration in Duco's colours */
+.mock{border-radius:20px;overflow:hidden;border:1px solid rgba(19,17,54,.14);box-shadow:0 40px 80px -50px rgba(19,17,54,.55);background:#fff}
+.mock .chrome{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--duco-pale-2);border-bottom:1px solid rgba(19,17,54,.08)}
+.mock .chrome i{width:9px;height:9px;border-radius:50%;background:#bdbcc0;display:block}
+.mock .chrome b{margin-left:8px;font-size:11px;font-weight:400;color:#6B6871}
+.mock .nav{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#fff;border-bottom:1px solid rgba(19,17,54,.07);font-size:11px;color:var(--duco-navy)}
+.mock .nav .wordmark{font-size:19px}
+.mock .nav span{opacity:.75}
+.mock .nav .cta{margin-left:auto;background:var(--duco-blue);color:#fff;border-radius:999px;padding:5px 11px;opacity:1}
+.mock .hero{padding:26px 18px 28px;background:linear-gradient(160deg,var(--duco-navy) 0%,#232045 45%,#35324D 100%);color:#fff}
+.mock .hero h4{color:#fff;font-size:clamp(17px,2.2vw,22px);line-height:1.15;margin:0 0 8px;max-width:22ch}
+.mock .hero p{color:#CFCEDA;font-size:12.5px;margin:0;max-width:34ch;line-height:1.45}
+.mock .glow{width:54px;height:54px;border-radius:14px;margin:0 0 16px;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,var(--duco-electric),#1b1550 70%);box-shadow:0 0 34px rgba(48,24,244,.55);color:#fff;font-weight:600;font-size:21px;letter-spacing:-.02em}
+.mock .band{display:grid;gap:8px;padding:16px;background:#fff}
+.mock .band .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.mock .band .tiles i{height:34px;border-radius:8px;background:var(--duco-pale);display:block}
+.mock .band .tiles i:nth-child(2){background:#D9DEEE}
+.mock .band .tiles i:nth-child(3){background:#E6E9F4}
+.mock .band .tiles i:nth-child(4){background:#EFF1F8}
+.mock .sect{padding:14px 16px 18px;background:#F4F6FB}
+.mock .sect b{font-size:11px;color:var(--duco-navy);letter-spacing:.08em;text-transform:uppercase}
+.mock .sect .rows{display:grid;gap:6px;margin-top:8px}
+.mock .sect .rows i{height:9px;border-radius:4px;background:#DCE1EF;display:block}
+.mock .sect .rows i:nth-child(2){width:84%}
+.mock .sect .rows i:nth-child(3){width:62%}
+.mockcap{font-size:12px;color:var(--pg-muted-2);margin-top:10px;text-align:center}
+
+/* ---------- thank you ---------- */
+.thanks-grid{display:grid;gap:28px}
+@media (min-width:860px){.thanks-grid{grid-template-columns:.42fr .58fr;gap:48px}}
+.sig{margin-top:22px}
+.sig .written{font-family:'Nordique Pro',cursive;font-size:30px;color:var(--pg-ink);font-weight:300;letter-spacing:.01em;transform:rotate(-3deg);display:inline-block}
+.sig b{display:block;margin-top:10px;color:var(--pg-ink);font-size:15px}
+.sig span{display:block;color:var(--pg-muted-2);font-size:13.5px}
+
+/* ---------- objective / different ---------- */
+.objcard{display:grid;gap:9px;align-content:start}
+.objcard .num{font-size:12px}
+.objcard h3{font-size:19px}
+.objcard p{margin:0;font-size:15.5px;color:var(--pg-muted);line-height:1.5}
+.diff{display:grid;gap:20px}
+@media (min-width:860px){.diff{grid-template-columns:repeat(2,1fr)}}
+.diff .card h3{font-size:22px;margin-bottom:10px}
+.terms3{display:grid;gap:14px;margin-top:22px}
+@media (min-width:720px){.terms3{grid-template-columns:repeat(3,1fr)}}
+.terms3 .t{border:1px solid rgba(46,26,71,.08);border-radius:16px;padding:18px;background:#fff}
+.terms3 .t b{display:block;font-size:26px;color:var(--pg-ink);letter-spacing:-.02em}
+.terms3 .t u{display:block;text-decoration:none;font-size:13px;font-weight:600;color:var(--pg-purple);margin:4px 0 8px}
+
+/* ---------- recommendation ---------- */
+.rec{display:grid;gap:26px}
+@media (min-width:980px){.rec{grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}}
+.reccard{border:1.5px solid rgba(107,78,145,.55);border-radius:20px;padding:26px;background:#fff;display:grid;gap:12px;align-content:start}
+.reccard .pill{background:rgba(107,78,145,.12);color:var(--pg-purple)}
+.reccard h3{font-size:34px}
+.reccard .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.reccard .was{color:var(--pg-muted-2);text-decoration:line-through;font-size:17px}
+.reccard .now{font-size:40px;font-weight:600;color:var(--pg-ink);letter-spacing:-.02em;line-height:1}
+
+/* ---------- sitemap ---------- */
+.menu-preview{border:1px solid rgba(46,26,71,.08);border-radius:18px;background:#fff;padding:20px;margin:26px 0 30px}
+.menu-preview .mrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.menu-preview .mrow .pill{background:var(--pg-soft-3);color:var(--pg-ink);text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;padding:7px 12px}
+.menu-preview .cols{display:grid;gap:18px;margin-top:18px}
+@media (min-width:760px){.menu-preview .cols{grid-template-columns:repeat(2,1fr)}}
+.menu-preview .cols h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--pg-purple);margin-bottom:10px}
+.menu-preview ol{margin:0;padding-left:22px;display:grid;gap:6px;font-size:15px;color:var(--pg-text)}
+.pages{display:grid;gap:14px}
+@media (min-width:720px){.pages{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1020px){.pages{grid-template-columns:repeat(3,1fr)}}
+.page{border:1px solid rgba(46,26,71,.08);border-radius:16px;padding:18px;background:#fff;display:grid;gap:8px;align-content:start}
+.page .ph{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.page h3{font-size:17px}
+.page code{font-size:12px;color:var(--pg-muted-2);word-break:break-all}
+.page ul{margin:4px 0 0;padding-left:18px;display:grid;gap:5px;font-size:14px;color:var(--pg-text);line-height:1.45}
+.page .why{font-size:13px;color:var(--pg-purple);border-top:1px solid var(--pg-line);padding-top:9px;margin-top:2px;line-height:1.45}
+
+/* ---------- process ---------- */
+.stages{display:grid;gap:16px}
+.stage{border:1px solid rgba(46,26,71,.08);border-radius:18px;background:#fff;padding:22px;display:grid;gap:14px}
+@media (min-width:900px){.stage{grid-template-columns:200px 1fr 210px;gap:24px;align-items:start}}
+.stage h3{font-size:20px}
+.stage .when{font-size:13px;color:var(--pg-muted-2);margin-top:4px}
+.stage .from{font-size:13.5px;color:var(--pg-muted);border-top:1px solid var(--pg-line);padding-top:10px}
+.stage .inv{background:var(--pg-soft-3);border-radius:14px;padding:14px}
+.stage .inv span{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--pg-muted-2)}
+.stage .inv b{font-size:24px;color:var(--pg-ink);letter-spacing:-.02em}
+details.scope{margin-top:20px;border:1px solid rgba(46,26,71,.08);border-radius:16px;background:#fff;padding:0 20px}
+details.scope summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;color:var(--pg-ink);display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.scope summary::-webkit-details-marker{display:none}
+details.scope summary span{color:var(--pg-purple);font-size:22px;line-height:1;transition:transform .2s}
+details.scope[open] summary span{transform:rotate(45deg)}
+details.scope .body{padding:0 0 20px;display:grid;gap:20px}
+@media (min-width:860px){details.scope .body{grid-template-columns:repeat(2,1fr)}}
+details.scope h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--pg-purple);margin-bottom:10px}
+
+/* ---------- why PG ---------- */
+.people{display:grid;gap:16px;margin-top:22px}
+@media (min-width:820px){.people{grid-template-columns:repeat(2,1fr)}}
+.person{display:grid;grid-template-columns:72px 1fr;gap:16px;border:1px solid rgba(46,26,71,.08);border-radius:16px;padding:18px;background:#fff}
+.person .av{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--pg-soft-3);display:grid;place-items:center;color:var(--pg-purple);font-weight:600;font-size:22px}
+.person b{display:block;color:var(--pg-ink);font-size:16px}
+.person u{display:block;text-decoration:none;color:var(--pg-purple);font-size:13px;font-weight:600;margin:2px 0 7px}
+.person p{margin:0;font-size:14px;color:var(--pg-muted);line-height:1.5}
+.wider{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.wider span{font-size:13px;background:#fff;border:1px solid var(--pg-line-2);border-radius:999px;padding:6px 12px;color:var(--pg-text)}
+.quotes{display:grid;gap:14px;margin-top:22px}
+@media (min-width:820px){.quotes{grid-template-columns:repeat(3,1fr)}}
+.quote{border:1px solid rgba(46,26,71,.08);border-radius:16px;padding:20px;background:#fff}
+.quote p{font-size:16px;color:var(--pg-ink);line-height:1.45;margin:0 0 10px}
+.quote cite{font-style:normal;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--pg-muted-2)}
+.hl{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hl a{font-size:13.5px;font-weight:600;background:#fff;border:1px solid var(--pg-line-2);border-radius:999px;padding:8px 14px;text-decoration:none}
+
+/* ---------- redirects ---------- */
+.redirects{border:1px solid rgba(46,26,71,.08);border-radius:18px;background:#fff;overflow:hidden;margin-top:26px}
+.redirects .rh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--pg-line);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--pg-muted-2)}
+.redirects .rh b{background:var(--pg-ink);color:#fff;border-radius:8px;padding:3px 8px;font-size:11px;letter-spacing:.06em}
+.redirects .r{display:grid;grid-template-columns:1fr;gap:4px;padding:13px 18px;border-top:1px solid var(--pg-line)}
+@media (min-width:720px){.redirects .r{grid-template-columns:1fr 1fr;gap:16px;align-items:center}}
+.redirects .r:first-of-type{border-top:0}
+.redirects code{font-size:13.5px;color:var(--pg-ink);word-break:break-all}
+.redirects .to{font-size:13.5px;color:var(--pg-purple)}
+
+/* ---------- investment builder ---------- */
+.inv-grid{display:grid;gap:26px}
+@media (min-width:1040px){.inv-grid{grid-template-columns:1fr 330px;gap:34px;align-items:start}}
+.step{margin-bottom:30px}
+.step>header{display:flex;gap:12px;align-items:baseline;margin-bottom:12px}
+.step>header b{font-size:13px;color:var(--pg-purple);letter-spacing:.08em}
+.step>header h3{font-size:22px}
+.step>header span{font-size:13px;color:var(--pg-muted-2)}
+.opt{width:100%;text-align:left;border:1px solid rgba(46,26,71,.12);background:#fff;border-radius:16px;padding:18px;cursor:pointer;display:grid;gap:8px;transition:border-color .2s,background .2s}
+.opt:hover{border-color:rgba(46,26,71,.3)}
+.opt[aria-pressed=true]{border:2px solid var(--pg-ink);background:var(--pg-soft-3)}
+.opt .oh{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.opt .oh b{font-size:17px;color:var(--pg-ink)}
+.opt .oh .p{font-weight:600;color:var(--pg-ink)}
+.opt .oh .p i{font-style:normal;font-weight:400;font-size:12.5px;color:var(--pg-muted-2)}
+.opt p{margin:0;font-size:14.5px;color:var(--pg-muted);line-height:1.5}
+.opt .state{font-size:12.5px;font-weight:600;color:var(--pg-ink)}
+.opt .rec{background:rgba(31,122,85,.12);color:var(--pg-success)}
+.optlist{display:grid;gap:12px}
+.incl{margin:2px 0 0}
+.incl summary{cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:var(--pg-purple)}
+.incl summary::-webkit-details-marker{display:none}
+.incl ul{margin:10px 0 0}
+.addon{border:1px solid rgba(46,26,71,.1);border-radius:16px;background:#fff;padding:16px 18px;display:grid;gap:10px}
+.addon .ah{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.addon .ah b{font-size:16px;color:var(--pg-ink)}
+.addon .ah .p{margin-left:auto;font-size:13.5px;color:var(--pg-muted-2);white-space:nowrap}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--pg-line-2);border-radius:999px;overflow:hidden}
+.qty button{border:0;background:#fff;width:36px;height:34px;cursor:pointer;color:var(--pg-ink);font-size:17px}
+.qty button:hover{background:var(--pg-soft-2)}
+.qty span{min-width:30px;text-align:center;font-weight:600;font-size:14px}
+.tog{border:1px solid var(--pg-ink);background:#fff;color:var(--pg-ink);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:600;cursor:pointer}
+.tog[aria-pressed=true]{background:var(--pg-ink);color:#fff}
+.summary{position:sticky;top:18px;border:1px solid rgba(46,26,71,.1);border-radius:20px;background:#fff;box-shadow:0 30px 70px -45px rgba(46,26,71,.5);overflow:hidden}
+.summary .sh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--pg-ink);color:#fff;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+.summary .sh i{font-style:normal;background:rgba(255,255,255,.18);border-radius:6px;padding:2px 7px;font-size:10.5px}
+.summary .sb{padding:16px 18px;display:grid;gap:12px}
+.summary .line{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.summary .line span{color:var(--pg-muted)}
+.summary .line b{color:var(--pg-ink);white-space:nowrap}
+.summary .big{display:block;border-top:1px solid var(--pg-line);padding-top:12px}
+.summary .big span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--pg-muted-2)}
+.summary .big b{font-size:32px;color:var(--pg-ink);letter-spacing:-.02em;line-height:1.1;display:block}
+.summary .big em{font-style:normal;font-size:12.5px;color:var(--pg-muted-2)}
+.summary .sched{background:var(--pg-soft-2);padding:14px 18px;display:grid;gap:7px}
+.summary .sched h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--pg-muted-2);margin-bottom:2px}
+.summary .sched .line{font-size:13.5px}
+.notes{font-size:12.5px;color:var(--pg-muted-2);line-height:1.5;margin-top:16px}
+
+/* ---------- terms ---------- */
+.tiles{display:grid;gap:14px}
+@media (min-width:720px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1020px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{border:1px solid rgba(46,26,71,.08);border-radius:16px;padding:18px;background:#fff}
+.tile b{display:block;color:var(--pg-ink);font-size:15px;margin-bottom:6px}
+.tile p{margin:0;font-size:14px;color:var(--pg-muted);line-height:1.5}
+
+/* ---------- accept ---------- */
+.accept-grid{display:grid;gap:26px}
+@media (min-width:980px){.accept-grid{grid-template-columns:1fr 1fr;gap:40px;align-items:start}}
+.steps{display:grid;gap:14px;margin:0 0 24px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:16px;color:var(--pg-text)}
+.steps li i{width:34px;height:34px;border-radius:50%;background:var(--pg-ink);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:14px}
+form .f{display:grid;gap:6px;margin-bottom:14px}
+form label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pg-muted-2)}
+form input[type=text],form input[type=email]{border:1px solid var(--pg-line-2);border-radius:12px;padding:12px 14px;color:var(--pg-ink);background:#fff}
+form input:focus{border-color:var(--pg-ink);outline:none;box-shadow:0 0 0 3px rgba(46,26,71,.1)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--pg-text);margin:6px 0 16px}
+.agree input{width:19px;height:19px;margin-top:2px;accent-color:var(--pg-ink)}
+.formbtns{display:flex;gap:10px;flex-wrap:wrap}
+.btn[disabled]{background:rgba(46,26,71,.08);border-color:transparent;color:var(--pg-muted-2);cursor:not-allowed}
+.msg{font-size:14px;border-radius:12px;padding:12px 14px;margin-top:14px}
+.msg.ok{background:rgba(31,122,85,.1);color:var(--pg-success)}
+.msg.bad{background:rgba(168,101,12,.1);color:var(--pg-warn)}
+.youre{border:1px solid rgba(46,26,71,.1);border-radius:18px;background:#fff;padding:20px;display:grid;gap:10px}
+.youre h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--pg-muted-2)}
+.signoff{font-size:clamp(30px,5vw,56px);font-weight:600;letter-spacing:-.02em;line-height:1;color:var(--pg-ink);margin-top:clamp(36px,6vw,64px)}
+.signoff span{color:var(--pg-purple)}
+
+/* ---------- disclaimer and footer ---------- */
+#disclaimer{padding-top:0}
+.fine{display:grid;gap:22px}
+@media (min-width:860px){.fine{grid-template-columns:repeat(2,1fr);gap:28px}}
+.fine h4{font-size:15px;margin-bottom:10px}
+.fine ul{margin:0;padding-left:20px;display:grid;gap:7px;font-size:14px;color:var(--pg-muted);line-height:1.5}
+.pgfoot{background:var(--pg-ink);color:#fff;padding:clamp(34px,5vw,56px) 0 28px;margin-top:clamp(40px,6vw,72px)}
+.pgfoot a{color:#fff}
+.pgfoot .cols{display:grid;gap:22px}
+@media (min-width:760px){.pgfoot .cols{grid-template-columns:repeat(4,1fr)}}
+.pgfoot h5{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#C9BDDA;margin:0 0 8px}
+.pgfoot p{margin:0;font-size:14px;color:#E6DFEE;line-height:1.6}
+.pgfoot .bar{border-top:1px solid rgba(255,255,255,.18);margin-top:26px;padding-top:16px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#BDAFD1}
+@media print{#rail,#sticky,#topbar,#palette,#drawer,#review{display:none!important}#main{margin-left:0}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to the proposal</a>
+
+<!-- Internal review banner. Hidden automatically when CONFIG.reviewMode is false. -->
+<div id="review" class="hide"><div class="wrap">
+  <b>Internal review copy. Not for Duco yet.</b>
+  <div>Still to confirm before this link is sent:</div>
+  <ol id="reviewList"></ol>
+  <div class="tiny">Set <code>CONFIG.reviewMode = false</code> in this page to hide this banner and the amber [CONFIRM] chips.</div>
+</div></div>
+
+<aside id="rail" aria-label="Proposal contents">
+  <a class="logo" href="#top"><img src="/proposals/DUCO/img/pg-logo-purple.png" alt="Purple Giraffe" width="360" height="338"></a>
+  <div class="prep">
+    <span>Prepared for</span>
+    <!-- Replace with Duco's logo (Duco_Logo_TL_Blue.svg) once the files are off SharePoint. -->
+    <div class="wordmark" id="ducoMarkRail">Duco</div>
+  </div>
+  <div class="progress">
+    <div class="row"><span>Reading progress</span><span id="progLabel">0%</span></div>
+    <div class="bar"><i id="progBar"></i></div>
+  </div>
+  <nav id="railNav" aria-label="Sections"></nav>
+  <div class="rail-foot">
+    <a class="btn sm" href="#investment">See the investment</a>
+    <a class="btn sm ghost" href="#accept">Accept proposal</a>
+    <div class="tiny" id="railMeta"></div>
+  </div>
+</aside>
+
+<div id="topbar">
+  <button class="xbtn" id="drawerOpen" aria-label="Open contents" aria-expanded="false">&#9776;</button>
+  <img src="/proposals/DUCO/img/pg-logo-purple.png" alt="Purple Giraffe" width="360" height="338">
+  <span class="sp"></span>
+  <a class="btn sm" href="#investment">Investment</a>
+</div>
+
+<div id="drawer" hidden>
+  <div class="panel" role="dialog" aria-label="Proposal contents" aria-modal="true">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <strong style="color:var(--pg-ink)">Contents</strong>
+      <button class="xbtn" id="drawerClose" aria-label="Close contents">&times;</button>
+    </div>
+    <nav id="drawerNav" style="display:grid;gap:2px"></nav>
+    <a class="btn" href="#accept" data-close>Accept proposal</a>
+  </div>
+</div>
+
+<div id="palette" hidden>
+  <div class="box" role="dialog" aria-label="Jump to a section" aria-modal="true">
+    <input id="paletteQ" type="text" placeholder="Jump to a section" aria-label="Search sections" autocomplete="off">
+    <ul id="paletteList"></ul>
+  </div>
+</div>
+
+<div id="sticky">
+  <a class="btn" href="#investment">See the investment</a>
+  <a class="btn ghost" href="#accept" style="background:#fff">Accept proposal</a>
+</div>
+
+<main id="main">
+
+<!-- ====================== 1. COVER ====================== -->
+<header id="top" data-label="Cover">
+  <div class="wrap">
+    <div class="coverbar">
+      <div class="meta" id="coverMeta"></div>
+    </div>
+    <div class="cover-grid">
+      <div>
+        <p class="eyebrow">Website proposal</p>
+        <h1 class="display">A website that shows what<span class="alt">Duco&rsquo;s engineers know.</span></h1>
+        <p class="lead" style="margin-top:22px">A new website for Duco, planned by marketers and built by our in-house team, so IT leaders can find Duco&rsquo;s specialist expertise on Google and in AI search.</p>
+        <p style="max-width:62ch;color:var(--pg-muted);font-size:16.5px">Twenty-two pages on WordPress, organised around what Duco helps with and how Duco works with clients, with dedicated pages for Essential Eight, Endpoint Foundation and ServiceNow Domain Separation, and redirects so the pages people already find keep working. Launch in approximately 3 to 4 weeks of build time, once the proposal is signed and final copy and images are approved.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+          <a class="btn" href="#thanks">Read the proposal &darr;</a>
+          <a class="btn ghost" href="#investment">See the investment</a>
+        </div>
+        <div class="metarow" id="coverRow"></div>
+      </div>
+      <div>
+        <!-- Illustration only: the real design starts at stage 2. -->
+        <div class="mock" aria-hidden="true">
+          <div class="chrome"><i></i><i></i><i></i><b>duco.net.au</b></div>
+          <div class="nav"><span class="wordmark">Duco</span><span>Solutions</span><span>Industries</span><span>Insights</span><span>About</span><span class="cta">Contact</span></div>
+          <div class="hero">
+            <div class="glow">D</div>
+            <h4 id="mockHead">IT services in Adelaide, and across Australia.</h4>
+            <p id="mockSub">IT, cyber, cloud and ServiceNow. Built in Adelaide, delivered across Australia.</p>
+          </div>
+          <div class="band"><div class="tiles"><i></i><i></i><i></i><i></i></div></div>
+          <div class="sect"><b>Frequently asked questions</b><div class="rows"><i></i><i></i><i></i></div></div>
+        </div>
+        <p class="mockcap">Illustration of the look and feel: white-led, with Duco&rsquo;s blue and grey in the top fold and lighter blues marking each section.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ====================== 2. THANK YOU ====================== -->
+<section id="thanks" data-label="Thank you">
+  <div class="wrap thanks-grid">
+    <div>
+      <p class="eyebrow">Introduction</p>
+      <h2 class="display" style="font-size:clamp(30px,3.4vw,44px)">Thank you</h2>
+    </div>
+    <div>
+      <p style="font-size:18px;color:var(--pg-ink)">Thank you for the opportunity to provide this proposal for a new Duco website.</p>
+      <p>The following pages set out how we&rsquo;ll build it and our interpretation of our discussions about what Duco needs. We have provided some options for your consideration.</p>
+      <p>As your outsourced marketing team, we already know Duco well, from your marketing action plan through to your Essential Eight, Endpoint Foundation and ServiceNow content, and this website brings that work together in one place. Our goal is to support your business as if we are your internal marketing team, we simply don&rsquo;t sit in your office. &ldquo;When you win, we win.&rdquo;</p>
+      <div class="sig">
+        <!-- Lynda's signature image is kept out of the repository while it is public. Once it is
+             private, drop lynda-signature.png into /public/proposals/DUCO/img/ and set CONFIG.signature. -->
+        <div id="sigSlot"><span class="written">Lynda Schenk</span></div>
+        <b>Lynda Schenk</b>
+        <span>Head Giraffe, Purple Giraffe</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 3. OBJECTIVE ====================== -->
+<section id="objective" class="soft" data-label="What you'll get">
+  <div class="wrap">
+    <p class="eyebrow">Objective</p>
+    <h2 class="display">What the new website<span class="alt">will give Duco</span></h2>
+    <div class="grid g3" style="margin-top:38px">
+      <div class="card objcard" data-reveal><span class="num">01</span><h3>Clear paths for the people who buy from Duco</h3><p>Routes from the home page for IT managers, CIOs, ServiceNow platform owners and MSPs, organised by what Duco helps with and how Duco works with you.</p></div>
+      <div class="card objcard" data-reveal><span class="num">02</span><h3>A design that follows the Duco brand</h3><p>Light and white-led, with Duco&rsquo;s blue and grey in the hero, your current icons and your brand guidelines throughout, plus an animated Duco logo as an option.</p></div>
+      <div class="card objcard" data-reveal><span class="num">03</span><h3>Specialist expertise front and centre</h3><p>Dedicated pages for Essential Eight, Endpoint Foundation and ServiceNow Domain Separation, so buyers see depth, not a list of services.</p></div>
+      <div class="card objcard" data-reveal><span class="num">04</span><h3>Found on Google and in AI search</h3><p>Question-led page structure, schema and an Essential Eight content hub, set up for SEO, GEO and AEO from day one.</p></div>
+      <div class="card objcard" data-reveal><span class="num">05</span><h3>Proof that builds trust</h3><p>Client logos, partner logos, testimonials and case studies (named only with each client&rsquo;s permission), plus an FAQ on the home page.</p></div>
+      <div class="card objcard" data-reveal><span class="num">06</span><h3>Secure, accessible and easy to update</h3><p>Built to WCAG 2.2 AA on WordPress, with recorded training videos for your team and security updates on the care plan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 4. WHY OUR WEBSITES ARE DIFFERENT ====================== -->
+<section id="different" data-label="Why our websites are different">
+  <div class="wrap">
+    <p class="eyebrow">Why our websites are different</p>
+    <h2 class="display">A website built<span class="alt">with a marketing lens</span></h2>
+    <div class="diff" style="margin-top:38px">
+      <div class="card" data-reveal>
+        <p class="eyebrow" style="margin-bottom:10px">Built by marketers</p>
+        <h3>A marketing asset, not just a build</h3>
+        <p class="small" style="font-size:15.5px;color:var(--pg-muted)">Most websites are built by developers to a brief. Ours are planned and built by a team of marketing consultants, so your website works as a marketing asset from day one.</p>
+        <ul class="ticks">
+          <li>Planned around Duco&rsquo;s buyers and the actions you want them to take</li>
+          <li>Clear routes for IT leaders, platform owners and partners</li>
+          <li>Set up to support your LinkedIn, email, events and webinars</li>
+        </ul>
+      </div>
+      <div class="card" data-reveal>
+        <p class="eyebrow" style="margin-bottom:10px">Built by AI and digital specialists</p>
+        <h3>Found on Google and in AI search</h3>
+        <p class="small" style="font-size:15.5px;color:var(--pg-muted)">Our AI and digital team sets the website up for search from the start, including the AI tools more people now use to shortlist IT providers.</p>
+        <ul class="ticks">
+          <li>Page structure, meta titles and descriptions, and schema for SEO</li>
+          <li>Clear, well-structured answers for GEO and AEO</li>
+          <li>Performance: fast load times, mobile first, images compressed</li>
+          <li>Tracking from launch with GA4, Tag Manager and Search Console</li>
+        </ul>
+      </div>
+    </div>
+    <div class="terms3">
+      <div class="t"><b>SEO</b><u>Search engine optimisation</u><p class="small">Helping you rank in Google and Bing.</p></div>
+      <div class="t"><b>GEO</b><u>Generative engine optimisation</u><p class="small">Helping ChatGPT, Perplexity and Google AI Overviews understand, reference and recommend you.</p></div>
+      <div class="t"><b>AEO</b><u>Answer engine optimisation</u><p class="small">Structuring content to directly answer the questions IT leaders ask, like what the Essential Eight requires and where Intune fits.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 5. OUR RECOMMENDATION ====================== -->
+<section id="recommendation" class="soft" data-label="Our recommendation">
+  <div class="wrap">
+    <p class="eyebrow">Our recommendation</p>
+    <h2 class="display">Authority website,<span class="alt">template design, with Care</span></h2>
+    <div class="rec" style="margin-top:38px">
+      <div class="reccard" data-reveal>
+        <span class="pill" id="recPill">Recommended for Duco</span>
+        <h3>Authority</h3>
+        <p class="small" style="font-size:15px">22 pages &middot; WordPress &middot; template design</p>
+        <div class="price">
+          <span class="was" id="recWas">$7,950</span>
+          <span class="now" id="recNow">$6,500</span>
+        </div>
+        <p class="tiny" id="recPriceNote">one-off, ex GST. Includes the two pages above the Authority limit.</p>
+        <p class="small">Approximately 3 to 4 weeks of build time, once the proposal is signed and final copy and images are approved.</p>
+        <div class="line" style="border-top:1px solid var(--pg-line);padding-top:12px;display:flex;justify-content:space-between;font-size:14px"><span style="color:var(--pg-muted)">Care plan, from launch</span><b>$229/mth</b></div>
+        <a class="btn" href="#investment" style="margin-top:6px">See the investment &rarr;</a>
+      </div>
+      <div>
+        <p class="eyebrow">Why this fits Duco</p>
+        <div class="grid" style="gap:16px">
+          <div data-reveal><span class="num">01</span><h3 style="font-size:19px;margin:6px 0 6px">Authority fits the structure</h3><p class="small" style="font-size:15.5px">Duco&rsquo;s new menu has eight solution areas plus specialist pages, which needs more than Growth&rsquo;s 10 pages. Authority covers up to 20, and we&rsquo;ve included the two extra pages Duco needs (Our clients and Airia) in the price, with SEO and AI visibility set up and redirects included.</p></div>
+          <div data-reveal><span class="num">02</span><h3 style="font-size:19px;margin:6px 0 6px">Template design, because the Duco brand is already defined</h3><p class="small" style="font-size:15.5px">We style our framework to Duco&rsquo;s logo, colours, icons and guidelines. It&rsquo;s faster and keeps the budget on the specialist pages that win work.</p></div>
+          <div data-reveal><span class="num">03</span><h3 style="font-size:19px;margin:6px 0 6px">Care keeps it current</h3><p class="small" style="font-size:15.5px">Plugin, theme and security updates, backups, a monthly report and small changes each month. For a cyber security business, an unpatched website isn&rsquo;t an option.</p></div>
+          <div data-reveal><span class="num">04</span><h3 style="font-size:19px;margin:6px 0 6px">Your marketing package keeps it growing</h3><p class="small" style="font-size:15.5px">After launch, website content can come out of Duco&rsquo;s existing 20-hour monthly marketing package, starting with the Essential Eight articles (Intune, Maturity Level 2, Autopilot and LAPS). If you want more momentum, Ongoing Support adds dedicated website hours.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 6. YOUR NEW WEBSITE ====================== -->
+<section id="sitemap" data-label="Your new website">
+  <div class="wrap">
+    <p class="eyebrow">Your new website</p>
+    <h2 class="display">Twenty-two pages,<span class="alt">one clear structure</span></h2>
+    <p class="intro" style="margin-top:22px">The new site follows the structure we&rsquo;ve agreed with you: Solutions split into <em>What we help with</em> and <em>How we work with you</em>, then Industries, Testimonials, Insights, About Duco, Careers and Contact. Specialist pages sit under the service they belong to, and every insight and case study uses one article template.</p>
+
+    <div class="menu-preview">
+      <p class="eyebrow" style="margin-bottom:12px">Main menu</p>
+      <div class="mrow">
+        <span class="pill">Solutions</span><span class="pill">Industries</span><span class="pill">Testimonials</span><span class="pill">Insights</span><span class="pill">About Duco</span><span class="pill">Careers</span><span class="pill">Contact</span>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Solutions &middot; What we help with</h4>
+          <ol>
+            <li>Cyber security</li><li>Cloud, Azure and M365</li><li>ServiceNow</li><li>Data and AI</li>
+          </ol>
+        </div>
+        <div>
+          <h4>Solutions &middot; How we work with you</h4>
+          <ol start="5">
+            <li>Managed IT services</li><li>ICT professional services</li><li>Resource augmentation</li><li>Strategic advisory</li>
+          </ol>
+        </div>
+      </div>
+      <p class="tiny" style="margin:16px 0 0">Footer: LinkedIn, contact details and the privacy policy. Our clients sits outside the menu bar, linked from Testimonials, About Duco, the home page logo strip and the footer<span class="confirm">CONFIRM placement</span></p>
+    </div>
+
+    <div class="pages" id="pagesGrid"></div>
+
+    <div class="card" style="margin-top:26px" id="copyPanel"></div>
+  </div>
+</section>
+
+<!-- ====================== 7. HOW WE'LL BUILD IT ====================== -->
+<section id="process" class="soft" data-label="How we build">
+  <div class="wrap">
+    <p class="eyebrow">How we&rsquo;ll build it</p>
+    <h2 class="display">Four stages,<span class="alt">approximately 3 to 4 weeks</span></h2>
+    <p class="intro" style="margin-top:22px">Timing starts once we have signed agreement to proceed, final approved copy and images. Purple Giraffe will provide updates across the stages identified below. The timeline pauses while we wait on Duco&rsquo;s feedback or approvals.</p>
+    <p class="intro" id="timingNote" style="font-size:15px"></p>
+    <div class="stages" id="stages" style="margin-top:30px"></div>
+
+    <details class="scope">
+      <summary>See the full scope, phase by phase <span>+</span></summary>
+      <div class="body">
+        <div>
+          <h4>Strategy</h4>
+          <ul class="ticks">
+            <li>Planning around Duco&rsquo;s objectives, so the website works visually and in its content</li>
+            <li>User pathways and a sitemap that set the page structure, layout and flow of content</li>
+            <li>A dedicated project contact for the whole project</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Design</h4>
+          <ul class="ticks">
+            <li>Home page and internal page templates based on the agreed sitemap</li>
+            <li>Works on phone, tablet and computer</li>
+            <li>Duco branding and icons throughout, following your brand guidelines</li>
+            <li>Quick links to the main areas: What we help with, How we work with you, Insights and Contact</li>
+            <li>Duco&rsquo;s own photography, or licensed stock at cost if needed</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Development</h4>
+          <ul class="ticks">
+            <li>WordPress, so your team can update pages and insights through a simple login</li>
+            <li>On-page SEO: titles, meta descriptions, headings and schema</li>
+            <li>GEO and AEO: clear answers and structured content AI tools understand</li>
+            <li>GA4, Google Tag Manager and Search Console</li>
+            <li>Enquiry forms emailed to you and stored as a safeguard</li>
+            <li>LinkedIn in the footer, and click to call on mobile</li>
+            <li>Accessibility to WCAG 2.2 AA</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Deployment</h4>
+          <ul class="ticks">
+            <li>Copy placed on all pages</li>
+            <li>Built on staging and moved live on your approval</li>
+            <li>Tested on current Chrome, Safari, Edge and Firefox</li>
+            <li>Permanent redirects from your current addresses</li>
+            <li>Recorded training videos and 30 days of fixes</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ====================== 8. WHY PURPLE GIRAFFE ====================== -->
+<section id="why" data-label="Why Purple Giraffe">
+  <div class="wrap">
+    <p class="eyebrow">Why Purple Giraffe</p>
+    <h2 class="display">A website with a<span class="alt">marketing team behind it</span></h2>
+    <p class="intro" style="margin-top:22px">Purple Giraffe was founded in 2014 when marketing expert Lynda Schenk saw the growing need for outsourced marketing consultants. Now with offices in South Australia, Western Australia and Queensland, Purple Giraffe offers end-to-end outsourced marketing consulting services to our clients. We&rsquo;re strategically driven, and we adapt our offering to suit each client&rsquo;s needs, with their specific target market in mind.</p>
+    <img src="/proposals/DUCO/img/pg-team.jpg" alt="The Purple Giraffe team" style="border-radius:18px;margin:26px 0 8px" loading="lazy" width="1600" height="900">
+    <h3 style="font-size:22px;margin-top:26px">Your project team</h3>
+    <div class="people">
+      <div class="person">
+        <div class="av">AF</div>
+        <div>
+          <b>Alice Fulton-Sherriff</b><u>Marketing Consultant</u>
+          <p>Alice is a marketing professional with more than a decade of experience helping businesses grow their reach, across industries including tourism, hospitality, wine, finance, healthcare, construction and trades, and IT. She already works closely with Duco, and her expertise spans digital marketing, paid and organic social, content, events and business development, including SEO, AEO, and Google and Meta Ads.</p>
+        </div>
+      </div>
+      <div class="person">
+        <img class="av" src="/proposals/DUCO/img/suba.jpg" alt="Suba Thiyagarajah" width="144" height="144" loading="lazy">
+        <div>
+          <b>Suba Thiyagarajah</b><u>AI and Digital Solutions Consultant</u>
+          <p>Suba brings over eight years of experience across digital project management, operations and AI. He has built and scaled delivery teams across the UK, Sri Lanka and Australia, with depth in the health and medical sector. At Purple Giraffe, Suba leads the way on AI and digital solutions for both the team and our clients, turning complex challenges into simple, practical solutions, whether that is implementing AI, delivering website projects or improving systems.</p>
+        </div>
+      </div>
+    </div>
+    <p class="eyebrow" style="margin:30px 0 0">The wider team behind your project<span class="confirm">CONFIRM list is current</span></p>
+    <div class="wider" id="wider"></div>
+
+    <h3 style="font-size:22px;margin-top:38px">What our clients say</h3>
+    <div class="quotes">
+      <div class="quote"><p>&ldquo;They do everything to a very high quality. They get things done.&rdquo;</p><cite>Riverland Wine</cite></div>
+      <div class="quote"><p>&ldquo;I would thoroughly recommend Purple Giraffe. Their staff is experienced and they understand our brand.&rdquo;</p><cite>Purple Giraffe client</cite></div>
+      <div class="quote"><p>&ldquo;The return on investment that you will get with them is absolutely brilliant.&rdquo;</p><cite>Purple Giraffe client</cite></div>
+    </div>
+    <p class="eyebrow" style="margin:30px 0 0">Recent website work<span class="confirm">CONFIRM portfolio approvals</span></p>
+    <div class="hl">
+      <a href="https://vimeo.com/1161264603/415b14a6fb" target="_blank" rel="noreferrer noopener">Magain</a>
+      <a href="https://vimeo.com/1123788160/a758795ade" target="_blank" rel="noreferrer noopener">Treasure Boxes</a>
+      <a href="https://vimeo.com/1116673613/370a7cb05d" target="_blank" rel="noreferrer noopener">ARAS</a>
+      <a href="https://vimeo.com/1115071689/511a2dda3f" target="_blank" rel="noreferrer noopener">PRG Strategic Advisors</a>
+      <a href="https://purplegiraffe.com.au/testimonial/" target="_blank" rel="noreferrer noopener">More testimonials &nearr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 9. NOTHING GETS LOST ====================== -->
+<section id="protect" class="soft" data-label="Nothing gets lost">
+  <div class="wrap">
+    <p class="eyebrow">Protecting what&rsquo;s earned</p>
+    <h2 class="display">Nothing gets<span class="alt">lost in the move</span></h2>
+    <p class="intro" style="margin-top:22px">Duco&rsquo;s current website already has pages that Google indexes and partners link to: your solution pages, case studies and articles. Every address is reviewed with you: it moves to its new home with a permanent redirect, or, where a page may no longer be needed, we agree together whether to move it into the new design or retire it. It&rsquo;s the least glamorous part of the project, and we put the most care into it.</p>
+    <div class="redirects" id="redirects"></div>
+    <p class="tiny" style="margin-top:14px">Current addresses taken from the pages Google ranks today (Semrush, Australia, 1 December 2026). The full list is agreed with you in stage 1.</p>
+  </div>
+</section>
+
+<!-- ====================== 10. INVESTMENT ====================== -->
+<section id="investment" data-label="Investment">
+  <div class="wrap">
+    <p class="eyebrow">Your investment</p>
+    <h2 class="display">Build your<span class="alt">estimate</span></h2>
+    <p class="intro" style="margin-top:22px">Your package is set. Add anything else you&rsquo;d like, and the totals and payment schedule update live.</p>
+
+    <div class="inv-grid" style="margin-top:34px">
+      <div>
+        <div class="step">
+          <header><b>01</b><h3>Package</h3></header>
+          <div id="pkgCard"></div>
+        </div>
+
+        <div class="step">
+          <header><b>02</b><h3>Hosting</h3><span>&middot; optional</span></header>
+          <p class="small" style="margin-bottom:12px">Happy with your current hosting? Keep it, and we build on it with access from you. Or we can host the website for you.</p>
+          <div class="optlist" id="hostOpts"></div>
+        </div>
+
+        <div class="step">
+          <header><b>03</b><h3>Care plan</h3><span>&middot; optional, monthly, ex GST</span></header>
+          <p class="small" style="margin-bottom:12px">Keeps your new website updated, secure and backed up after launch, on your hosting or ours. Month-to-month with 30 days&rsquo; notice.</p>
+          <div class="optlist" id="careOpts"></div>
+        </div>
+
+        <div class="step">
+          <header><b>04</b><h3>Ongoing support</h3><span>&middot; optional, monthly, ex GST</span></header>
+          <p class="small" style="margin-bottom:6px">Website content can come out of your existing 20-hour monthly marketing package. Choose a plan below only if you want dedicated website hours on top.<span class="confirm">CONFIRM with Kelly</span></p>
+          <p class="small" style="margin-bottom:12px">A set number of hours each month for SEO, GEO and AEO content, conversion testing and reporting, so the website keeps bringing in enquiries from IT leaders. Month-to-month with 30 days&rsquo; notice.</p>
+          <div class="optlist" id="supOpts"></div>
+          <p class="tiny" style="margin-top:12px">One-off changes instead: $185 per hour ex GST (1 hour minimum), or $930 ex GST for a 5-hour block used within 3 months.</p>
+        </div>
+
+        <div class="step">
+          <header><b>05</b><h3>Extras</h3><span>&middot; optional, one-off, ex GST</span></header>
+          <p class="small" style="margin-bottom:12px">Only if you need them. Open any item to see what it is and when it helps.</p>
+          <div class="optlist" id="addonList"></div>
+        </div>
+      </div>
+
+      <aside class="summary" aria-label="Your selection">
+        <div class="sh"><span>Your selection</span><i>Live</i></div>
+        <div class="sb" id="sumBody"></div>
+        <div class="sched" id="sumSched"></div>
+        <div style="padding:14px 18px"><a class="btn" href="#accept" style="width:100%;justify-content:center">Use this selection &rarr;</a></div>
+      </aside>
+    </div>
+
+    <p class="notes">All prices are in Australian dollars and exclude GST unless shown otherwise. Third-party running costs (like domains and premium plugins) are paid directly by you. The Maison Neue web font licence, if required, is paid directly by Duco. To start, we&rsquo;ll need access to your hosting account or hosting provider. <a href="#disclaimer">See what&rsquo;s not included.</a></p>
+  </div>
+</section>
+
+<!-- ====================== 11. HOW WE WORK TOGETHER ====================== -->
+<section id="terms" class="soft" data-label="How we work together">
+  <div class="wrap">
+    <p class="eyebrow">How we work together</p>
+    <h2 class="display">Clear terms.<span class="alt">No surprises.</span></h2>
+    <div class="tiles" style="margin-top:34px" id="termTiles"></div>
+  </div>
+</section>
+
+<!-- ====================== 12. ACCEPT ====================== -->
+<section id="accept" data-label="Accept the proposal">
+  <div class="wrap">
+    <p class="eyebrow">Next steps</p>
+    <h2 class="display">Three steps to<span class="alt">get started</span></h2>
+    <div class="accept-grid" style="margin-top:34px">
+      <div>
+        <ol class="steps">
+          <li><i>1</i><div>Accept below.</div></li>
+          <li><i>2</i><div>We add the website project to your existing agreement with Purple Giraffe (signed September 2026), so there&rsquo;s no new contract to read.<span class="confirm">CONFIRM: variation letter or new schedule</span></div></li>
+          <li><i>3</i><div>We book your kickoff call with Jason and the team.</div></li>
+        </ol>
+        <div class="youre">
+          <h4>You&rsquo;re accepting</h4>
+          <div id="acceptSummary"></div>
+        </div>
+      </div>
+      <div>
+        <form id="acceptForm" novalidate>
+          <div class="f"><label for="fName">Name</label><input id="fName" type="text" autocomplete="name" required></div>
+          <div class="f"><label for="fPos">Position</label><input id="fPos" type="text" autocomplete="organization-title"></div>
+          <div class="f"><label for="fOrg">Organisation</label><input id="fOrg" type="text" value="Duco" autocomplete="organization"></div>
+          <div class="f"><label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" required></div>
+          <label class="agree"><input id="fAgree" type="checkbox"> <span>I&rsquo;ve read and accept this proposal and the pricing disclaimer.</span></label>
+          <div class="formbtns">
+            <button class="btn" id="acceptBtn" type="submit" disabled>Accept proposal</button>
+            <button class="btn ghost" id="pdfBtn" type="button">Download PDF &darr;</button>
+          </div>
+          <div id="formMsg" aria-live="polite"></div>
+          <p class="tiny" style="margin-top:16px">Questions first? Call <a href="tel:+61884252970">08 8425 2970</a> or email <a href="mailto:marketing@purplegiraffe.com.au">marketing@purplegiraffe.com.au</a>.</p>
+        </form>
+      </div>
+    </div>
+    <p class="signoff">When you win,<span>we win.</span></p>
+  </div>
+</section>
+
+<!-- ====================== 13. PRICING DISCLAIMER ====================== -->
+<section id="disclaimer" data-label="Pricing disclaimer">
+  <div class="wrap">
+    <p class="eyebrow" style="padding-top:clamp(40px,6vw,80px)">Fine print</p>
+    <h2 class="display" style="font-size:clamp(26px,3vw,38px);margin-bottom:28px">Pricing disclaimer</h2>
+    <div class="fine">
+      <div>
+        <h4>This proposal does not include</h4>
+        <ul>
+          <li>Any variations to the scope set out in this proposal. All variations or additional fees will be quoted as a fixed price or hourly rate that you agree to in writing before any work starts</li>
+          <li>Graphic design such as infographics or iconography. This can be part of an outsourced marketing package or quoted as a standalone project</li>
+          <li>Any once-off or ongoing fees for third-party applications or website running costs (for example premium themes, plugins, domain registration, payment gateway fees and business email)</li>
+          <li>Any costs from delays caused by faults or defects in a third-party service</li>
+          <li>Any costs to Purple Giraffe from interruptions caused by the client&rsquo;s action or inaction</li>
+          <li>Custom web applications, portals, multilingual websites or complex platform migrations</li>
+        </ul>
+      </div>
+      <div>
+        <h4>You&rsquo;ll need to provide</h4>
+        <ul>
+          <li>Copy for your terms and conditions and privacy policy</li>
+          <li>All branding, images and video for the website, including logo files in vector format and your current icon set</li>
+          <li>The logo animation file, if one exists, for the animated header and home page graphic</li>
+          <li>Access to your domain, hosting and existing website accounts (these stay in your name)</li>
+          <li>One person to consolidate website feedback, returned within 2 business days per review round</li>
+          <li>Technical review of the Essential Eight, Endpoint Foundation and Domain Separation pages by your subject matter experts</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Billing</h4>
+        <ul id="billingList"></ul>
+      </div>
+      <div>
+        <h4>Typical running costs paid directly by you</h4>
+        <ul>
+          <li>Indicative, so check current pricing: domain about $15 to $30 a year; premium plugins, budget $0 to $200 a month</li>
+          <li>Maison Neue web font licence, if used, quoted by the foundry<span class="confirm">CONFIRM cost</span></li>
+          <li>Card fees depend on your payment gateway</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="pgfoot">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <img src="/proposals/DUCO/img/pg-logo-white.png" alt="Purple Giraffe" width="360" height="338" style="height:64px;width:auto">
+          <p style="margin-top:12px"><a href="https://purplegiraffe.com.au" target="_blank" rel="noreferrer noopener">purplegiraffe.com.au &nearr;</a></p>
+        </div>
+        <div><h5>Adelaide</h5><p>South Australia 5000<br><a href="tel:+61884252970">08 8425 2970</a><br><a href="mailto:marketing@purplegiraffe.com.au">marketing@purplegiraffe.com.au</a></p></div>
+        <div><h5>Perth</h5><p>Western Australia 6160<br><a href="tel:+61862639236">08 6263 9236</a></p></div>
+        <div><h5>Brisbane</h5><p>Queensland 4000<br><a href="tel:+61735449535">07 3544 9535</a></p></div>
+      </div>
+      <div class="bar" id="footBar"></div>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<script>
+/* ======================================================================
+   Duco website proposal: configuration, data and page logic.
+   Plain JavaScript, no framework. Every decision Purple Giraffe still has
+   to sign off lives in CONFIG below, so it can be changed in one place.
+   ====================================================================== */
+(function () {
+'use strict';
+
+/* ------------------------- CONFIG: the only block to edit ------------------------- */
+var CONFIG = {
+  // Internal review banner and amber [CONFIRM] chips. Set to false before sending to Duco.
+  reviewMode: true,
+
+  proposalId: 'PG-WEB-2026-002',
+  client: 'Duco',
+  issueDate: '',            // e.g. '2 December 2026'. Blank shows a placeholder.
+  validUntil: '',           // 30 days after the issue date (Purple Giraffe standard).
+  url: 'websitedevelopment.purplegiraffetower.com/proposals/DUCO/',
+
+  // Web3Forms key. Reuses the existing Purple Giraffe key (goes to Suba) until a Duco key is created.
+  web3FormsKey: '8c0f255c-91db-4d41-bb97-596ff60f142c',
+
+  // The offer. Authority, template (branded) design, offered below the regular price in
+  // exchange for Duco agreeing to be a Purple Giraffe case study.
+  offer: { pkg: 'authority', design: 'branded', regular: 7950, price: 6500, label: 'Case study partner price' },
+  caseStudyOffer: true,
+  pageCount: 22,
+  extraPagesIncluded: 2,    // Our clients and Airia, above the Authority limit of 20.
+
+  // 'client' = Duco supplies copy and we place and optimise it (our usual model).
+  // 'pg'     = Purple Giraffe writes every page (the standard Authority inclusion).
+  copyModel: 'client',
+
+  designRoundIncluded: false,   // Template packages include no design review round.
+  buildRounds: 2,               // Rounds of feedback on the working site (Authority includes two).
+
+  // Build payment split. [.25,.25,.35,.15] is our web proposal model. [.4,.4,.2] is the PowerPoint template's.
+  paymentSplit: [0.25, 0.25, 0.35, 0.15],
+
+  hostingDefault: 'own',    // Duco is an IT provider and may prefer to host it themselves.
+  careDefault: 'care',
+  supportDefault: 'none',
+
+  // Alice's hero subline mentions Singapore and Auckland. Shown only once Duco confirms it.
+  claimSingaporeAuckland: false,
+
+  // Shown under the four stages if the project starts in December.
+  timingNote: '',
+
+  // Set these once the files are off SharePoint / the repository is private.
+  ducoLogo: '',             // e.g. '/proposals/DUCO/img/duco-wordmark.svg'
+  signature: '',            // e.g. '/proposals/DUCO/img/lynda-signature.png'
+
+  // Everything Purple Giraffe still has to decide. Shown in the review banner.
+  confirm: [
+    'Price and offer: Authority template at $6,500 instead of $7,950 as a case study partner price (Lynda to approve), and the wording of the offer.',
+    'Copy model: Duco supplies the copy (current default), or Purple Giraffe writes it as the Authority package normally includes.',
+    'Design review round: template packages include none. Add one as goodwill?',
+    'Payment split: 25/25/35/15 (set now) or 40/40/20 from the proposal template.',
+    'Proposal number, issue date, validity date and the final URL.',
+    'Hosting default: keep Duco’s current hosting (set now).',
+    'Logo animation: priced as an optional extra at $1,480, subject to seeing Duco’s animation file.',
+    'Case study terms line, and that Duco approves the case study before it is published.',
+    'Industries list on the Industries page.',
+    'Singapore and Auckland delivery in the hero subline: left out until Duco confirms it.',
+    'How the website is added to the agreement Jason signed on 18 September 2026 (variation letter or new schedule). Do not mention the August 2026 website proposal.',
+    'Nordique Pro web licence covers web embedding; wider team list is current; portfolio tiles still approved.',
+    'Web3Forms: reuse the existing access key or create a Duco-specific one.',
+    'Our clients page is not in Alice’s menu bar: confirm it is linked from Testimonials, About Duco, the home page logo strip and the footer.',
+    'The Airia page ranking figure from the brief (about 24th for “airia”) is not in the verified facts list, so the Airia “why” line is blank. Confirm the figure or leave it out.',
+    'Duco logo files, icon set and Lynda’s signature image are not in the repository yet.'
+  ]
+};
+
+/* ------------------------------ data ------------------------------ */
+var SECTIONS = [
+  ['top', 'Cover', ''], ['thanks', 'Thank you', ''],
+  ['objective', "What you'll get", '01'], ['different', 'Why our websites are different', '01'],
+  ['recommendation', 'Our recommendation', '01'], ['sitemap', 'Your new website', '01'],
+  ['process', 'How we build', '01'], ['why', 'Why Purple Giraffe', '01'],
+  ['protect', 'Nothing gets lost', '01'], ['investment', 'Investment', '01'],
+  ['terms', 'How we work together', '01'], ['accept', 'Accept the proposal', '01'],
+  ['disclaimer', 'Pricing disclaimer', '01']
+];
+
+var PKGS = [
+  { id: 'launch', name: 'Launch', sub: 'Landing page', pages: '1 page', bd: 'Our website framework styled to your brand', cd: 'Bespoke layout and visual style', review: '1 round of feedback on the working page', time: { branded: '3 to 5 business days', custom: '1 to 1.5 weeks' }, price: { branded: 1800, custom: 2200 } },
+  { id: 'starter', name: 'Starter', sub: 'Up to 5 pages', pages: 'Up to 5 pages', bd: 'Our website framework styled to your brand', cd: 'Moodboard, 2 concepts and custom templates', review: '1 round on the working site', time: { branded: '1 to 1.5 weeks', custom: '2 weeks' }, price: { branded: 3500, custom: 4500 } },
+  { id: 'growth', name: 'Growth', sub: '6 to 10 pages', pages: '6 to 10 pages', bd: 'Our website framework styled to your brand', cd: 'Moodboard, 2 homepage concepts, custom templates and design system', review: '1 round on the working site', time: { branded: '2 weeks', custom: '3 weeks' }, price: { branded: 4950, custom: 6250 } },
+  { id: 'authority', name: 'Authority', sub: '11 to 20 pages', pages: '11 to 20 pages', bd: 'Our website framework styled to your brand', cd: 'Bespoke design system and templates for every page type', review: '2 rounds on the working site', time: { branded: '3 to 4 weeks', custom: '5 weeks' }, price: { branded: 7950, custom: 9500 } }
+];
+
+var CARE = [
+  { id: 'hosting', name: 'Hosting', m: 89 },
+  { id: 'care', name: 'Care', m: 229 },
+  { id: 'carePlus', name: 'Care Plus', m: 499 }
+];
+
+var SUPPORT = { opts: [[4, 769], [8, 1429]] };
+
+var ADDONS = [
+  { id: 'copyReview', name: 'Copy review for SEO, GEO and AEO (hours)', price: 185, qty: true },
+  { id: 'logoAnimation', name: 'Animated Duco logo (header and home page hero)', price: 1480, qty: false },
+  { id: 'extraPage', name: 'Extra page (written, designed and built)', price: 370, qty: true },
+  { id: 'extraPageCopy', name: 'Extra page (you supply the copy)', price: 190, qty: true },
+  { id: 'extraReview', name: 'Extra review round', price: 370, qty: true },
+  { id: 'customTemplate', name: 'Custom design for one extra page template', price: 560, qty: true },
+  { id: 'adsLanding', name: 'Paid ads landing page', price: 740, qty: true },
+  { id: 'customWP', name: 'Custom WordPress feature (typical small)', price: 1480, qty: true },
+  { id: 'ga4gtm', name: 'GA4 and Google Tag Manager setup (standalone)', price: 370, qty: false }
+];
+
+var HOST_INFO = {
+  own: { name: 'Keep your current hosting', price: '$0', per: 'no change', blurb: 'We build on your existing hosting provider. You keep paying them directly, and we need access to the account.', items: [] },
+  pg: { name: 'Purple Giraffe hosting', price: '$89', per: '/mth, ex GST', blurb: 'Fast, managed hosting looked after by us, so there is one less provider to deal with.', items: ['Managed WordPress hosting in a Sydney data centre', 'SSL certificate', 'Server backups and uptime monitoring', 'Domain and DNS management, with your email records protected'] }
+};
+
+var CARE_INFO = {
+  care: { rec: true, blurb: 'Keeps WordPress updated, secure and backed up, with a small change each month.', items: ['Plugin, theme and WordPress updates', 'Security updates, backups and monitoring', 'Monthly website report', 'Up to 45 minutes of small changes each month'] },
+  carePlus: { rec: false, blurb: 'Everything in Care, with more change time and regular search checks.', items: ['Everything in Care', 'Up to 2 hours of changes each month', 'Quarterly SEO and AI visibility check'] }
+};
+
+var SUP_INFO = [
+  { name: 'Ongoing Support', blurb: 'A steady start: fresh, search-friendly content every month.', items: ['Up to 4 hours of work each month', 'For example, one new optimised article or two page updates', 'SEO, GEO and AEO improvements', 'Monthly report'] },
+  { name: 'Ongoing Support Plus', blurb: 'More momentum, with testing to turn visits into enquiries.', items: ['Up to 8 hours of work each month', 'For example, two optimised articles or a new landing page', 'One conversion test a month', 'SEO, GEO and AEO improvements', 'Monthly report'] }
+];
+
+var ADDON_INFO = {
+  copyReview: { unit: 'per hour', rec: true, what: 'We review your existing copy so search engines and AI tools can understand and quote it: clear headings, the questions people ask answered directly, keywords and internal links.', why: 'Your service pages compete with established Adelaide IT providers. A review makes sure pages like Managed IT services, Essential Eight and Domain Separation answer the questions buyers search for, so Google and AI tools can quote them. We confirm the hours with you before starting.' },
+  logoAnimation: { unit: 'one-off', rec: false, what: 'Your animated Duco logo in the header, plus the home page hero graphic that lights up, built so it stays fast and respects reduced-motion settings.', why: 'Jason asked for it. If Duco already has the animation as a Lottie, SVG or video file, the cost may be lower, and we’ll confirm once we’ve seen the file.' },
+  extraPage: { unit: 'per page', rec: false, what: 'A new page beyond the 22 in your package, built on one of your approved page templates. We write the copy and build and check the page. A page that needs its own new layout also needs a custom template.', why: 'For example an SMB1001 page, a page for each industry or a page per ServiceNow module, if you don’t have copy for them.' },
+  extraPageCopy: { unit: 'per page', rec: false, what: 'A new page beyond the 22 in your package, using copy you supply, built on one of your approved page templates.', why: 'The same as an extra page, when your team already has the words.' },
+  extraReview: { unit: 'per round', rec: false, what: 'One more round of feedback and changes, on top of the rounds included in your package.', why: 'Useful if several people at Duco need to sign off, for example technical reviewers for the specialist pages.' },
+  customTemplate: { unit: 'per template', rec: false, what: 'A new custom-designed page layout, on top of the page templates included in your package.', why: 'If a page needs its own layout, for example a comparison table for Endpoint Foundation scope or a Domain Separation explainer.' },
+  adsLanding: { unit: 'per page', rec: false, what: 'A landing page built for a paid ad campaign, with its own form and tracking. It sits on your new website as its own page, so there is no extra hosting or domain to buy.', why: 'If you run Google or LinkedIn ads, for example for Endpoint Foundation or a webinar, a focused page usually converts better than a general one. Ad spend is separate.' },
+  customWP: { unit: 'per feature', rec: false, what: 'Custom WordPress functionality beyond what standard plugins do. Priced for a typical small feature; larger features are quoted first.', why: 'For example a filterable case study and insights library, or an events and webinar listing.' },
+  ga4gtm: { unit: 'one-off', rec: false, what: 'Google Analytics 4 and Google Tag Manager set up on their own.', why: 'Already included in your package.' }
+};
+
+var WIDER = [['Lynda Schenk', 'Head Giraffe'], ['Kelly Wagner', 'General Manager'], ['Amanda Sachse', 'State Marketing & Partnerships Consultant'], ['Chloé James', 'Marketing Consultant'], ['Holly Latham', 'Marketing Consultant'], ['Kasey Doran', 'State Marketing & Partnerships Consultant'], ['Shreya Banerjee', 'Marketing Consultant'], ['Vinavie Gayara', 'Marketing Consultant'], ['Simone Kent', 'Graphic Designer'], ['Alex Banitsiotis', 'Marketing Co-ordinator'], ['Ariani Santos', 'Marketing Co-ordinator (Graphic Design)'], ['Chelsea Marlais', 'Marketing Co-ordinator'], ['Julia Pham', 'Marketing Co-ordinator (Graphic Design)'], ['Luisa Alemao', 'Marketing Assistant'], ['Coco Schenk', 'Wellness Consultant']];
+
+var PAGES = [
+  { n: 'Home', slug: '/', tag: 'Rebuild', b: ['IT services in Adelaide, and across Australia, said in one line', 'Two routes: What we help with, How we work with you', 'Client and partner logos, testimonial highlights', 'FAQ for IT leaders, with FAQPage schema'], why: 'Today the hero reads “Accelerate your potential” without saying what Duco does.' },
+  { n: 'Cyber security', slug: '/solutions/cyber-security/', tag: 'Rebuild', b: ['Advisory and governance: risk and maturity assessments, security review and roadmap', 'Framework alignment: Essential Eight and SMB1001', 'Managed security: Duco SOC and MDR with Arctic Wolf, managed risk, security awareness, concierge service', 'CISO service, and “Start with your devices” link to Endpoint Foundation'], why: '“Managed security services” is searched about 1,300 times a month in Australia, and SMB1001 about 720.' },
+  { n: 'Essential Eight', slug: '/solutions/cyber-security/essential-eight/', tag: 'New', b: ['What the Essential Eight is, and what each maturity level asks for', 'Where Intune and Endpoint Foundation fit, and where their scope stops', 'Hub for articles on Intune, Maturity Level 2, Autopilot and LAPS'], why: '“Essential Eight” is searched about 1,600 times a month in Australia, and “Microsoft Intune” about 1,900.' },
+  { n: 'Endpoint Foundation', slug: '/solutions/managed-it/endpoint-foundation/', tag: 'New', b: ['Duco’s productised Intune deployment, explained plainly', 'What’s included, what you need to provide, how long it takes', 'Case study proof, with client permission'], why: '' },
+  { n: 'Cloud, Azure and M365', slug: '/solutions/cloud/', tag: 'Rebuild', b: ['Cloud assessments and advisory', 'Migration, optimisation and FinOps discovery', 'Managed infrastructure and MSA support', 'M365 services, including SharePoint'], why: '' },
+  { n: 'ServiceNow', slug: '/solutions/servicenow/', tag: 'Rebuild', b: ['ServiceNow as a Service: one managed platform on subscription, for SMBs', 'Implementation, advisory, platform reviews and roadmaps', 'Modules: ITSM, CRM, field services, operations, asset management, AI and automation'], why: 'Duco ranks around 33rd for “servicenow partner australia”.' },
+  { n: 'Domain Separation', slug: '/solutions/servicenow/domain-separation/', tag: 'New', b: ['Who needs it: multi-entity organisations, government and MSPs', 'Why the domain design has to come before CSM, HRSD, FSM or SecOps', 'How Duco approaches it'], why: 'Few people search for it (about 20 a month), so this page earns trust in sales conversations rather than traffic.' },
+  { n: 'Data and AI', slug: '/solutions/data-and-ai/', tag: 'Rebuild', b: ['AI advisory and readiness assessment', 'Use case workshops, fast-start builds and agent implementation', 'Data standardisation, AI monitoring and enterprise support', 'Link to the Airia partner page'], why: '“AI readiness assessment” is searched about 320 times a month in Australia.' },
+  { n: 'Airia', slug: '/solutions/data-and-ai/airia/', tag: 'Rebuild', b: ['Duco and Airia: what the partnership gives clients', 'How Duco implements and supports Airia', 'Enquiry form'], why: '' },
+  { n: 'Managed IT services', slug: '/solutions/managed-it/', tag: 'Rebuild', b: ['Endpoints and devices: patching, Intune and Autopilot, hardware, deskside support', 'Identity and access with Microsoft Entra ID', 'Infrastructure, networks, monitoring, backup and recovery'], why: '“IT support Adelaide” is searched about 880 times a month, and Duco ranks around 63rd for “it managed services adelaide”.' },
+  { n: 'ICT professional services', slug: '/solutions/professional-services/', tag: 'New', b: ['Project work: M365 and SharePoint, devices, networks and infrastructure', 'ICT roadmaps and strategy', 'Cyber security projects'], why: '' },
+  { n: 'Resource augmentation', slug: '/solutions/resource-augmentation/', tag: 'Replaces Staff augmentation', b: ['Short and long-term engagements', 'Microsoft, cloud, ServiceNow, cyber and infrastructure specialists', 'Support desk, solution architects, senior project managers, cleared ICT resources'], why: 'The current staff augmentation page ranks between about 29th and 47th for its main searches.' },
+  { n: 'Strategic advisory', slug: '/solutions/strategic-advisory/', tag: 'New', b: ['One hub for Duco’s advisory offers', 'ICT roadmaps, CISO service, ServiceNow strategy, AI readiness'], why: '' },
+  { n: 'Industries', slug: '/industries/', tag: 'New', b: ['Government, MSPs, professional services and enterprise [CONFIRM]', 'What Duco does for each, with links to the right services'], why: '' },
+  { n: 'Testimonials', slug: '/testimonials/', tag: 'Rebuild', b: ['Video and written testimonials', 'Case studies, named only with client permission'], why: '' },
+  { n: 'Our clients', slug: '/clients/', tag: 'New', b: ['Current client logos, grouped by industry', 'Links to case studies where clients have approved them'], why: '' },
+  { n: 'Insights', slug: '/insights/', tag: 'Replaces Outputs', b: ['Articles, news and case studies in one filterable list', 'Named authors from the Duco team'], why: 'Articles currently sit under /outputs/, a label buyers and search engines don’t look for.' },
+  { n: 'Article', slug: '/insights/<post-name>/', tag: 'New', b: ['One template for articles, news and case studies', 'Author, date, featured image and share links', 'Related posts, with Article schema'], why: '' },
+  { n: 'About Duco', slug: '/about/', tag: 'Rebuild', b: ['Duco’s story, built in Adelaide', 'The team, with Person schema', 'Partner logos section, also on the home page'], why: '' },
+  { n: 'Careers', slug: '/careers/', tag: 'Rebuild', b: ['Why join Duco', 'Current roles'], why: '' },
+  { n: 'Contact', slug: '/contact/', tag: 'Rebuild', b: ['Current contact details and enquiry form', 'LinkedIn link'], why: '' },
+  { n: 'Privacy policy', slug: '/privacy/ (linked in the footer)', tag: 'Tidy', b: ['What’s collected and why', 'Linked from every form'], why: 'Duco supplies the wording, reviewed by its legal adviser.' }
+];
+
+var REDIRECTS = [
+  ['/solutions/managed-it-services/', '/solutions/managed-it/'],
+  ['/solutions/cloud-platform/', '/solutions/cloud/'],
+  ['/solutions/servicenow-consultancy/', '/solutions/servicenow/'],
+  ['/solutions/staff-augmentation/', '/solutions/resource-augmentation/'],
+  ['/solutions/airia-enterprise-ai-consultancy/', '/solutions/data-and-ai/airia/'],
+  ['/outputs/ and /outputs/&lt;post&gt;/', '/insights/ and /insights/&lt;post&gt;/'],
+  ['/case-studies/', '/testimonials/'],
+  ['/why-duco/', '/about/'],
+  ['/about/, /contact/', 'kept &middot; same URL'],
+  ['/contact/careers/', '/careers/'],
+  ['other pages and posts', 'reviewed with you &middot; move or retire']
+];
+
+var STAGES = [
+  { n: '1. Discovery and setup', when: 'About 3 days', does: ['Kickoff call with Jason and the team to confirm goals, buyers, pages and timing', 'Access to hosting, domain and the current website', 'A staging site set up and hidden from search engines', 'Final sitemap and redirect map agreed'], from: 'Access details, copy, images, brand assets (logo files, icons, and the logo animation file if you have one) and one contact for feedback.' },
+  { n: '2. Design', when: 'About 1 week', does: ['Our framework styled to the Duco brand', 'Page templates for every page type: home, service, specialist, article, listing and contact', 'Light and white-led, with Duco’s blue and grey in the top fold and lighter blues marking each section'], from: 'Feedback within 2 business days.' },
+  { n: '3. Build and content', when: 'About 1.5 to 2 weeks', does: ['Twenty-two pages built on WordPress, including the article template', 'Copy placed and formatted, with meta titles and descriptions', 'Schema (Organization, Service, FAQPage, Article), forms and tracking', 'Two rounds of feedback on the working site'], from: 'Review of the working site. Technical review of the Essential Eight, Endpoint Foundation and Domain Separation pages by Duco subject matter experts.' },
+  { n: '4. Launch and training', when: 'About 3 days', does: ['Redirects switched on and tested', 'Speed, image and mobile optimisation', 'Real-device testing and go-live, then checks within 48 hours', 'Recorded training videos and 30 days of fixes'], from: 'Sign-off to go live.' }
+];
+
+/* ------------------------------ helpers ------------------------------ */
+var $ = function (s) { return document.querySelector(s); };
+var fmt = function (n) { return '$' + Math.round(n).toLocaleString('en-AU'); };
+var gst = function (n) { return Math.round(n * 10) / 100; };          // 10% of the ex GST amount
+// GST amounts and inc GST totals can land on cents (for example $229 + GST is $251.90).
+var fmtc = function (n) {
+  var cents = Math.round(n * 100) % 100;
+  return '$' + n.toLocaleString('en-AU', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 });
+};
+var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var el = function (tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+var chip = function (text) { return CONFIG.reviewMode ? '<span class="confirm">CONFIRM ' + esc(text) + '</span>' : ''; };
+var placeholder = function (value, label) {
+  if (value) return esc(value);
+  return CONFIG.reviewMode ? '<span class="confirm">' + esc(label) + '</span>' : 'To be confirmed';
+};
+
+// Build payment labels, derived from the split so 25/25/35/15 and 40/40/20 both work.
+function splitLabels() {
+  var s = CONFIG.paymentSplit;
+  var four = ['On signing', 'After design', 'After build', 'At go-live'];
+  var three = ['On acceptance', 'On design approval', 'At go-live'];
+  var base = s.length === 3 ? three : four;
+  return s.map(function (f, i) { return { label: base[i] || 'Stage ' + (i + 1), pct: Math.round(f * 100) + '%' }; });
+}
+function schedule(total) {
+  var s = CONFIG.paymentSplit, out = [], run = 0;
+  for (var i = 0; i < s.length - 1; i++) { var v = Math.round(total * s[i]); out.push(v); run += v; }
+  out.push(total - run);
+  return out;
+}
+
+/* ------------------------------ state ------------------------------ */
+var state = {
+  pkg: CONFIG.offer.pkg, design: CONFIG.offer.design,
+  host: CONFIG.hostingDefault, care: CONFIG.careDefault, sup: CONFIG.supportDefault,
+  addons: {}, sending: false, sent: false, err: false, pdfBusy: false
+};
+
+function calc() {
+  var pk = PKGS.filter(function (p) { return p.id === state.pkg; })[0];
+  var offered = state.pkg === CONFIG.offer.pkg && state.design === CONFIG.offer.design;
+  var base = offered ? CONFIG.offer.price : pk.price[state.design];
+  var ads = ADDONS.filter(function (a) { return state.addons[a.id]; }).map(function (a) {
+    return { id: a.id, label: a.name + (a.qty ? ' × ' + state.addons[a.id] : ''), amt: a.price * state.addons[a.id] };
+  });
+  var build = base + ads.reduce(function (t, a) { return t + a.amt; }, 0);
+  var care = CARE.filter(function (c) { return c.id === state.care; })[0] || null;
+  var host = state.host === 'pg' ? { name: HOST_INFO.pg.name, m: 89 } : null;
+  var sup = null;
+  if (state.sup !== 'none') { var i = +state.sup.split('-')[1]; sup = { name: SUP_INFO[i].name, m: SUPPORT.opts[i][1] }; }
+  var monthly = (host ? host.m : 0) + (care ? care.m : 0) + (sup ? sup.m : 0);
+  return { pk: pk, offered: offered, base: base, ads: ads, build: build, oneOff: build, host: host, care: care, sup: sup, monthly: monthly, sched: schedule(build) };
+}
+
+/* ------------------------------ static sections ------------------------------ */
+function renderChrome() {
+  var dated = CONFIG.validUntil ? 'Valid until ' + CONFIG.validUntil : 'Valid for 30 days from issue';
+  $('#coverMeta').innerHTML = esc(CONFIG.proposalId) + ' &middot; Prepared for Duco &middot; ' + esc(dated) +
+    (CONFIG.validUntil ? '' : chip('issue and validity dates'));
+  $('#railMeta').innerHTML = esc(CONFIG.proposalId) + '<br>' + esc(dated);
+  $('#footBar').innerHTML = 'Proposal ' + esc(CONFIG.proposalId) + ' &middot; ' +
+    (CONFIG.validUntil ? 'Valid until ' + esc(CONFIG.validUntil) : 'Valid for 30 days from issue') +
+    ' &middot; Prices in AUD, ex GST &middot; Confidential';
+  $('#coverRow').innerHTML =
+    '<div><span>Prepared by</span><b>Purple Giraffe</b></div>' +
+    '<div><span>Prepared for</span><b>Duco</b></div>' +
+    '<div><span>Date</span><b>' + placeholder(CONFIG.issueDate, 'CONFIRM date') + '</b></div>' +
+    '<div><span>Valid until</span><b>' + placeholder(CONFIG.validUntil, 'CONFIRM date') + '</b></div>';
+
+  if (CONFIG.ducoLogo) {
+    var mk = '<img src="' + esc(CONFIG.ducoLogo) + '" alt="Duco" style="max-width:190px">';
+    $('#ducoMarkRail').innerHTML = mk;
+  }
+  if (CONFIG.signature) {
+    $('#sigSlot').innerHTML = '<img src="' + esc(CONFIG.signature) + '" alt="Lynda Schenk" style="height:62px;width:auto">';
+  }
+  $('#mockSub').textContent = CONFIG.claimSingaporeAuckland
+    ? 'IT, cyber, cloud and ServiceNow. Built in Adelaide, delivered across Australia, Singapore and Auckland.'
+    : 'IT, cyber, cloud and ServiceNow. Built in Adelaide, delivered across Australia.';
+
+  // Contents rail, drawer and command palette all read the same section list.
+  var nav = SECTIONS.filter(function (s) { return s[0] !== 'top'; });
+  var railHtml = nav.map(function (s, i) {
+    return '<a href="#' + s[0] + '" data-nav="' + s[0] + '"><i>' + String(i + 1).padStart(2, '0') + '</i><span>' + esc(s[1]) + '</span></a>';
+  }).join('');
+  $('#railNav').innerHTML = railHtml;
+  $('#drawerNav').innerHTML = nav.map(function (s, i) {
+    return '<a class="item" href="#' + s[0] + '" data-close><i>' + String(i + 1).padStart(2, '0') + '</i><span>' + esc(s[1]) + '</span></a>';
+  }).join('');
+
+  if (CONFIG.reviewMode) {
+    $('#review').classList.remove('hide');
+    $('#reviewList').innerHTML = CONFIG.confirm.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+  } else {
+    Array.prototype.forEach.call(document.querySelectorAll('.confirm'), function (c) { c.remove(); });
+  }
+  $('#wider').innerHTML = WIDER.map(function (w) { return '<span><b style="font-weight:600">' + esc(w[0]) + '</b> &middot; ' + esc(w[1]) + '</span>'; }).join('');
+}
+
+function renderRecommendation() {
+  var o = CONFIG.offer;
+  $('#recWas').textContent = fmt(o.regular);
+  $('#recNow').textContent = fmt(o.price);
+  $('#recPill').innerHTML = 'Recommended for Duco' + chip('price');
+  $('#recPriceNote').innerHTML = 'one-off, ex GST. ' +
+    (CONFIG.extraPagesIncluded ? 'Includes the ' + (CONFIG.extraPagesIncluded === 2 ? 'two' : CONFIG.extraPagesIncluded) + ' pages above the Authority limit of 20.' : '');
+}
+
+function renderPages() {
+  $('#pagesGrid').innerHTML = PAGES.map(function (p, i) {
+    var isNew = p.tag === 'New';
+    var tagStyle = isNew ? 'background:rgba(31,122,85,.12);color:var(--pg-success)' : 'background:rgba(107,78,145,.12);color:var(--pg-purple)';
+    return '<article class="page" data-reveal>' +
+      '<div class="ph"><span class="num">' + String(i + 1).padStart(2, '0') + '</span>' +
+      '<span class="pill" style="' + tagStyle + '">' + esc(p.tag) + '</span></div>' +
+      '<h3>' + esc(p.n) + '</h3><code>' + esc(p.slug) + '</code>' +
+      '<ul>' + p.b.map(function (b) { return '<li>' + esc(b).replace('[CONFIRM]', CONFIG.reviewMode ? '<span class="confirm">CONFIRM</span>' : '') + '</li>'; }).join('') + '</ul>' +
+      (p.why ? '<p class="why">' + esc(p.why) + '</p>' : '') +
+      '</article>';
+  }).join('');
+
+  var clientCopy =
+    '<p class="eyebrow" style="margin-bottom:10px">Your copy' + chip('copy model') + '</p>' +
+    '<h3 style="font-size:20px;margin-bottom:10px">Duco supplies the words, we make them work on the web</h3>' +
+    '<p class="small" style="font-size:15.5px">Duco supplies the copy for each page, starting from your current website and the material we’ve already developed together (Essential Eight, Endpoint Foundation, Domain Separation). We place it into the new design, format it for the web with headings, links and meta titles and descriptions, and flag anything that needs your attention. Technical pages are reviewed by your subject matter experts before launch.</p>' +
+    '<p class="small" style="font-size:15.5px;margin:0">If you’d like us to write or rework the copy for SEO, GEO and AEO, we’ve included this as an optional item in the investment.</p>';
+  var pgCopy =
+    '<p class="eyebrow" style="margin-bottom:10px">Your copy' + chip('copy model') + '</p>' +
+    '<h3 style="font-size:20px;margin-bottom:10px">We write every page</h3>' +
+    '<p class="small" style="font-size:15.5px;margin:0">We write the copy for every page from your current website, our existing Duco content and a keyword plan, with one round of your feedback. Your subject matter experts review the technical pages before launch.</p>';
+  $('#copyPanel').innerHTML = CONFIG.copyModel === 'pg' ? pgCopy : clientCopy;
+}
+
+function renderStages() {
+  var sched = schedule(CONFIG.offer.price), labels = splitLabels();
+  $('#stages').innerHTML = STAGES.map(function (s, i) {
+    var inv = i < sched.length
+      ? '<div class="inv"><span>' + esc(labels[i].label) + ' &middot; ' + labels[i].pct + '</span><b>' + fmt(sched[i]) + '</b></div>'
+      : '<div class="inv"><span>Invoiced</span><b>Included</b></div>';
+    var extra = (i === 1 && !CONFIG.designRoundIncluded)
+      ? '<li>Design review round not included in template packages' + chip('add one as goodwill?') + '</li>' : '';
+    return '<article class="stage" data-reveal>' +
+      '<div><span class="num">Stage ' + (i + 1) + '</span><h3 style="margin-top:6px">' + esc(s.n.replace(/^\d+\.\s*/, '')) + '</h3><p class="when">' + esc(s.when) + ' of build time</p></div>' +
+      '<div><ul class="ticks">' + s.does.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + extra + '</ul>' +
+      '<p class="from"><b style="color:var(--pg-ink)">From Duco:</b> ' + esc(s.from) + '</p></div>' +
+      inv + '</article>';
+  }).join('');
+  var total = sched.reduce(function (a, b) { return a + b; }, 0);
+  $('#timingNote').innerHTML = (CONFIG.timingNote ? esc(CONFIG.timingNote) + ' ' : '') +
+    'The amounts above are ' + labels.map(function (l) { return l.pct; }).join(' / ') + ' of ' + fmt(total) + ', the build price in this proposal. They change if you add extras.' +
+    (CONFIG.timingNote ? '' : chip('December start and the Christmas break'));
+  $('#billingList').innerHTML =
+    '<li>Website projects are billed in ' + (CONFIG.paymentSplit.length === 3 ? 'three' : 'four') + ' parts: ' +
+    labels.map(function (l, i) { return l.pct + ' ' + l.label.toLowerCase(); }).join(', ') + '. Invoices are due within 7 days</li>' +
+    '<li>Care, hosting and ongoing support are billed monthly, with 30 days&rsquo; notice to cancel</li>';
+}
+
+function renderRedirects() {
+  $('#redirects').innerHTML = '<div class="rh"><b>301</b><span>Redirect map &middot; preview</span></div>' +
+    REDIRECTS.map(function (r) {
+      var to = r[1].charAt(0) === '/' ? '&rarr; <code>' + r[1] + '</code>' : r[1];
+      return '<div class="r"><code>' + r[0] + '</code><div class="to">' + to + '</div></div>';
+    }).join('');
+}
+
+function renderTerms() {
+  var rounds = CONFIG.buildRounds === 2 ? 'Two rounds' : CONFIG.buildRounds + ' rounds';
+  var tiles = [
+    ['Review rounds', rounds + ' of feedback on the working site' + (CONFIG.designRoundIncluded ? ', plus one design review round' : '') + '. Extra rounds are $370 (ex GST) each.'],
+    ['Feedback', 'One person on your side consolidates feedback and returns it within 2 business days per round. Delays move the timeline, not the price.'],
+    ['Timeline', 'Approximately 3 to 4 weeks of build time, starting once the proposal is signed and final copy and images are approved. The timeline pauses while we wait on feedback or approvals.'],
+    ['Defects and changes', 'A defect is something that doesn’t work or doesn’t match what was approved, and we fix it free. A change is anything new, and we quote it before starting.'],
+    ['Warranty', '30 days of fixes after launch.'],
+    ['You own your accounts', 'Your domain, analytics and other accounts stay in your name. We get access, never ownership.'],
+    ['Ownership of your site', 'The design and content transfer to you on final payment. Licensed third-party items (like themes and fonts) stay under their own licences.'],
+    ['Your content', (CONFIG.copyModel === 'pg'
+      ? 'Purple Giraffe writes the copy and Duco supplies images and brand assets.'
+      : 'Duco supplies the copy and images. We place and format them, and flag anything that needs your attention.') +
+      ' Technical claims (for example Essential Eight scope) are confirmed by your subject matter experts before launch.'],
+    ['Training and handover', 'Recorded training videos for your team, and every login and account handed over at launch.']
+  ];
+  if (CONFIG.caseStudyOffer) {
+    tiles.push(['Case study', 'The case study partner price includes permission for Purple Giraffe to feature the Duco website as a case study, with Duco approving the case study content before it’s published.' + chip('wording')]);
+  }
+  $('#termTiles').innerHTML = tiles.map(function (t) {
+    return '<div class="tile" data-reveal><b>' + esc(t[0]) + '</b><p>' + t[1] + '</p></div>';
+  }).join('');
+}
+
+/* ------------------------------ investment builder ------------------------------ */
+function optionCard(o, selected, label, action) {
+  var items = (o.items && o.items.length)
+    ? '<details class="incl"><summary>What’s included</summary><ul class="ticks">' +
+      o.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></details>'
+    : '';
+  return '<button type="button" class="opt" aria-pressed="' + (selected ? 'true' : 'false') + '" data-action="' + action + '">' +
+    '<div class="oh"><b>' + esc(o.name) + '</b>' + (o.rec ? '<span class="pill rec">Recommended</span>' : '') +
+    '<span class="p">' + esc(o.price) + ' <i>' + esc(o.per) + '</i></span></div>' +
+    '<p>' + esc(o.blurb) + '</p>' + items +
+    '<span class="state">' + (selected ? 'Selected ✓' : esc(label)) + '</span></button>';
+}
+
+function renderBuilder() {
+  var c = calc(), o = CONFIG.offer;
+
+  // 01 Package
+  $('#pkgCard').innerHTML =
+    '<div class="opt" aria-pressed="true" style="cursor:default">' +
+      '<div class="oh"><b>Authority website, template design</b>' +
+      (CONFIG.caseStudyOffer ? '<span class="pill" style="background:rgba(107,78,145,.12);color:var(--pg-purple)">' + esc(o.label) + chip('wording') + '</span>' : '') +
+      '</div>' +
+      '<p>' + CONFIG.pageCount + ' pages &middot; WordPress &middot; approximately 3 to 4 weeks of build time</p>' +
+      '<div class="price" style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px">' +
+        (c.offered && o.regular > o.price ? '<span style="color:var(--pg-muted-2);text-decoration:line-through">' + fmt(o.regular) + '</span>' : '') +
+        '<span style="font-size:34px;font-weight:600;color:var(--pg-ink);letter-spacing:-.02em">' + fmt(c.base) + '</span>' +
+        '<span class="tiny">one-off, ex GST</span>' +
+      '</div>' +
+      (CONFIG.caseStudyOffer && c.offered
+        ? '<p class="small" style="margin:6px 0 0">We’d like to feature Duco’s new website as a Purple Giraffe case study, so we’re offering this build at ' + fmt(o.price) + ' instead of ' + fmt(o.regular) + '.</p>'
+        : '') +
+      '<p class="tiny" style="margin:0">Includes the ' + CONFIG.extraPagesIncluded + ' pages above the Authority limit of 20 (Our clients and Airia), ' +
+      (CONFIG.copyModel === 'pg' ? 'copy for every page' : 'your copy placed and optimised') + ', schema, tracking and redirects.</p>' +
+    '</div>';
+
+  // 02 Hosting
+  $('#hostOpts').innerHTML = ['own', 'pg'].map(function (k) {
+    return optionCard(HOST_INFO[k], state.host === k, k === 'own' ? 'Keep my hosting' : 'Choose our hosting', 'host:' + k);
+  }).join('');
+
+  // 03 Care
+  var carePlans = [optionCard({ name: 'No care plan', price: '$0', per: 'no change', blurb: 'You or your current provider look after updates and backups.', items: [] }, state.care === 'none', 'No care plan', 'care:none')];
+  CARE.forEach(function (x) {
+    var info = CARE_INFO[x.id];
+    if (!info) return;  // Hosting-only line is offered in step 02 instead.
+    carePlans.push(optionCard({ name: x.name, price: fmt(x.m), per: '/mth, ex GST', blurb: info.blurb, items: info.items, rec: info.rec }, state.care === x.id, 'Choose ' + x.name, 'care:' + x.id));
+  });
+  $('#careOpts').innerHTML = carePlans.join('');
+
+  // 04 Ongoing support
+  var supPlans = [optionCard({ name: 'No ongoing support', price: '$0', per: 'no change', blurb: 'Website content comes out of your existing marketing package, or ask us for one-off changes when you need them.', items: [] }, state.sup === 'none', 'No support', 'sup:none')];
+  SUP_INFO.forEach(function (s, i) {
+    supPlans.push(optionCard({ name: s.name, price: fmt(SUPPORT.opts[i][1]), per: '/mth, ex GST', blurb: s.blurb, items: s.items }, state.sup === 'growth-' + i, 'Choose ' + s.name, 'sup:growth-' + i));
+  });
+  $('#supOpts').innerHTML = supPlans.join('');
+
+  // 05 Extras
+  $('#addonList').innerHTML = ADDONS.map(function (a) {
+    var info = ADDON_INFO[a.id] || {}, q = state.addons[a.id] || 0;
+    var control = a.qty
+      ? '<span class="qty"><button type="button" data-action="addon:' + a.id + ':-1" aria-label="Fewer ' + esc(a.name) + '">&minus;</button>' +
+        '<span>' + q + '</span>' +
+        '<button type="button" data-action="addon:' + a.id + ':1" aria-label="More ' + esc(a.name) + '">+</button></span>'
+      : '<button type="button" class="tog" aria-pressed="' + (q ? 'true' : 'false') + '" data-action="addon:' + a.id + ':toggle">' + (q ? 'Added ✓' : 'Add') + '</button>';
+    return '<div class="addon">' +
+      '<div class="ah"><b>' + esc(a.name.replace(' (hours)', '')) + '</b>' +
+      (info.rec ? '<span class="pill rec">Recommended</span>' : '') +
+      '<span class="p">' + fmt(a.price) + ' ' + esc(info.unit || '') + ', ex GST</span></div>' +
+      '<div class="ah">' + control + '</div>' +
+      '<details class="incl"><summary>What is this?</summary>' +
+      '<p class="small" style="margin:10px 0 6px">' + esc(info.what || '') + '</p>' +
+      '<p class="small" style="margin:0"><b style="color:var(--pg-ink)">When it helps Duco:</b> ' + esc(info.why || '') + '</p></details>' +
+      '</div>';
+  }).join('');
+
+  renderSummary(c);
+}
+
+function renderSummary(c) {
+  var labels = splitLabels();
+  var lines = [];
+  lines.push('<div class="line"><span>' + esc(c.pk.name) + ', ' + (state.design === 'branded' ? 'template' : 'custom') + ' design</span><b>' + fmt(c.base) + '</b></div>');
+  if (c.ads.length) {
+    lines.push('<div class="line" style="border-top:1px solid var(--pg-line);padding-top:10px"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase">Extras</span><b></b></div>');
+    c.ads.forEach(function (a) {
+      lines.push('<div class="line"><span>+ ' + esc(a.label.replace(' (hours)', ' hours')) + '</span><b>' + fmt(a.amt) + '</b></div>');
+    });
+  }
+  lines.push('<div class="line big"><span>One-off &middot; ex GST</span><b>' + fmt(c.oneOff) + '</b>' +
+    '<em style="display:block">GST ' + fmtc(gst(c.oneOff)) + ' &middot; ' + fmtc(c.oneOff + gst(c.oneOff)) + ' inc GST</em></div>');
+  lines.push('<div class="line big"><span>Monthly &middot; ex GST</span><b>' + fmt(c.monthly) + '<small style="font-size:14px;font-weight:400;color:var(--pg-muted-2)">/mth</small></b></div>');
+  lines.push('<div class="line"><span>' + (c.host ? esc(c.host.name) : 'Keeping current hosting') + '</span><b>' + (c.host ? fmt(c.host.m) : '$0') + '</b></div>');
+  lines.push('<div class="line"><span>' + (c.care ? esc(c.care.name) + ' plan' : 'No care plan') + '</span><b>' + (c.care ? fmt(c.care.m) : '$0') + '</b></div>');
+  lines.push('<div class="line"><span>' + (c.sup ? esc(c.sup.name) : 'No ongoing support') + '</span><b>' + (c.sup ? fmt(c.sup.m) : '$0') + '</b></div>');
+  lines.push('<div class="line"><span class="tiny">GST ' + fmtc(gst(c.monthly)) + ' &middot; ' + fmtc(c.monthly + gst(c.monthly)) + ' inc GST</span><b></b></div>');
+  $('#sumBody').innerHTML = lines.join('');
+
+  $('#sumSched').innerHTML = '<h4>Build payments &middot; ex GST</h4>' +
+    c.sched.map(function (v, i) {
+      return '<div class="line"><span>' + esc(labels[i].label) + ' &middot; ' + labels[i].pct + '</span><b>' + fmt(v) + '</b></div>';
+    }).join('');
+
+  var acc = ['<div class="line"><span>' + esc(c.pk.name) + ', ' + (state.design === 'branded' ? 'template' : 'custom') + ' design</span><b>' + fmt(c.base) + '</b></div>'];
+  c.ads.forEach(function (a) { acc.push('<div class="line"><span>+ ' + esc(a.label.replace(' (hours)', ' hours')) + '</span><b>' + fmt(a.amt) + '</b></div>'); });
+  if (c.host) acc.push('<div class="line"><span>+ ' + esc(c.host.name) + '</span><b>' + fmt(c.host.m) + '/mth</b></div>');
+  if (c.care) acc.push('<div class="line"><span>+ ' + esc(c.care.name) + ' plan</span><b>' + fmt(c.care.m) + '/mth</b></div>');
+  if (c.sup) acc.push('<div class="line"><span>+ ' + esc(c.sup.name) + '</span><b>' + fmt(c.sup.m) + '/mth</b></div>');
+  acc.push('<div class="line" style="border-top:1px solid var(--pg-line);padding-top:10px"><span>One-off, ex GST</span><b>' + fmt(c.oneOff) + '</b></div>');
+  acc.push('<div class="line"><span>Monthly, ex GST</span><b>' + fmt(c.monthly) + '</b></div>');
+  $('#acceptSummary').innerHTML = acc.join('');
+}
+
+/* ------------------------------ events ------------------------------ */
+function setAddon(id, delta) {
+  var a = ADDONS.filter(function (x) { return x.id === id; })[0];
+  var q = state.addons[id] || 0;
+  if (delta === 'toggle') q = q ? 0 : 1;
+  else q = Math.max(0, Math.min(20, q + delta));
+  if (q) state.addons[id] = q; else delete state.addons[id];
+  renderBuilder();
+}
+
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('[data-action]');
+  if (t) {
+    var parts = t.getAttribute('data-action').split(':');
+    if (parts[0] === 'host') { state.host = parts[1]; renderBuilder(); }
+    else if (parts[0] === 'care') { state.care = parts[1]; renderBuilder(); }
+    else if (parts[0] === 'sup') { state.sup = parts[1]; renderBuilder(); }
+    else if (parts[0] === 'addon') { setAddon(parts[1], parts[2] === 'toggle' ? 'toggle' : +parts[2]); }
+    return;
+  }
+  if (e.target.closest('[data-close]')) closeDrawer();
+});
+
+function openDrawer() { var d = $('#drawer'); d.hidden = false; d.classList.add('on'); $('#drawerOpen').setAttribute('aria-expanded', 'true'); }
+function closeDrawer() { var d = $('#drawer'); d.classList.remove('on'); d.hidden = true; $('#drawerOpen').setAttribute('aria-expanded', 'false'); }
+$('#drawerOpen').addEventListener('click', openDrawer);
+$('#drawerClose').addEventListener('click', closeDrawer);
+$('#drawer').addEventListener('click', function (e) { if (e.target === this) closeDrawer(); });
+
+/* command palette */
+var pal = { open: false, sel: 0, list: [] };
+function paletteRender() {
+  var q = $('#paletteQ').value.trim().toLowerCase();
+  pal.list = SECTIONS.filter(function (s) { return !q || s[1].toLowerCase().indexOf(q) > -1; });
+  if (pal.sel >= pal.list.length) pal.sel = 0;
+  $('#paletteList').innerHTML = pal.list.map(function (s, i) {
+    return '<li class="' + (i === pal.sel ? 'sel' : '') + '" data-go="' + s[0] + '"><span class="n">' + (s[2] || '··') + '</span><span>' + esc(s[1]) + '</span></li>';
+  }).join('');
+}
+function paletteOpen(on) {
+  pal.open = on; var p = $('#palette');
+  p.hidden = !on; p.classList.toggle('on', on);
+  if (on) { $('#paletteQ').value = ''; pal.sel = 0; paletteRender(); $('#paletteQ').focus(); }
+}
+$('#paletteQ').addEventListener('input', function () { pal.sel = 0; paletteRender(); });
+$('#paletteList').addEventListener('click', function (e) {
+  var li = e.target.closest('[data-go]'); if (!li) return;
+  paletteOpen(false); goTo(li.getAttribute('data-go'));
+});
+$('#palette').addEventListener('click', function (e) { if (e.target === this) paletteOpen(false); });
+document.addEventListener('keydown', function (e) {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); paletteOpen(!pal.open); return; }
+  if (!pal.open) return;
+  if (e.key === 'Escape') { paletteOpen(false); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); pal.sel = Math.min(pal.list.length - 1, pal.sel + 1); paletteRender(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); pal.sel = Math.max(0, pal.sel - 1); paletteRender(); }
+  else if (e.key === 'Enter' && pal.list[pal.sel]) { paletteOpen(false); goTo(pal.list[pal.sel][0]); }
+});
+function goTo(id) {
+  var n = document.getElementById(id); if (!n) return;
+  window.scrollTo({ top: n.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
+}
+
+/* ------------------------------ acceptance form ------------------------------ */
+var form = $('#acceptForm'), btn = $('#acceptBtn'), msg = $('#formMsg');
+function formValid() {
+  return $('#fAgree').checked && $('#fName').value.trim() !== '' && $('#fEmail').value.indexOf('@') > 0 && !state.sending && !state.sent;
+}
+function syncBtn() { btn.disabled = !formValid(); }
+['input', 'change'].forEach(function (ev) { form.addEventListener(ev, syncBtn); });
+
+function selectionLines() {
+  var c = calc(), labels = splitLabels();
+  var lines = ['Proposal ' + CONFIG.proposalId + ': Duco', '', 'Package: ' + c.pk.name + ', ' + (state.design === 'branded' ? 'template' : 'custom') + ' design (' + fmt(c.base) + ' ex GST, ' + CONFIG.pageCount + ' pages)'];
+  c.ads.forEach(function (a) { lines.push('Extra: ' + a.label + ' (' + fmt(a.amt) + ' ex GST)'); });
+  lines.push('Hosting: ' + (c.host ? c.host.name + ' ' + fmt(c.host.m) + '/mth ex GST' : 'Keeping current hosting'));
+  lines.push('Care plan: ' + (c.care ? c.care.name + ' ' + fmt(c.care.m) + '/mth ex GST' : 'None'));
+  lines.push('Ongoing support: ' + (c.sup ? c.sup.name + ' ' + fmt(c.sup.m) + '/mth ex GST' : 'None'));
+  lines.push('', 'One-off total: ' + fmt(c.oneOff) + ' ex GST (' + fmtc(c.oneOff + gst(c.oneOff)) + ' inc GST)',
+    'Monthly total: ' + fmt(c.monthly) + ' ex GST (' + fmtc(c.monthly + gst(c.monthly)) + ' inc GST)',
+    'Build payments: ' + c.sched.map(function (v, i) { return labels[i].label + ' ' + fmt(v); }).join(', ') + ' (ex GST)', '');
+  lines.push('Name: ' + $('#fName').value.trim(), 'Position: ' + ($('#fPos').value.trim() || '-'),
+    'Organisation: ' + ($('#fOrg').value.trim() || 'Duco'), 'Email: ' + $('#fEmail').value.trim(), '',
+    'I have read and accept this proposal and the pricing disclaimer.');
+  return { lines: lines, c: c, labels: labels };
+}
+
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  if (!formValid()) return;
+  var s = selectionLines(), c = s.c;
+  var subject = 'Proposal accepted: ' + CONFIG.proposalId + ', Duco';
+  var mailto = 'mailto:marketing@purplegiraffe.com.au?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(s.lines.join('\n'));
+  state.sending = true; syncBtn(); btn.textContent = 'Sending…'; msg.innerHTML = '';
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      access_key: CONFIG.web3FormsKey, subject: subject, from_name: 'Duco website proposal', replyto: $('#fEmail').value.trim(),
+      'Name': $('#fName').value.trim(), 'Position': $('#fPos').value.trim() || '-',
+      'Organisation': $('#fOrg').value.trim() || 'Duco', 'Email': $('#fEmail').value.trim(),
+      'Proposal': CONFIG.proposalId,
+      'Package': c.pk.name + ', ' + (state.design === 'branded' ? 'template' : 'custom') + ' design, ' + fmt(c.base) + ' ex GST (one-off)',
+      'Extras': c.ads.length ? c.ads.map(function (x) { return x.label.replace(' (hours)', ' hours') + ': ' + fmt(x.amt); }).join('; ') + ' (one-off, ex GST)' : 'None',
+      'Hosting': c.host ? c.host.name + ', ' + fmt(c.host.m) + '/mth ex GST' : 'Keeping current hosting',
+      'Care plan': c.care ? c.care.name + ', ' + fmt(c.care.m) + '/mth ex GST' : 'None',
+      'Ongoing support': c.sup ? c.sup.name + ', ' + fmt(c.sup.m) + '/mth ex GST' : 'None',
+      'One-off total': fmt(c.oneOff) + ' ex GST (' + fmtc(c.oneOff + gst(c.oneOff)) + ' inc GST)',
+      'Monthly total': fmt(c.monthly) + ' ex GST (' + fmtc(c.monthly + gst(c.monthly)) + ' inc GST)',
+      'Build payments': c.sched.map(function (v, i) { return s.labels[i].label + ' ' + fmt(v); }).join(', ') + ' (ex GST)',
+      'Accepted': 'Yes, read and accepted the proposal and the pricing disclaimer',
+      'Submitted': new Date().toLocaleString('en-AU', { timeZone: 'Australia/Adelaide' }) + ' (Adelaide time)',
+      message: s.lines.join('\n')
+    })
+  }).then(function (r) {
+    return r.json().catch(function () { return {}; }).then(function (d) {
+      if (!r.ok || d.success === false) throw new Error('send failed');
+      state.sending = false; state.sent = true; btn.textContent = 'Accepted ✓'; syncBtn();
+      msg.innerHTML = '<p class="msg ok">Thank you. Your acceptance has been sent to Purple Giraffe, and we&rsquo;ll be in touch shortly to book your kickoff.</p>';
+    });
+  }).catch(function () {
+    state.sending = false; btn.textContent = 'Accept proposal'; syncBtn();
+    msg.innerHTML = '<p class="msg bad">Sorry, that did not send. Please <a href="' + mailto + '">email your acceptance</a> instead, or call us on 08 8425 2970.</p>';
+  });
+});
+
+/* ------------------------------ PDF ------------------------------ */
+$('#pdfBtn').addEventListener('click', function () {
+  if (state.pdfBusy) return;
+  var c = calc();
+  var extras = ADDONS.filter(function (x) { return state.addons[x.id]; }).map(function (x) {
+    var info = ADDON_INFO[x.id] || {}, q = state.addons[x.id];
+    return { name: x.name.replace(' (hours)', ''), unit: info.unit || '', qty: q, price: x.price, amt: x.price * q };
+  });
+  var sel = {
+    proposalId: CONFIG.proposalId,
+    issueDate: CONFIG.issueDate, validUntil: CONFIG.validUntil, url: CONFIG.url,
+    pageCount: CONFIG.pageCount, copyModel: CONFIG.copyModel, splitLabels: splitLabels(),
+    pkg: { name: c.pk.name + ' website, ' + (state.design === 'branded' ? 'template' : 'custom') + ' design', regular: CONFIG.offer.regular, price: c.base, offered: c.offered },
+    extras: extras,
+    host: c.host ? { name: HOST_INFO.pg.name, m: c.host.m, items: HOST_INFO.pg.items } : null,
+    care: c.care ? { name: c.care.name, m: c.care.m, items: (CARE_INFO[c.care.id] || {}).items || [] } : null,
+    sup: c.sup ? { name: c.sup.name, m: c.sup.m, items: SUP_INFO[+state.sup.split('-')[1]].items } : null,
+    oneOff: c.oneOff, monthly: c.monthly, sched: c.sched,
+    pages: PAGES, redirects: REDIRECTS, stages: STAGES, stageSched: schedule(CONFIG.offer.price),
+    f: { name: $('#fName').value.trim(), position: $('#fPos').value.trim(), org: $('#fOrg').value.trim() || 'Duco' }
+  };
+  var btnPdf = $('#pdfBtn');
+  state.pdfBusy = true; btnPdf.textContent = 'Preparing PDF…';
+  var done = function () { state.pdfBusy = false; btnPdf.textContent = 'Download PDF ↓'; };
+  var fail = function () {
+    done();
+    msg.innerHTML = '<p class="msg bad">Sorry, the PDF could not be created. Please try again, or email marketing@purplegiraffe.com.au for a copy.</p>';
+  };
+  var run = function () { window.DUCOPDF(sel).then(done).catch(fail); };
+  if (window.DUCOPDF) { run(); return; }
+  var sc = document.createElement('script');
+  sc.src = '/proposals/DUCO/pdf/duco-pdf.js';
+  sc.onload = run; sc.onerror = fail;
+  document.head.appendChild(sc);
+});
+
+/* ------------------------------ scroll: progress, active section, reveals ------------------------------ */
+function onScroll() {
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  var pct = max > 0 ? Math.min(100, Math.round(window.scrollY / max * 100)) : 0;
+  $('#progBar').style.width = pct + '%';
+  $('#progLabel').textContent = pct + '%';
+}
+var ticking = false;
+window.addEventListener('scroll', function () {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(function () { onScroll(); ticking = false; });
+}, { passive: true });
+
+function initObservers() {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(function (n) { io.observe(n); });
+  } else {
+    document.querySelectorAll('[data-reveal]').forEach(function (n) { n.classList.add('in'); });
+  }
+  if ('IntersectionObserver' in window) {
+    var links = {};
+    document.querySelectorAll('#railNav a[data-nav]').forEach(function (a) { links[a.getAttribute('data-nav')] = a; });
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = e.target.id;
+        Object.keys(links).forEach(function (k) { links[k].classList.toggle('on', k === id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section, main header[id]').forEach(function (n) { so.observe(n); });
+  }
+}
+
+/* ------------------------------ init ------------------------------ */
+renderChrome();
+renderRecommendation();
+renderPages();
+renderStages();
+renderRedirects();
+renderTerms();
+renderBuilder();
+syncBtn();
+onScroll();
+initObservers();
+})();
+</script>
+</body>
+</html>
