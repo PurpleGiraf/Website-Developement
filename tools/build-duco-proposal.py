@@ -385,6 +385,38 @@ rep("  { id: 'logoAnimation', name: 'Animated Duco logo (header and home page he
 rep("  { id: 'copyReview', name: 'Copy review for SEO, GEO and AEO (hours)', price: 185, qty: true },",
     "  { id: 'copyReview', name: 'Copy review for SEO, GEO and AEO (hours)', price: 185, qty: true },\n  { id: 'logoAnimation', name: 'Animated Duco logo (header and home page hero)', price: 1480, qty: false },")
 
+
+# 22. Sitemap tiles start collapsed, showing the page name only, and open on hover or keyboard
+# focus. The detail sits in an absolutely positioned panel, so opening one tile does not push
+# the rest of the grid around. On touch screens, where there is no hover, every tile stays open.
+CARD_OLD = ('<div data-spot="" style="border-radius:22px;border:1px solid rgba(46,26,71,.08);padding:24px;'
+            'display:grid;gap:12px;align-content:start;background:#FFFFFF;transition:transform .4s cubic-bezier(.2,.7,.2,1),'
+            'border-color .4s;" style-hover="transform:translateY(-4px);border-color:rgba(107,78,145,.45);">')
+CARD_NEW = CARD_OLD.replace('<div data-spot=""', '<div data-spot="" data-pagecard="" tabindex="0"')
+rep(CARD_OLD, CARD_NEW)
+DETAIL_OLD = ('<span style="font-size:12px;color:#6B4E91;">{{ pg.slug }}</span>\n'
+              '            <ul style="margin:0;padding-left:16px;font-size:14px;color:#3D3449;display:grid;gap:4px;">\n'
+              '              <sc-for list="{{ pg.b }}" as="li" hint-placeholder-count="3"><li>{{ li }}</li></sc-for>\n'
+              '            </ul>')
+DETAIL_NEW = ('<div data-pagedetail="">\n'
+              '              <span style="font-size:12px;color:#6B4E91;">{{ pg.slug }}</span>\n'
+              '              <ul style="margin:0;padding-left:16px;font-size:14px;color:#3D3449;display:grid;gap:4px;">\n'
+              '                <sc-for list="{{ pg.b }}" as="li" hint-placeholder-count="3"><li>{{ li }}</li></sc-for>\n'
+              '              </ul>\n'
+              '            </div>')
+rep(DETAIL_OLD, DETAIL_NEW)
+
+PAGECARD_CSS = """[data-pagecard]{position:relative;cursor:default}
+[data-pagecard]:hover,[data-pagecard]:focus-visible,[data-pagecard]:focus-within{z-index:5}
+[data-pagecard]:hover,[data-pagecard]:focus-within{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
+[data-pagedetail]{position:absolute;left:-1px;right:-1px;top:100%;display:grid;gap:12px;padding:0 24px 22px;background:#FFFFFF;border:1px solid rgba(107,78,145,.45);border-top:0;border-radius:0 0 22px 22px;box-shadow:0 30px 60px -30px rgba(46,26,71,.5);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s ease,transform .25s ease,visibility .25s;pointer-events:none}
+[data-pagecard]:hover [data-pagedetail],[data-pagecard]:focus-visible [data-pagedetail],[data-pagecard]:focus-within [data-pagedetail]{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+@media (hover:none){[data-pagecard]:hover{border-bottom-left-radius:22px!important;border-bottom-right-radius:22px!important}[data-pagedetail]{position:static;opacity:1;visibility:visible;transform:none;pointer-events:auto;border:0;padding:0;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){[data-pagedetail]{transition:none}}
+@media print{[data-pagedetail]{position:static;opacity:1;visibility:visible;transform:none;border:0;padding:0;box-shadow:none}}
+"""
+rep('@keyframes fadeUp{', PAGECARD_CSS + '@keyframes fadeUp{')
+
 print('problems:', len(problems))
 for pb in problems: print(' -', pb)
 if problems: raise SystemExit('stopping: fix the patterns above')
