@@ -1,0 +1,10 @@
+---
+// Client proposal: Duco website (PG-WEB-2026-002), built from pack/DUCO-PROPOSAL-BRIEF.md and
+// Alice Fulton-Sherriff's structure email of 30 November 2026.
+// Served as-is at /proposals/DUCO/, the same pattern as the AWIW proposal. It asks search engines
+// not to index it and it is NOT in middleware.js PUBLIC yet, so the site password is still
+// required. Add /^\/proposals\/DUCO(\/.*)?$/ to PUBLIC when the link is ready to send to Duco.
+import html from '../../../proposals/duco.html?raw';
+---
+
+<Fragment set:html={html} />

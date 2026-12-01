@@ -1,0 +1,330 @@
+/* Duco website proposal PDF (PG-WEB-2026-002), in the Purple Giraffe report template:
+   cover with contents, numbered sections, purple-header tables, header line and giraffe footer strip.
+   Built in the browser from the options the reader selected, and loaded only when Download PDF is clicked.
+   Adapted from the Purple Giraffe web proposal PDF builder. */
+(function () {
+  var BASE = new URL('./', document.currentScript ? document.currentScript.src : location.href).href;
+  var PURPLE = '#2E1A47', HEAD = '#311849', TEXT = '#343433', GREY = '#545454', MUTED = '#948794', ZEBRA = '#F4F1F6', RULE = '#D9D3E0';
+  var DOC_TITLE = 'Duco Website Proposal';
+  var fmt = function (n) { return '$' + Math.round(n).toLocaleString('en-AU'); };
+  var gstOf = function (n) { return Math.round(n * 10) / 100; };
+  var fmtc = function (n) {
+    var cents = Math.round(n * 100) % 100;
+    return '$' + n.toLocaleString('en-AU', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 });
+  };
+  var plain = function (s) { return String(s).replace(/&middot;/g, '·').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&rarr;/g, '→').replace(/&amp;/g, '&'); };
+
+  function loadPdfMake() {
+    if (window.pdfMake) return Promise.resolve(window.pdfMake);
+    return new Promise(function (res, rej) {
+      var sc = document.createElement('script');
+      sc.src = BASE + 'pdfmake.min.js';
+      sc.onload = function () { res(window.pdfMake); };
+      sc.onerror = function () { rej(new Error('Could not load the PDF tool')); };
+      document.head.appendChild(sc);
+    });
+  }
+
+  var SECTIONS = [
+    'Thank you', 'What the new website will give Duco', 'Why our websites are different', 'Our recommendation',
+    'Your new website', 'How we\'ll build it', 'Why Purple Giraffe', 'Nothing gets lost in the move',
+    'Your investment', 'How we work together', 'Next steps and acceptance', 'Pricing disclaimer'
+  ];
+  var n = 0;
+  function h1(t) { n += 1; return { text: n + '. ' + t, style: 'h1', headlineLevel: 1, pageBreak: 'before' }; }
+  function h1Flow(t) { n += 1; return { text: n + '. ' + t, style: 'h1', headlineLevel: 1, margin: [0, 22, 0, 10] }; }
+  function h2(t) { return { text: t, style: 'h2', headlineLevel: 2 }; }
+  function p(t, o) { return Object.assign({ text: t, style: 'body' }, o || {}); }
+  function ul(items) { return { ul: items, style: 'list' }; }
+  function cell(t, o) { return Object.assign({ text: t, style: 'td' }, o || {}); }
+  function bullets(arr) { return { ul: arr, fontSize: 9, lineHeight: 1.25, color: TEXT }; }
+  function table(headers, rows, widths) {
+    var body = [headers.map(function (h) { return { text: h, style: 'th' }; })].concat(rows.map(function (r) {
+      return r.map(function (c) { return typeof c === 'string' ? cell(c) : c; });
+    }));
+    return {
+      table: { headerRows: 1, widths: widths, body: body, dontBreakRows: true },
+      layout: {
+        fillColor: function (i) { return i === 0 ? PURPLE : (i % 2 === 0 ? ZEBRA : null); },
+        hLineWidth: function () { return 0.5; }, vLineWidth: function () { return 0.5; },
+        hLineColor: function (i) { return i <= 1 ? PURPLE : RULE; }, vLineColor: function () { return RULE; },
+        paddingLeft: function () { return 6; }, paddingRight: function () { return 6; },
+        paddingTop: function () { return 5; }, paddingBottom: function () { return 5; }
+      },
+      margin: [0, 0, 0, 10]
+    };
+  }
+
+  function build(sel) {
+    n = 0;
+    var c = [];
+    var sched = sel.sched, labels = sel.splitLabels;
+    var dateLine = 'Date: ' + (sel.issueDate || 'to be confirmed') + ' · Valid until ' + (sel.validUntil || '30 days from issue');
+    var clientCopy = sel.copyModel === 'pg';
+
+    // Cover
+    c.push({ columns: [{ image: 'pgLogo', width: 150 }, { text: 'Duco', alignment: 'right', bold: true, fontSize: 34, color: PURPLE, margin: [0, 54, 0, 0] }], margin: [0, 0, 0, 22] });
+    c.push({ text: 'Website Proposal', bold: true, fontSize: 36, color: PURPLE, lineHeight: 1, margin: [0, 0, 0, 6] });
+    c.push({ text: 'A website that shows what Duco’s engineers know', bold: true, fontSize: 13, color: MUTED, margin: [0, 0, 0, 24] });
+    var half = Math.ceil(SECTIONS.length / 2), tocRows = [];
+    for (var i = 0; i < half; i++) {
+      var r = [];
+      [i, i + half].forEach(function (k) {
+        if (k < SECTIONS.length) {
+          r.push({ text: (k + 1 < 10 ? '0' : '') + (k + 1), bold: true, fontSize: 14, color: PURPLE, lineHeight: 1 });
+          r.push({ text: SECTIONS[k], fontSize: 10, color: TEXT, margin: [0, 2, 8, 0] });
+        } else { r.push({ text: '' }); r.push({ text: '' }); }
+      });
+      tocRows.push(r);
+    }
+    c.push({
+      table: { widths: ['*'], body: [[{ stack: [
+        { text: 'Contents', bold: true, fontSize: 16, color: TEXT, margin: [0, 0, 0, 10] },
+        { table: { widths: [26, '*', 26, '*'], body: tocRows }, layout: { hLineWidth: function () { return 0; }, vLineWidth: function () { return 0; }, paddingTop: function () { return 5; }, paddingBottom: function () { return 5; }, paddingLeft: function () { return 0; }, paddingRight: function () { return 0; } } }
+      ] }]] },
+      layout: { fillColor: function () { return ZEBRA; }, hLineWidth: function () { return 0; }, vLineWidth: function () { return 0; }, paddingLeft: function () { return 16; }, paddingRight: function () { return 16; }, paddingTop: function () { return 14; }, paddingBottom: function () { return 14; } },
+      margin: [0, 0, 0, 20]
+    });
+    c.push({ text: 'Prepared for: Duco', bold: true, fontSize: 9, color: MUTED });
+    c.push({ text: 'Proposal: ' + sel.proposalId, bold: true, fontSize: 9, color: MUTED });
+    c.push({ text: dateLine, bold: true, fontSize: 9, color: MUTED });
+
+    // 1. Thank you
+    c.push(h1(SECTIONS[0]));
+    c.push(p('Thank you for the opportunity to provide this proposal for a new Duco website.', { bold: true, color: PURPLE }));
+    c.push(p('The following pages set out how we’ll build it and our interpretation of our discussions about what Duco needs. We have provided some options for your consideration.'));
+    c.push(p('As your outsourced marketing team, we already know Duco well, from your marketing action plan through to your Essential Eight, Endpoint Foundation and ServiceNow content, and this website brings that work together in one place. Our goal is to support your business as if we are your internal marketing team, we simply don’t sit in your office. “When you win, we win.”'));
+    c.push({ text: 'Lynda Schenk', bold: true, color: PURPLE, fontSize: 10, margin: [0, 10, 0, 0] });
+    c.push({ text: 'Head Giraffe, Purple Giraffe', color: MUTED, fontSize: 9, margin: [0, 0, 0, 6] });
+
+    // 2. Objective
+    c.push(h1Flow(SECTIONS[1]));
+    c.push(table(['Outcome', 'What it means for Duco'], [
+      ['Clear paths for the people who buy from Duco', 'Routes from the home page for IT managers, CIOs, ServiceNow platform owners and MSPs, organised by what Duco helps with and how Duco works with you.'],
+      ['A design that follows the Duco brand', 'Light and white-led, with Duco’s blue and grey in the hero, your current icons and your brand guidelines throughout, plus an animated Duco logo as an option.'],
+      ['Specialist expertise front and centre', 'Dedicated pages for Essential Eight, Endpoint Foundation and ServiceNow Domain Separation, so buyers see depth, not a list of services.'],
+      ['Found on Google and in AI search', 'Question-led page structure, schema and an Essential Eight content hub, set up for SEO, GEO and AEO from day one.'],
+      ['Proof that builds trust', 'Client logos, partner logos, testimonials and case studies (named only with each client’s permission), plus an FAQ on the home page.'],
+      ['Secure, accessible and easy to update', 'Built to WCAG 2.2 AA on WordPress, with recorded training videos for your team and security updates on the care plan.']
+    ], [160, '*']));
+
+    // 3. Different
+    c.push(h1(SECTIONS[2]));
+    c.push(h2('A marketing asset, not just a build'));
+    c.push(p('Most websites are built by developers to a brief. Ours are planned and built by a team of marketing consultants, so your website works as a marketing asset from day one.'));
+    c.push(ul(['Planned around Duco’s buyers and the actions you want them to take', 'Clear routes for IT leaders, platform owners and partners', 'Set up to support your LinkedIn, email, events and webinars']));
+    c.push(h2('Found on Google and in AI search'));
+    c.push(p('Our AI and digital team sets the website up for search from the start, including the AI tools more people now use to shortlist IT providers.'));
+    c.push(ul(['Page structure, meta titles and descriptions, and schema for SEO', 'Clear, well-structured answers for GEO and AEO', 'Performance: fast load times, mobile first, images compressed', 'Tracking from launch with GA4, Tag Manager and Search Console']));
+    c.push(table(['Term', 'Stands for', 'What it does'], [
+      ['SEO', 'Search engine optimisation', 'Helping you rank in Google and Bing.'],
+      ['GEO', 'Generative engine optimisation', 'Helping ChatGPT, Perplexity and Google AI Overviews understand, reference and recommend you.'],
+      ['AEO', 'Answer engine optimisation', 'Structuring content to directly answer the questions IT leaders ask, like what the Essential Eight requires and where Intune fits.']
+    ], [40, 140, '*']));
+
+    // 4. Recommendation
+    c.push(h1(SECTIONS[3]));
+    c.push(p([{ text: 'Authority website, template design, with Care. ', bold: true, color: PURPLE },
+      sel.pageCount + ' pages on WordPress, styled to the Duco brand. Approximately 3 to 4 weeks of build time, once the proposal is signed and final copy and images are approved.']));
+    c.push(table(['Why this fits Duco', ''], [
+      ['Authority fits the structure', 'Duco’s new menu has eight solution areas plus specialist pages, which needs more than Growth’s 10 pages. Authority covers up to 20, and the two extra pages Duco needs (Our clients and Airia) are included, with SEO and AI visibility set up and redirects included.'],
+      ['Template design, because the Duco brand is already defined', 'We style our framework to Duco’s logo, colours, icons and guidelines. It’s faster and keeps the budget on the specialist pages that win work.'],
+      ['Care keeps it current', 'Plugin, theme and security updates, backups, a monthly report and small changes each month. For a cyber security business, an unpatched website isn’t an option.'],
+      ['Your marketing package keeps it growing', 'After launch, website content can come out of Duco’s existing 20-hour monthly marketing package, starting with the Essential Eight articles. If you want more momentum, Ongoing Support adds dedicated website hours.']
+    ], [160, '*']));
+
+    // 5. Sitemap
+    c.push(h1(SECTIONS[4]));
+    c.push(p(sel.pageCount + ' pages, one clear structure. The new site follows the structure we’ve agreed with you: Solutions split into What we help with and How we work with you, then Industries, Testimonials, Insights, About Duco, Careers and Contact. Specialist pages sit under the service they belong to, and every insight and case study uses one article template.'));
+    c.push(table(['Page', 'Address', 'What’s on it', 'Status'], sel.pages.map(function (pg) {
+      return [cell(pg.n, { bold: true }), cell(pg.slug), bullets(pg.b), cell(pg.tag)];
+    }), [82, 92, '*', 62]));
+    c.push(h2('Your copy'));
+    c.push(p(clientCopy
+      ? 'Purple Giraffe writes the copy for every page from your current website, our existing Duco content and a keyword plan, with one round of your feedback. Your subject matter experts review the technical pages before launch.'
+      : 'Duco supplies the copy for each page, starting from your current website and the material we’ve already developed together (Essential Eight, Endpoint Foundation, Domain Separation). We place it into the new design, format it for the web with headings, links and meta titles and descriptions, and flag anything that needs your attention. Technical pages are reviewed by your subject matter experts before launch. If you’d like us to write or rework the copy for SEO, GEO and AEO, this is an optional item in the investment.'));
+
+    // 6. Process
+    c.push(h1(SECTIONS[5]));
+    c.push(p('Four stages, approximately 3 to 4 weeks. Timing starts once we have signed agreement to proceed, final approved copy and images. Purple Giraffe will provide updates across the stages identified below. The timeline pauses while we wait on Duco’s feedback or approvals.'));
+    c.push(table(['Stage', 'What happens', 'From Duco', 'Invoiced'], sel.stages.map(function (s, i) {
+      var inv = i < sel.stageSched.length
+        ? cell([{ text: labels[i].label + ' ' + labels[i].pct + '\n' }, { text: fmt(sel.stageSched[i]), bold: true }])
+        : cell('Included');
+      return [
+        cell([{ text: s.n + '\n', bold: true }, { text: s.when + ' of build time', color: MUTED }]),
+        bullets(s.does), cell(s.from), inv
+      ];
+    }), [92, '*', 100, 70]));
+    c.push(h2('The full scope, phase by phase'));
+    c.push(table(['Phase', 'Included'], [
+      [cell('Strategy', { bold: true }), bullets(['Planning around Duco’s objectives, so the website works visually and in its content', 'User pathways and a sitemap that set the page structure, layout and flow of content', 'A dedicated project contact for the whole project'])],
+      [cell('Design', { bold: true }), bullets(['Home page and internal page templates based on the agreed sitemap', 'Works on phone, tablet and computer', 'Duco branding and icons throughout, following your brand guidelines', 'Quick links to the main areas: What we help with, How we work with you, Insights and Contact', 'Duco’s own photography, or licensed stock at cost if needed'])],
+      [cell('Development', { bold: true }), bullets(['WordPress, so your team can update pages and insights through a simple login', 'On-page SEO: titles, meta descriptions, headings and schema', 'GEO and AEO: clear answers and structured content AI tools understand', 'GA4, Google Tag Manager and Search Console', 'Enquiry forms emailed to you and stored as a safeguard', 'LinkedIn in the footer, and click to call on mobile', 'Accessibility to WCAG 2.2 AA'])],
+      [cell('Deployment', { bold: true }), bullets(['Copy placed on all pages', 'Built on staging and moved live on your approval', 'Tested on current Chrome, Safari, Edge and Firefox', 'Permanent redirects from your current addresses', 'Recorded training videos and 30 days of fixes'])]
+    ], [80, '*']));
+
+    // 7. Why Purple Giraffe
+    c.push(h1(SECTIONS[6]));
+    c.push(p('Purple Giraffe was founded in 2014 when marketing expert Lynda Schenk saw the growing need for outsourced marketing consultants. Now with offices in South Australia, Western Australia and Queensland, Purple Giraffe offers end-to-end outsourced marketing consulting services to our clients. We’re strategically driven, and we adapt our offering to suit each client’s needs, with their specific target market in mind.'));
+    c.push({ image: 'team', fit: [451, 190], alignment: 'center', margin: [0, 2, 0, 12] });
+    c.push(h2('Your project team'));
+    c.push({ unbreakable: true, stack: [
+      { text: 'Alice Fulton-Sherriff', bold: true, fontSize: 10.5, color: PURPLE },
+      { text: 'Marketing Consultant', fontSize: 8.5, color: MUTED, margin: [0, 1, 0, 4] },
+      { text: 'Alice is a marketing professional with more than a decade of experience helping businesses grow their reach, across industries including tourism, hospitality, wine, finance, healthcare, construction and trades, and IT. She already works closely with Duco, and her expertise spans digital marketing, paid and organic social, content, events and business development, including SEO, AEO, and Google and Meta Ads.', style: 'small' }
+    ], margin: [0, 0, 0, 12] });
+    c.push({ unbreakable: true, columns: [{ image: 'suba', width: 58 }, { stack: [
+      { text: 'Suba Thiyagarajah', bold: true, fontSize: 10.5, color: PURPLE },
+      { text: 'AI and Digital Solutions Consultant', fontSize: 8.5, color: MUTED, margin: [0, 1, 0, 4] },
+      { text: 'Suba brings over eight years of experience across digital project management, operations and AI. He has built and scaled delivery teams across the UK, Sri Lanka and Australia, with depth in the health and medical sector. At Purple Giraffe, Suba leads the way on AI and digital solutions for both the team and our clients, turning complex challenges into simple, practical solutions, whether that is implementing AI, delivering website projects or improving systems.', style: 'small' }
+    ], margin: [12, 0, 0, 0] }], margin: [0, 0, 0, 12] });
+    c.push(h2('What our clients say'));
+    c.push(table(['Client', 'What they said'], [
+      ['Riverland Wine', '“They do everything to a very high quality. They get things done.”'],
+      ['Purple Giraffe client', '“I would thoroughly recommend Purple Giraffe. Their staff is experienced and they understand our brand.”'],
+      ['Purple Giraffe client', '“The return on investment that you will get with them is absolutely brilliant.”']
+    ], [100, '*']));
+    var vids = [['Purple Giraffe testimonial highlights', 'https://vimeo.com/848960312/b4deaee89b'], ['Magain', 'https://vimeo.com/1161264603/415b14a6fb'], ['Treasure Boxes', 'https://vimeo.com/1123788160/a758795ade'], ['ARAS', 'https://vimeo.com/1116673613/370a7cb05d'], ['PRG Strategic Advisors', 'https://vimeo.com/1115071689/511a2dda3f']];
+    c.push({ ul: vids.map(function (v) { return { text: [{ text: v[0], bold: true, color: PURPLE, link: v[1] }, { text: ': watch the video testimonial', link: v[1] }] }; }), style: 'list' });
+
+    // 8. Protect
+    c.push(h1(SECTIONS[7]));
+    c.push(p('Duco’s current website already has pages that Google indexes and partners link to: your solution pages, case studies and articles. Every address is reviewed with you: it moves to its new home with a permanent redirect, or, where a page may no longer be needed, we agree together whether to move it into the new design or retire it.'));
+    c.push(table(['Current address', 'What happens'], sel.redirects.map(function (r) {
+      var to = plain(r[1]);
+      return [cell(plain(r[0])), cell(to.charAt(0) === '/' ? 'Permanent redirect to ' + to : to.charAt(0).toUpperCase() + to.slice(1))];
+    }), [200, '*']));
+    c.push(p('Current addresses taken from the pages Google ranks today (Semrush, Australia, 1 December 2026). The full list is agreed with you in stage 1.', { style: 'small' }));
+
+    // 9. Investment
+    c.push(h1(SECTIONS[8]));
+    c.push(p('The package and options below are the ones selected in the online proposal. All prices are in Australian dollars and exclude GST unless shown otherwise.'));
+    c.push(h2('One-off'));
+    var one = [[cell([{ text: sel.pkg.name, bold: true }, { text: '\n' + sel.pageCount + ' pages · WordPress · approximately 3 to 4 weeks of build time.' +
+      (sel.pkg.offered && sel.pkg.regular > sel.pkg.price ? ' Case study partner price (regular price ' + fmt(sel.pkg.regular) + ').' : ''), color: MUTED }]), cell('1'), cell(fmt(sel.pkg.price), { alignment: 'right' })]];
+    sel.extras.forEach(function (x) {
+      one.push([cell([{ text: x.name, bold: true }, { text: '\n' + fmt(x.price) + ' ' + x.unit + ', ex GST', color: MUTED }]), cell(String(x.qty)), cell(fmt(x.amt), { alignment: 'right' })]);
+    });
+    if (!sel.extras.length) one.push([cell('No extras selected', { color: MUTED }), cell(''), cell('$0', { alignment: 'right' })]);
+    one.push([cell('One-off total, ex GST', { bold: true, color: PURPLE }), cell(''), cell(fmt(sel.oneOff), { bold: true, color: PURPLE, alignment: 'right' })]);
+    one.push([cell('GST'), cell(''), cell(fmtc(gstOf(sel.oneOff)), { alignment: 'right' })]);
+    one.push([cell('One-off total, inc GST', { bold: true }), cell(''), cell(fmtc(sel.oneOff + gstOf(sel.oneOff)), { bold: true, alignment: 'right' })]);
+    c.push(table(['Item', 'Qty', 'Amount'], one, ['*', 30, 80]));
+    c.push(h2('Monthly'));
+    var mon = [];
+    function mrow(label, item, none) {
+      if (!item) { mon.push([cell([{ text: label, bold: true }, { text: '\n' + none, color: MUTED }]), cell('$0', { alignment: 'right' })]); return; }
+      mon.push([cell([{ text: label + ': ' + item.name, bold: true }, { text: '\n' + (item.items || []).join('; '), color: MUTED }]), cell(fmt(item.m) + '/mth', { alignment: 'right' })]);
+    }
+    mrow('Hosting', sel.host, 'Keeping your current hosting provider');
+    mrow('Care plan', sel.care, 'No care plan selected');
+    mrow('Ongoing support', sel.sup, 'None selected. Website content can come out of your existing 20-hour monthly marketing package. One-off changes are $185 per hour ex GST (1 hour minimum), or $930 ex GST for a 5-hour block used within 3 months.');
+    mon.push([cell('Monthly total, ex GST', { bold: true, color: PURPLE }), cell(fmt(sel.monthly) + '/mth', { bold: true, color: PURPLE, alignment: 'right' })]);
+    mon.push([cell('Monthly total, inc GST', { bold: true }), cell(fmtc(sel.monthly + gstOf(sel.monthly)) + '/mth', { bold: true, alignment: 'right' })]);
+    c.push(table(['Service', 'Amount'], mon, ['*', 90]));
+    c.push(h2('Build payments'));
+    c.push(table(labels.map(function (l) { return l.label + ' (' + l.pct + ')'; }),
+      [sched.map(function (v) { return cell(fmt(v), { bold: true, color: PURPLE, fontSize: 11 }); })],
+      labels.map(function () { return '*'; })));
+    c.push(p('Third-party running costs (like domains and premium plugins) are paid directly by you, as is the Maison Neue web font licence if it is used. To start, we’ll need access to your hosting account or hosting provider. Care, hosting and ongoing support are billed monthly, with 30 days’ notice to cancel.', { style: 'small' }));
+
+    // 10. Terms
+    c.push(h1(SECTIONS[9]));
+    c.push(p('Clear terms. No surprises.', { bold: true, color: PURPLE }));
+    c.push(table(['Term', 'What it means'], [
+      ['Review rounds', 'Two rounds of feedback on the working site. Extra rounds are $370 (ex GST) each.'],
+      ['Feedback', 'One person on your side consolidates feedback and returns it within 2 business days per round. Delays move the timeline, not the price.'],
+      ['Timeline', 'Approximately 3 to 4 weeks of build time, starting once the proposal is signed and final copy and images are approved. The timeline pauses while we wait on feedback or approvals.'],
+      ['Defects and changes', 'A defect is something that doesn’t work or doesn’t match what was approved, and we fix it free. A change is anything new, and we quote it before starting.'],
+      ['Warranty', '30 days of fixes after launch.'],
+      ['You own your accounts', 'Your domain, analytics and other accounts stay in your name. We get access, never ownership.'],
+      ['Ownership of your site', 'The design and content transfer to you on final payment. Licensed third-party items (like themes and fonts) stay under their own licences.'],
+      ['Your content', (clientCopy ? 'Purple Giraffe writes the copy and Duco supplies images and brand assets.' : 'Duco supplies the copy and images. We place and format them, and flag anything that needs your attention.') + ' Technical claims (for example Essential Eight scope) are confirmed by your subject matter experts before launch.'],
+      ['Case study', 'The case study partner price includes permission for Purple Giraffe to feature the Duco website as a case study, with Duco approving the case study content before it’s published.'],
+      ['Training and handover', 'Recorded training videos for your team, and every login and account handed over at launch.']
+    ], [130, '*']));
+
+    // 11. Next steps and acceptance
+    c.push(h1(SECTIONS[10]));
+    c.push({ ol: ['Accept below.', 'We add the website project to your existing agreement with Purple Giraffe (signed September 2026), so there’s no new contract to read.', 'We book your kickoff call with Jason and the team.'], style: 'list' });
+    var line = function (label, val) {
+      return { stack: [
+        { text: label, fontSize: 8, color: MUTED, bold: true },
+        { text: val || ' ', fontSize: 10.5, color: PURPLE, margin: [0, 8, 0, 3] },
+        { canvas: [{ type: 'line', x1: 0, y1: 0, x2: 205, y2: 0, lineWidth: 0.6, lineColor: MUTED }] }
+      ], margin: [0, 0, 0, 16] };
+    };
+    c.push({ unbreakable: true, stack: [
+      h2('Acceptance'),
+      p('By signing, you confirm you have read and accept this proposal, the selection in section 9 and the pricing disclaimer. Sign and return this page to marketing@purplegiraffe.com.au, or accept online at ' + sel.url),
+      { columns: [line('Name', sel.f.name), line('Position', sel.f.position)], columnGap: 24, margin: [0, 8, 0, 0] },
+      { columns: [line('Organisation', sel.f.org), line('Date')], columnGap: 24 },
+      { columns: [line('Signature'), { text: '' }], columnGap: 24 },
+      p('Questions first? Call 08 8425 2970 or email marketing@purplegiraffe.com.au.', { style: 'small' })
+    ] });
+
+    // 12. Disclaimer
+    c.push(h1(SECTIONS[11]));
+    c.push(h2('This proposal does not include'));
+    c.push(ul(['Any variations to the scope set out in this proposal. All variations or additional fees will be quoted as a fixed price or hourly rate that you agree to in writing before any work starts', 'Graphic design such as infographics or iconography. This can be part of an outsourced marketing package or quoted as a standalone project', 'Any once-off or ongoing fees for third-party applications or website running costs (for example premium themes, plugins, domain registration, payment gateway fees and business email)', 'Any costs from delays caused by faults or defects in a third-party service', 'Any costs to Purple Giraffe from interruptions caused by the client’s action or inaction', 'Custom web applications, portals, multilingual websites or complex platform migrations']));
+    c.push(h2('You’ll need to provide'));
+    c.push(ul(['Copy for your terms and conditions and privacy policy', 'All branding, images and video for the website, including logo files in vector format and your current icon set', 'The logo animation file, if one exists, for the animated header and home page graphic', 'Access to your domain, hosting and existing website accounts (these stay in your name)', 'One person to consolidate website feedback, returned within 2 business days per review round', 'Technical review of the Essential Eight, Endpoint Foundation and Domain Separation pages by your subject matter experts']));
+    c.push(h2('Billing'));
+    c.push(ul(['Website projects are billed in ' + (labels.length === 3 ? 'three' : 'four') + ' parts: ' +
+      labels.map(function (l) { return l.pct + ' ' + l.label.toLowerCase(); }).join(', ') + '. Invoices are due within 7 days',
+      'Care, hosting and ongoing support are billed monthly, with 30 days’ notice to cancel']));
+    c.push(h2('Typical running costs paid directly by you'));
+    c.push(p('Indicative, so check current pricing: domain about $15 to $30 a year; premium plugins, budget $0 to $200 a month; Maison Neue web font licence, if used, quoted by the foundry. Card fees depend on your payment gateway.'));
+    c.push({ text: [{ text: 'When you win, ' }, { text: 'we win.', color: MUTED }], bold: true, fontSize: 18, color: PURPLE, margin: [0, 24, 0, 0] });
+
+    // Keep small tables whole, and keep a subheading with the table under it.
+    var out = [];
+    for (var k = 0; k < c.length; k++) {
+      var node = c[k], next = c[k + 1];
+      var small = function (x) { return x && x.table && x.table.body && x.table.body.length <= 7; };
+      if (node && node.style === 'h2' && small(next)) { out.push({ unbreakable: true, stack: [node, next] }); k++; continue; }
+      if (small(node) && node.table.headerRows) { out.push({ unbreakable: true, stack: [node] }); continue; }
+      out.push(node);
+    }
+    return out;
+  }
+
+  function docDefinition(sel) {
+    return {
+      pageSize: 'A4',
+      pageMargins: [72, 72, 72, 90],
+      info: { title: 'Website proposal for Duco', author: 'Purple Giraffe', subject: sel.proposalId },
+      defaultStyle: { font: 'Body', fontSize: 10, color: TEXT, lineHeight: 1.3 },
+      styles: {
+        h1: { bold: true, fontSize: 16, color: PURPLE, margin: [0, 0, 0, 10] },
+        h2: { bold: true, fontSize: 12, color: MUTED, margin: [0, 8, 0, 6] },
+        body: { fontSize: 10, color: TEXT, lineHeight: 1.35, margin: [0, 0, 0, 8] },
+        small: { fontSize: 8.5, color: GREY, lineHeight: 1.3 },
+        list: { fontSize: 10, color: TEXT, lineHeight: 1.35, margin: [0, 0, 0, 8] },
+        th: { bold: true, fontSize: 9, color: '#FFFFFF' },
+        td: { fontSize: 9, color: TEXT, lineHeight: 1.25 }
+      },
+      images: { pgLogo: BASE + 'pg-logo-stacked.png', team: BASE + 'team.jpg', suba: BASE + 'suba.jpg', strip: BASE + 'footer-strip.png' },
+      header: function (page) {
+        if (page === 1) return null;
+        return { text: [{ text: DOC_TITLE, color: GREY }, { text: '  |  ', color: MUTED }, { text: 'Purple Giraffe', color: GREY }, { text: '  |  ', color: MUTED }, { text: 'page ' + (page - 1), color: HEAD }], bold: true, fontSize: 8.5, alignment: 'right', margin: [72, 34, 40, 0] };
+      },
+      background: function (page) {
+        if (page === 1) return { text: 'Confidential: prepared for Duco', fontSize: 8, color: TEXT, absolutePosition: { x: 72, y: 790 } };
+        return { image: 'strip', width: 610, absolutePosition: { x: 0, y: 778 } };
+      },
+      pageBreakBefore: function (node, following) { return !!node.headlineLevel && following.length === 0; },
+      content: build(sel)
+    };
+  }
+
+  window.DUCOPDF = function (sel) {
+    return loadPdfMake().then(function (pdfMake) {
+      pdfMake.fonts = { Body: { normal: BASE + 'NordiquePro-Regular.otf', bold: BASE + 'NordiquePro-Semibold.otf', italics: BASE + 'NordiquePro-Regular.otf', bolditalics: BASE + 'NordiquePro-Semibold.otf' } };
+      var doc = pdfMake.createPdf(docDefinition(sel));
+      return new Promise(function (res) { doc.download('Duco-website-proposal-Purple-Giraffe.pdf', res); });
+    });
+  };
+  window.DUCOPDF.definition = docDefinition;
+})();
