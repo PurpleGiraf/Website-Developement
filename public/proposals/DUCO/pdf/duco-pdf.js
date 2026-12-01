@@ -14,6 +14,51 @@
   };
   var plain = function (s) { return String(s).replace(/&middot;/g, '·').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&rarr;/g, '→').replace(/&amp;/g, '&'); };
 
+
+  // Proposal content. The page passes the reader's selection; everything else is fixed here.
+  var PAGE_COUNT = 22, COPY_MODEL = 'client';
+  var URL_LIVE = 'websitedevelopment.purplegiraffetower.com/proposals/DUCO/';
+  var SPLIT = [{ label: 'On signing', pct: '25%' }, { label: 'After design', pct: '25%' },
+               { label: 'After build', pct: '35%' }, { label: 'At go-live', pct: '15%' }];
+  var STAGE_SCHED = [1625, 1625, 2275, 975];
+  var PAGES = [
+    ['Home', '/', 'Rebuild', ['IT services in Adelaide, and across Australia, said in one line', 'Two routes: What we help with, How we work with you', 'Client and partner logos, testimonial highlights', 'FAQ for IT leaders, with FAQPage schema']],
+    ['Cyber security', '/solutions/cyber-security/', 'Rebuild', ['Advisory and governance: risk and maturity assessments, security review and roadmap', 'Framework alignment: Essential Eight and SMB1001', 'Managed security: Duco SOC and MDR with Arctic Wolf, managed risk, security awareness, concierge service', 'CISO service, and a Start with your devices link to Endpoint Foundation']],
+    ['Essential Eight', '/solutions/cyber-security/essential-eight/', 'New', ['What the Essential Eight is, and what each maturity level asks for', 'Where Intune and Endpoint Foundation fit, and where their scope stops', 'Hub for the articles on Intune, Maturity Level 2, Autopilot and LAPS']],
+    ['Endpoint Foundation', '/solutions/managed-it/endpoint-foundation/', 'New', ['Duco\u2019s productised Intune deployment, explained plainly', 'What is included, what you need to provide, how long it takes', 'Case study proof, with client permission']],
+    ['Cloud, Azure and M365', '/solutions/cloud/', 'Rebuild', ['Cloud assessments and advisory', 'Migration, optimisation and FinOps discovery', 'Managed infrastructure and MSA support', 'M365 services, including SharePoint']],
+    ['ServiceNow', '/solutions/servicenow/', 'Rebuild', ['ServiceNow as a Service: one managed platform on subscription, for SMBs', 'Implementation, advisory, platform reviews and roadmaps', 'Modules: ITSM, CRM, field services, operations, asset management, AI and automation']],
+    ['Domain Separation', '/solutions/servicenow/domain-separation/', 'New', ['Who needs it: multi-entity organisations, government and MSPs', 'Why the domain design has to come before CSM, HRSD, FSM or SecOps', 'How Duco approaches it']],
+    ['Data and AI', '/solutions/data-and-ai/', 'Rebuild', ['AI advisory and readiness assessment', 'Use case workshops, fast-start builds and agent implementation', 'Data standardisation, AI monitoring and enterprise support', 'Link to the Airia partner page']],
+    ['Airia', '/solutions/data-and-ai/airia/', 'Rebuild', ['Duco and Airia: what the partnership gives clients', 'How Duco implements and supports Airia', 'Enquiry form']],
+    ['Managed IT services', '/solutions/managed-it/', 'Rebuild', ['Endpoints and devices: patching, Intune and Autopilot, hardware, deskside support', 'Identity and access with Microsoft Entra ID', 'Infrastructure, networks, monitoring, backup and recovery']],
+    ['ICT professional services', '/solutions/professional-services/', 'New', ['Project work: M365 and SharePoint, devices, networks and infrastructure', 'ICT roadmaps and strategy', 'Cyber security projects']],
+    ['Resource augmentation', '/solutions/resource-augmentation/', 'Replaces Staff augmentation', ['Short and long-term engagements', 'Microsoft, cloud, ServiceNow, cyber and infrastructure specialists', 'Support desk, solution architects, senior project managers, cleared ICT resources']],
+    ['Strategic advisory', '/solutions/strategic-advisory/', 'New', ['One hub for Duco\u2019s advisory offers', 'ICT roadmaps, CISO service, ServiceNow strategy, AI readiness']],
+    ['Industries', '/industries/', 'New', ['Government, MSPs, professional services and enterprise', 'What Duco does for each, with links to the right services']],
+    ['Testimonials', '/testimonials/', 'Rebuild', ['Video and written testimonials', 'Case studies, named only with client permission']],
+    ['Our clients', '/clients/', 'New', ['Current client logos, grouped by industry', 'Links to case studies where clients have approved them']],
+    ['Insights', '/insights/', 'Replaces Outputs', ['Articles, news and case studies in one filterable list', 'Named authors from the Duco team']],
+    ['Article', '/insights/<post-name>/', 'New', ['One template for articles, news and case studies', 'Author, date, featured image and share links', 'Related posts, with Article schema']],
+    ['About Duco', '/about/', 'Rebuild', ['Duco\u2019s story, built in Adelaide', 'The team, with Person schema', 'Partner logos section, also on the home page']],
+    ['Careers', '/careers/', 'Rebuild', ['Why join Duco', 'Current roles']],
+    ['Contact', '/contact/', 'Rebuild', ['Current contact details and enquiry form', 'LinkedIn link']],
+    ['Privacy policy', '/privacy/ (linked in the footer)', 'Tidy', ['What is collected and why', 'Linked from every form']]
+  ];
+  var REDIRECTS = [
+    ['/solutions/managed-it-services/', '/solutions/managed-it/'], ['/solutions/cloud-platform/', '/solutions/cloud/'],
+    ['/solutions/servicenow-consultancy/', '/solutions/servicenow/'], ['/solutions/staff-augmentation/', '/solutions/resource-augmentation/'],
+    ['/solutions/airia-enterprise-ai-consultancy/', '/solutions/data-and-ai/airia/'], ['/outputs/ and /outputs/<post>/', '/insights/'],
+    ['/case-studies/', '/testimonials/'], ['/why-duco/', '/about/'], ['/about/ and /contact/', 'kept \u00B7 same URL'],
+    ['/contact/careers/', '/careers/'], ['other pages and posts', 'reviewed with you \u00B7 move or retire']
+  ];
+  var STAGES = [
+    { n: '1. Discovery and setup', when: 'About 3 days', does: ['Kickoff call with Jason and the team to confirm goals, buyers, pages and timing', 'Access to your hosting provider, domain and current website', 'A staging site set up and hidden from search engines', 'Final sitemap and redirect map agreed'], from: 'Access details, your copy, images and brand assets (logo files, icons, and the logo animation file if you have one), and one contact for feedback.' },
+    { n: '2. Design', when: 'About 1 week', does: ['Our framework styled to the Duco brand, following your brand guidelines', 'Page templates for every page type: home, service, specialist, article, listing and contact', 'Light and white-led, with Duco\u2019s blue and grey in the top fold and lighter blues marking each section'], from: 'Feedback within 2 business days.' },
+    { n: '3. Build and content', when: 'About 1.5 to 2 weeks', does: ['Twenty-two pages built on WordPress from the approved design, including the article template', 'Your copy placed and formatted, with meta titles and descriptions', 'Schema (Organization, Service, FAQPage and Article), forms and tracking set up', 'Two rounds of feedback on the working website'], from: 'Review of the working website, and technical review of the Essential Eight, Endpoint Foundation and Domain Separation pages by your subject matter experts.' },
+    { n: '4. Launch and training', when: 'About 3 days', does: ['Redirects switched on and tested', 'Speed, image and mobile optimisation', 'Real-device testing and go-live, then checks within 48 hours', 'Recorded training videos and 30 days of fixes'], from: 'Sign-off to go live.' }
+  ];
+
   function loadPdfMake() {
     if (window.pdfMake) return Promise.resolve(window.pdfMake);
     return new Promise(function (res, rej) {
@@ -58,9 +103,9 @@
   function build(sel) {
     n = 0;
     var c = [];
-    var sched = sel.sched, labels = sel.splitLabels;
-    var dateLine = 'Date: ' + (sel.issueDate || 'to be confirmed') + ' · Valid until ' + (sel.validUntil || '30 days from issue');
-    var clientCopy = sel.copyModel === 'pg';
+    var sched = sel.sched, labels = SPLIT;
+    var dateLine = 'Date: ' + (sel.issueDate || '1 December 2026') + ' · Valid until ' + (sel.validUntil || '31 December 2026');
+    var clientCopy = COPY_MODEL === 'pg';
 
     // Cover
     c.push({ columns: [{ image: 'pgLogo', width: 150 }, { text: 'Duco', alignment: 'right', bold: true, fontSize: 34, color: PURPLE, margin: [0, 54, 0, 0] }], margin: [0, 0, 0, 22] });
@@ -86,7 +131,7 @@
       margin: [0, 0, 0, 20]
     });
     c.push({ text: 'Prepared for: Duco', bold: true, fontSize: 9, color: MUTED });
-    c.push({ text: 'Proposal: ' + sel.proposalId, bold: true, fontSize: 9, color: MUTED });
+    c.push({ text: 'Proposal: ' + (sel.proposalId || 'PG-WEB-2026-002'), bold: true, fontSize: 9, color: MUTED });
     c.push({ text: dateLine, bold: true, fontSize: 9, color: MUTED });
 
     // 1. Thank you
@@ -125,7 +170,7 @@
     // 4. Recommendation
     c.push(h1(SECTIONS[3]));
     c.push(p([{ text: 'Authority website, template design, with Care. ', bold: true, color: PURPLE },
-      sel.pageCount + ' pages on WordPress, styled to the Duco brand. Approximately 3 to 4 weeks of build time, once the proposal is signed and final copy and images are approved.']));
+      PAGE_COUNT + ' pages on WordPress, styled to the Duco brand. Approximately 3 to 4 weeks of build time, once the proposal is signed and final copy and images are approved.']));
     c.push(table(['Why this fits Duco', ''], [
       ['Authority fits the structure', 'Duco’s new menu has eight solution areas plus specialist pages, which needs more than Growth’s 10 pages. Authority covers up to 20, and the two extra pages Duco needs (Our clients and Airia) are included, with SEO and AI visibility set up and redirects included.'],
       ['Template design, because the Duco brand is already defined', 'We style our framework to Duco’s logo, colours, icons and guidelines. It’s faster and keeps the budget on the specialist pages that win work.'],
@@ -135,9 +180,9 @@
 
     // 5. Sitemap
     c.push(h1(SECTIONS[4]));
-    c.push(p(sel.pageCount + ' pages, one clear structure. The new site follows the structure we’ve agreed with you: Solutions split into What we help with and How we work with you, then Industries, Testimonials, Insights, About Duco, Careers and Contact. Specialist pages sit under the service they belong to, and every insight and case study uses one article template.'));
-    c.push(table(['Page', 'Address', 'What’s on it', 'Status'], sel.pages.map(function (pg) {
-      return [cell(pg.n, { bold: true }), cell(pg.slug), bullets(pg.b), cell(pg.tag)];
+    c.push(p(PAGE_COUNT + ' pages, one clear structure. The new site follows the structure we’ve agreed with you: Solutions split into What we help with and How we work with you, then Industries, Testimonials, Insights, About Duco, Careers and Contact. Specialist pages sit under the service they belong to, and every insight and case study uses one article template.'));
+    c.push(table(['Page', 'Address', 'What’s on it', 'Status'], PAGES.map(function (pg) {
+      return [cell(pg[0], { bold: true }), cell(pg[1]), bullets(pg[3]), cell(pg[2])];
     }), [82, 92, '*', 62]));
     c.push(h2('Your copy'));
     c.push(p(clientCopy
@@ -147,9 +192,9 @@
     // 6. Process
     c.push(h1(SECTIONS[5]));
     c.push(p('Four stages, approximately 3 to 4 weeks. Timing starts once we have signed agreement to proceed, final approved copy and images. Purple Giraffe will provide updates across the stages identified below. The timeline pauses while we wait on Duco’s feedback or approvals.'));
-    c.push(table(['Stage', 'What happens', 'From Duco', 'Invoiced'], sel.stages.map(function (s, i) {
-      var inv = i < sel.stageSched.length
-        ? cell([{ text: labels[i].label + ' ' + labels[i].pct + '\n' }, { text: fmt(sel.stageSched[i]), bold: true }])
+    c.push(table(['Stage', 'What happens', 'From Duco', 'Invoiced'], STAGES.map(function (s, i) {
+      var inv = i < STAGE_SCHED.length
+        ? cell([{ text: labels[i].label + ' ' + labels[i].pct + '\n' }, { text: fmt(STAGE_SCHED[i]), bold: true }])
         : cell('Included');
       return [
         cell([{ text: s.n + '\n', bold: true }, { text: s.when + ' of build time', color: MUTED }]),
@@ -191,7 +236,7 @@
     // 8. Protect
     c.push(h1(SECTIONS[7]));
     c.push(p('Duco’s current website already has pages that Google indexes and partners link to: your solution pages, case studies and articles. Every address is reviewed with you: it moves to its new home with a permanent redirect, or, where a page may no longer be needed, we agree together whether to move it into the new design or retire it.'));
-    c.push(table(['Current address', 'What happens'], sel.redirects.map(function (r) {
+    c.push(table(['Current address', 'What happens'], REDIRECTS.map(function (r) {
       var to = plain(r[1]);
       return [cell(plain(r[0])), cell(to.charAt(0) === '/' ? 'Permanent redirect to ' + to : to.charAt(0).toUpperCase() + to.slice(1))];
     }), [200, '*']));
@@ -201,8 +246,8 @@
     c.push(h1(SECTIONS[8]));
     c.push(p('The package and options below are the ones selected in the online proposal. All prices are in Australian dollars and exclude GST unless shown otherwise.'));
     c.push(h2('One-off'));
-    var one = [[cell([{ text: sel.pkg.name, bold: true }, { text: '\n' + sel.pageCount + ' pages · WordPress · approximately 3 to 4 weeks of build time.' +
-      (sel.pkg.offered && sel.pkg.regular > sel.pkg.price ? ' Case study partner price (regular price ' + fmt(sel.pkg.regular) + ').' : ''), color: MUTED }]), cell('1'), cell(fmt(sel.pkg.price), { alignment: 'right' })]];
+    var one = [[cell([{ text: sel.pkg.name, bold: true }, { text: '\n' + PAGE_COUNT + ' pages · WordPress · approximately 3 to 4 weeks of build time.' +
+      (sel.pkg.regular > sel.pkg.price ? ' Case study partner price (regular price ' + fmt(sel.pkg.regular) + ').' : ''), color: MUTED }]), cell('1'), cell(fmt(sel.pkg.price), { alignment: 'right' })]];
     sel.extras.forEach(function (x) {
       one.push([cell([{ text: x.name, bold: true }, { text: '\n' + fmt(x.price) + ' ' + x.unit + ', ex GST', color: MUTED }]), cell(String(x.qty)), cell(fmt(x.amt), { alignment: 'right' })]);
     });
@@ -257,9 +302,9 @@
     };
     c.push({ unbreakable: true, stack: [
       h2('Acceptance'),
-      p('By signing, you confirm you have read and accept this proposal, the selection in section 9 and the pricing disclaimer. Sign and return this page to marketing@purplegiraffe.com.au, or accept online at ' + sel.url),
+      p('By signing, you confirm you have read and accept this proposal, the selection in section 9 and the pricing disclaimer. Sign and return this page to marketing@purplegiraffe.com.au, or accept online at ' + URL_LIVE),
       { columns: [line('Name', sel.f.name), line('Position', sel.f.position)], columnGap: 24, margin: [0, 8, 0, 0] },
-      { columns: [line('Organisation', sel.f.org), line('Date')], columnGap: 24 },
+      { columns: [line('Organisation', (sel.f.org || 'Duco')), line('Date')], columnGap: 24 },
       { columns: [line('Signature'), { text: '' }], columnGap: 24 },
       p('Questions first? Call 08 8425 2970 or email marketing@purplegiraffe.com.au.', { style: 'small' })
     ] });
@@ -294,7 +339,7 @@
     return {
       pageSize: 'A4',
       pageMargins: [72, 72, 72, 90],
-      info: { title: 'Website proposal for Duco', author: 'Purple Giraffe', subject: sel.proposalId },
+      info: { title: 'Website proposal for Duco', author: 'Purple Giraffe', subject: (sel.proposalId || 'PG-WEB-2026-002') },
       defaultStyle: { font: 'Body', fontSize: 10, color: TEXT, lineHeight: 1.3 },
       styles: {
         h1: { bold: true, fontSize: 16, color: PURPLE, margin: [0, 0, 0, 10] },
