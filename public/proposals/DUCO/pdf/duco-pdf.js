@@ -16,7 +16,7 @@
 
 
   // Proposal content. The page passes the reader's selection; everything else is fixed here.
-  var PAGE_COUNT = 22, COPY_MODEL = 'pg', WAVE_TWO_PAGES = 7;
+  var PAGE_COUNT = 22, COPY_MODEL = 'pg';
   var URL_LIVE = 'websitedevelopment.purplegiraffetower.com/proposals/DUCO/';
   var SPLIT = [{ label: 'On signing', pct: '25%' }, { label: 'After design', pct: '25%' },
                { label: 'After build', pct: '35%' }, { label: 'At go-live', pct: '15%' }];
@@ -169,10 +169,10 @@
 
     // 4. Recommendation
     c.push(h1(SECTIONS[3]));
-    c.push(p([{ text: 'Your new website, built in two waves. ', bold: true, color: PURPLE },
-      PAGE_COUNT + ' pages on WordPress, styled to the Duco brand, with the copy written by us. The first fifteen go live in approximately 3 to 4 weeks of build time, once the proposal is signed and your brand assets are approved, and the rest follow as your approvals land.']));
+    c.push(p([{ text: 'Your new website, all twenty-two pages. ', bold: true, color: PURPLE },
+      PAGE_COUNT + ' pages on WordPress, styled to the Duco brand, with the copy written by us. Approximately 3 to 4 weeks of build time, once the proposal is signed and your brand assets are approved.']));
     c.push(table(['Why this fits Duco', ''], [
-      ['The whole structure, live in two waves', 'All 22 pages are in. Fifteen go live at launch, and seven wait on approvals that are not in place yet, including the client names behind Testimonials and Our clients. Building in two waves means the pages that win work are live while those approvals are still moving.'],
+      ['The whole structure, nothing left out', 'Every page in the structure we agreed is in this build: the eight solution areas, the specialist pages for Essential Eight, Endpoint Foundation, Domain Separation and Airia, Industries, Testimonials, Our clients, Insights with its article template, About Duco, Careers, Contact and the privacy policy. Twenty-two in all, written and built, with the research and keywords behind each one.'],
       ['We write the copy, so the timeline is ours', 'Twenty-two pages of Essential Eight, Domain Separation and FinOps copy is a large writing job, and your engineers are busy. We write it from your current site, the material we have already developed with you, and a keyword plan for each page. Your subject matter experts review the technical pages before launch.'],
       ['Your brand, not a redesign of it', 'We style our website framework to Duco’s logo, colours, icons and brand guidelines, with the white-led look Jason asked for and your blues marking each section. It is faster than designing from scratch, and it keeps the work on the pages that win business.'],
       ['Care keeps it safe', 'Plugin, theme and security updates, backups, a monthly report and small changes each month. For a cyber security business, an unpatched website is not an option.'],
@@ -181,17 +181,13 @@
 
     // 5. Sitemap
     c.push(h1(SECTIONS[4]));
-    c.push(p('Twenty-two pages, live in two waves. The structure is the one we agreed with you: Solutions split into What we help with and How we work with you, then Industries, Testimonials, Insights, About Duco, Careers and Contact. Every page here is included. The first wave carries the pages with search demand and sales value behind them, and the second follows as your approvals land.'));
-    var rows = function (phase) {
-      return PAGES.filter(function (pg) { return pg[4] === phase; }).map(function (pg) {
+    c.push(p('Twenty-two pages, one clear structure. The structure is the one we agreed with you: Solutions split into What we help with and How we work with you, then Industries, Testimonials, Insights, About Duco, Careers and Contact. Every page here is written and built as part of the fee. A few of them need your sign-off before they can go live, and we flag those as we go.'));
+    var rows = function () {
+      return PAGES.map(function (pg) {
         return [cell(pg[0], { bold: true }), cell(pg[1]), bullets(pg[3]), cell(pg[2])];
       });
     };
-    c.push(h2('Wave one, live at launch'));
-    c.push(table(['Page', 'Address', 'What’s on it', 'Status'], rows(1), [82, 92, '*', 62]));
-    c.push(h2('Wave two, as your approvals land'));
-    c.push(p(WAVE_TWO_PAGES + ' pages, included in the fee. We write and publish them once the approvals they depend on are in place, including the client names behind Testimonials and Our clients.'));
-    c.push(table(['Page', 'Address', 'What’s on it', 'Status'], rows(2), [82, 92, '*', 62]));
+        c.push(table(['Page', 'Address', 'What’s on it', 'Status'], rows(), [82, 92, '*', 62]));
     c.push(h2('Your copy'));
     c.push(p(clientCopy
       ? 'We write the copy for all 22 pages, from your current website, the Essential Eight, Endpoint Foundation and ServiceNow material we have already developed with you, and a keyword plan for each page. Your subject matter experts review the technical pages, and nothing goes live without your approval. You supply the brand assets: logo files in vector format, your current icon set, photography, and the wording for your privacy policy.'
@@ -199,7 +195,7 @@
 
     // 6. Process
     c.push(h1(SECTIONS[5]));
-    c.push(p('Four stages, approximately 3 to 4 weeks to the first wave. A December start means an indicative launch in late January, after the Christmas shutdown. Timing starts once we have signed agreement to proceed and your brand assets are approved. Purple Giraffe will provide updates across the stages identified below. The timeline pauses while we wait on Duco’s feedback or approvals.'));
+    c.push(p('Four stages, approximately 3 to 4 weeks. A December start means an indicative launch in late January, after the Christmas shutdown. Timing starts once we have signed agreement to proceed and your brand assets are approved. Purple Giraffe will provide updates across the stages identified below. The timeline pauses while we wait on Duco’s feedback or approvals.'));
     c.push(table(['Stage', 'What happens', 'From Duco', 'Invoiced'], STAGES.map(function (s, i) {
       var inv = i < STAGE_SCHED.length
         ? cell([{ text: labels[i].label + ' ' + labels[i].pct + '\n' }, { text: fmt(STAGE_SCHED[i]), bold: true }])
@@ -254,7 +250,7 @@
     c.push(h1(SECTIONS[8]));
     c.push(p('The fee and the options below are the ones selected in the online proposal. All prices are in Australian dollars and exclude GST unless shown otherwise.'));
     c.push(h2('One-off'));
-    var one = [[cell([{ text: sel.pkg.name, bold: true }, { text: '\n' + PAGE_COUNT + ' pages · WordPress · approximately 3 to 4 weeks of build time to the first wave. All 22 pages written and built, with research and keywords for every page, two rounds on the working site, schema, tracking, training and 30 days of fixes.', color: MUTED }]), cell('1'), cell(fmt(sel.pkg.price), { alignment: 'right' })]];
+    var one = [[cell([{ text: sel.pkg.name, bold: true }, { text: '\n' + PAGE_COUNT + ' pages · WordPress · approximately 3 to 4 weeks of build time. All 22 pages written and built, with research and keywords for every page, two rounds on the working site, schema, tracking, training and 30 days of fixes.', color: MUTED }]), cell('1'), cell(fmt(sel.pkg.price), { alignment: 'right' })]];
     sel.extras.forEach(function (x) {
       one.push([cell([{ text: x.name, bold: true }, { text: '\n' + fmt(x.price) + ' ' + x.unit + ', ex GST', color: MUTED }]), cell(String(x.qty)), cell(fmt(x.amt), { alignment: 'right' })]);
     });
@@ -287,14 +283,14 @@
     c.push(table(['Term', 'What it means'], [
       ['Review rounds', 'Two rounds of feedback on the working site. Extra rounds are $370 (ex GST) each.'],
       ['Feedback', 'One person on your side consolidates feedback and returns it within 2 business days per round. Delays move the timeline, not the price.'],
-      ['Timeline', 'Approximately 3 to 4 weeks of build time to the first wave, starting once the proposal is signed and your brand assets are approved. The timeline pauses while we wait on feedback or approvals.'],
+      ['Timeline', 'Approximately 3 to 4 weeks of build time, starting once the proposal is signed and your brand assets are approved. The timeline pauses while we wait on feedback or approvals.'],
       ['Defects and changes', 'A defect is something that doesn’t work or doesn’t match what was approved, and we fix it free. A change is anything new, and we quote it before starting.'],
       ['Warranty', '30 days of fixes after launch.'],
       ['You own your accounts', 'Your domain, analytics and other accounts stay in your name. We get access, never ownership.'],
       ['Ownership of your site', 'The design and content transfer to you on final payment. Licensed third-party items (like themes and fonts) stay under their own licences.'],
       ['Your content', (clientCopy ? 'Purple Giraffe writes the copy and Duco supplies images and brand assets.' : 'Duco supplies the copy and images. We place and format them, and flag anything that needs your attention.') + ' Technical claims (for example Essential Eight scope) are confirmed by your subject matter experts before launch.'],
       ['Case study', 'We would like to feature the new website as a Purple Giraffe case study after launch, with Duco approving anything we publish. It is not a condition of this price.'],
-      ['The second wave', 'The seven second-wave pages are included in the fee. We write and publish them once the approvals they depend on are in place, and there is no separate charge or new quote.'],
+      ['Pages that need your sign-off', 'A few pages wait on decisions only Duco can make: the client names on Testimonials and Our clients, and the industries list. They are written and built either way. If a decision is still open at launch we publish that page as soon as it lands, at no extra cost.'],
       ['Training and handover', 'Recorded training videos for your team, and every login and account handed over at launch.']
     ], [130, '*']));
 
