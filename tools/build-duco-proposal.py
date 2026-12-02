@@ -873,6 +873,33 @@ rep('<span aria-hidden="true" style="width:110px;height:130px;border-radius:16px
     '<img src="data:image/jpeg;base64,' + _alice + '" alt="Alice Fulton-Sherriff" width="110" height="130" '
     'style="width:110px;height:130px;border-radius:16px;flex:none;object-fit:cover;border:1px solid rgba(46,26,71,.08);display:block;">')
 
+
+# ============================================================================
+# 27. Kelly's feedback, 2 December.
+# ============================================================================
+
+# 1. Her wording for the second reason in the recommendation card
+rep('>We write the copy, so the timeline is ours</b>', '>We write the copy, to reflect your business objectives</b>')
+rep('Twenty-two pages of Essential Eight, Domain Separation and FinOps copy is a large writing job, and your engineers are busy. We write it from your current site, the material we have already developed with you, and a keyword plan for each page. Your subject matter experts review the technical pages before launch.',
+    'Twenty-two pages of Essential Eight, Domain Separation and FinOps copy is a large writing job, and your engineers are busy. We write it from your current site, the material we have already developed with you to reflect your business needs, and a keyword plan for each page. Your subject matter experts review the technical pages before launch.')
+
+# 3. Make it plain where responsibility sits if Duco keeps hosting and declines a care plan
+rep('Happy with your current hosting provider? Keep it, and we build on it with access from you. Or we can host the website for you.',
+    'Happy with your current hosting provider? Keep it, and we build on it with access from you. Or we can host the website for you. If you keep your own, the hosting environment stays with you and your provider.')
+rep("Keeps your new website updated, secure and backed up after launch, on your hosting or ours. Month-to-month with 30 days' notice.",
+    "Keeps your new website updated, secure and backed up after launch, on your hosting or ours. Month-to-month with 30 days' notice. Without a care plan, updates, backups and security sit with your team.")
+AFTER_TILE = ('<div style="background:#FFFFFF;padding:26px;display:grid;gap:8px;align-content:start;transition:background .3s;" '
+              'style-hover="background:#FFFFFF;"><b style="font-weight:600;">Looking after it after launch</b>'
+              '<span style="font-size:14px;color:#5E5470;">We fix defects free for 30 days after launch. After that, if you look after hosting, '
+              'updates and backups yourself, Purple Giraffe is not responsible for problems that come from the hosting environment or from updates '
+              'we have not made. We are always happy to help, quoted at our hourly rate or out of your marketing hours.</span></div>')
+rep('<b style="font-weight:600;">Warranty</b><span style="font-size:14px;color:#5E5470;">30 days of fixes after launch.</span></div>',
+    '<b style="font-weight:600;">Warranty</b><span style="font-size:14px;color:#5E5470;">30 days of fixes after launch.</span></div>' + AFTER_TILE)
+
+# 4. Kelly reads the case study as part of the deal, so say so, and keep Duco's approval right
+rep('We would like to feature the new website as a Purple Giraffe case study after launch, with Duco approving anything we publish. It is not a condition of this price.',
+    'We would like to feature the new website as a Purple Giraffe case study once it launches, and we have built that into this price. You approve the wording and the images before anything is published.')
+
 print('problems:', len(problems))
 for pb in problems: print(' -', pb)
 if problems: raise SystemExit('stopping: fix the patterns above')
