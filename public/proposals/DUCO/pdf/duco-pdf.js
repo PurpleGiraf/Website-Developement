@@ -173,7 +173,7 @@
       PAGE_COUNT + ' pages on WordPress, styled to the Duco brand, with the copy written by us. Approximately 3 to 4 weeks of build time, once the proposal is signed and your brand assets are approved.']));
     c.push(table(['Why this fits Duco', ''], [
       ['The whole structure, nothing left out', 'Every page in the structure we agreed is in this build: the eight solution areas, the specialist pages for Essential Eight, Endpoint Foundation, Domain Separation and Airia, Industries, Testimonials, Our clients, Insights with its article template, About Duco, Careers, Contact and the privacy policy. Twenty-two in all, written and built, with the research and keywords behind each one.'],
-      ['We write the copy, so the timeline is ours', 'Twenty-two pages of Essential Eight, Domain Separation and FinOps copy is a large writing job, and your engineers are busy. We write it from your current site, the material we have already developed with you, and a keyword plan for each page. Your subject matter experts review the technical pages before launch.'],
+      ['We write the copy, to reflect your business objectives', 'Twenty-two pages of Essential Eight, Domain Separation and FinOps copy is a large writing job, and your engineers are busy. We write it from your current site, the material we have already developed with you to reflect your business needs, and a keyword plan for each page. Your subject matter experts review the technical pages before launch.'],
       ['Your brand, not a redesign of it', 'We style our website framework to Duco’s logo, colours, icons and brand guidelines, with the white-led look Jason asked for and your blues marking each section. It is faster than designing from scratch, and it keeps the work on the pages that win business.'],
       ['Care keeps it safe', 'Plugin, theme and security updates, backups, a monthly report and small changes each month. For a cyber security business, an unpatched website is not an option.'],
       ['Your retainer keeps it growing', 'After launch, the Essential Eight articles can come out of Duco’s existing 20 hours a month. If you want more momentum, Ongoing Support adds dedicated website hours.']
@@ -265,8 +265,8 @@
       if (!item) { mon.push([cell([{ text: label, bold: true }, { text: '\n' + none, color: MUTED }]), cell('$0', { alignment: 'right' })]); return; }
       mon.push([cell([{ text: label + ': ' + item.name, bold: true }, { text: '\n' + (item.items || []).join('; '), color: MUTED }]), cell(fmt(item.m) + '/mth', { alignment: 'right' })]);
     }
-    mrow('Hosting', sel.host, 'Keeping your current hosting provider');
-    mrow('Care plan', sel.care, 'No care plan selected');
+    mrow('Hosting', sel.host, 'Keeping your current hosting provider. The hosting environment stays with you and your provider.');
+    mrow('Care plan', sel.care, 'No care plan selected. Updates, backups and security sit with your team.');
     mrow('Ongoing support', sel.sup, 'None selected. Website content can come out of your existing 20-hour monthly marketing package. One-off changes are $185 per hour ex GST (1 hour minimum), or $930 ex GST for a 5-hour block used within 3 months.');
     mon.push([cell('Monthly total, ex GST', { bold: true, color: PURPLE }), cell(fmt(sel.monthly) + '/mth', { bold: true, color: PURPLE, alignment: 'right' })]);
     mon.push([cell('Monthly total, inc GST', { bold: true }), cell(fmtc(sel.monthly + gstOf(sel.monthly)) + '/mth', { bold: true, alignment: 'right' })]);
@@ -286,10 +286,11 @@
       ['Timeline', 'Approximately 3 to 4 weeks of build time, starting once the proposal is signed and your brand assets are approved. The timeline pauses while we wait on feedback or approvals.'],
       ['Defects and changes', 'A defect is something that doesn’t work or doesn’t match what was approved, and we fix it free. A change is anything new, and we quote it before starting.'],
       ['Warranty', '30 days of fixes after launch.'],
+      ['Looking after it after launch', 'We fix defects free for 30 days after launch. After that, if you look after hosting, updates and backups yourself, Purple Giraffe is not responsible for problems that come from the hosting environment or from updates we have not made. We are always happy to help, quoted at our hourly rate or out of your marketing hours.'],
       ['You own your accounts', 'Your domain, analytics and other accounts stay in your name. We get access, never ownership.'],
       ['Ownership of your site', 'The design and content transfer to you on final payment. Licensed third-party items (like themes and fonts) stay under their own licences.'],
       ['Your content', (clientCopy ? 'Purple Giraffe writes the copy and Duco supplies images and brand assets.' : 'Duco supplies the copy and images. We place and format them, and flag anything that needs your attention.') + ' Technical claims (for example Essential Eight scope) are confirmed by your subject matter experts before launch.'],
-      ['Case study', 'We would like to feature the new website as a Purple Giraffe case study after launch, with Duco approving anything we publish. It is not a condition of this price.'],
+      ['Case study', 'We would like to feature the new website as a Purple Giraffe case study once it launches, and we have built that into this price. You approve the wording and the images before anything is published.'],
       ['Pages that need your sign-off', 'A few pages wait on decisions only Duco can make: the client names on Testimonials and Our clients, and the industries list. They are written and built either way. If a decision is still open at launch we publish that page as soon as it lands, at no extra cost.'],
       ['Training and handover', 'Recorded training videos for your team, and every login and account handed over at launch.']
     ], [130, '*']));
