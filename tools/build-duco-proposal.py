@@ -794,6 +794,76 @@ STICKY_CSS = """[data-sticky-col]{align-self:flex-start}
 """
 rep('[data-pagecard]{position:relative;cursor:default}', STICKY_CSS + '[data-pagecard]{position:relative;cursor:default}')
 
+
+# ============================================================================
+# 26. Drop the two-wave framing. It was there to fit a budget, and the budget
+#     question is settled: one build, 22 pages, one fee. The dependency it was
+#     protecting (pages that need Duco's sign-off before they can go live) is
+#     now a single line in the sitemap and one tile in the terms.
+# ============================================================================
+
+# ---- cover
+rep('Twenty-two pages on WordPress, organised around what Duco helps with and how Duco works with clients, with dedicated pages for Essential Eight, Endpoint Foundation and ServiceNow Domain Separation. We write the copy. The first fifteen pages go live in approximately 3 to 4 weeks of build time once the proposal is signed, and the rest follow as soon as the client approvals they depend on are in place.',
+    'Twenty-two pages on WordPress, organised around what Duco helps with and how Duco works with clients, with dedicated pages for Essential Eight, Endpoint Foundation and ServiceNow Domain Separation. We write the copy. Launch in approximately 3 to 4 weeks of build time, once the proposal is signed and your brand assets are approved.')
+
+# ---- objective
+rep('Dedicated pages for Essential Eight and Endpoint Foundation from launch, so buyers see depth, not a list of services, with Domain Separation and Airia in the second wave.',
+    'Dedicated pages for Essential Eight, Endpoint Foundation, ServiceNow Domain Separation and Airia, so buyers see depth, not a list of services.')
+rep('An FAQ and testimonial highlights on the home page from launch, then the Testimonials and Our clients pages in the second wave, once each client has approved being named.',
+    'Client logos, partner logos, testimonials and case studies, named once each client has approved it, plus an FAQ on the home page.')
+
+# ---- recommendation
+rep('Your new website, <span style="color:#6B4E91;">built in two waves</span>',
+    'Your new website, <span style="color:#6B4E91;">all twenty-two pages</span>')
+rep('<span>Approximately 3 to 4 weeks of build time to the first wave, once the proposal is signed and your brand assets are approved</span>',
+    '<span>Approximately 3 to 4 weeks of build time, once the proposal is signed and your brand assets are approved</span>')
+rep('>The whole structure, live in two waves</b>', '>The whole structure, nothing left out</b>')
+rep('All 22 pages are in. Fifteen go live at launch, and seven wait on approvals that are not in place yet, including the client names behind Testimonials and Our clients. Building in two waves means the pages that win work are live while those approvals are still moving, rather than the whole site waiting on them.',
+    'Every page in the structure we agreed is in this build: the eight solution areas, the specialist pages for Essential Eight, Endpoint Foundation, Domain Separation and Airia, Industries, Testimonials, Our clients, Insights with its article template, About Duco, Careers, Contact and the privacy policy. Twenty-two in all, written and built, with the research and keywords behind each one.')
+
+# ---- sitemap heading and intro
+rep('Twenty-two pages, <span style="color:#6B4E91;">live in two waves</span>',
+    'Twenty-two pages, <span style="color:#6B4E91;">one clear structure</span>')
+rep('The structure is the one we agreed with you: Solutions split into What we help with and How we work with you, then Industries, Testimonials, Insights, About Duco, Careers and Contact. Every page here is included. The first wave carries the pages with search demand and sales value behind them, and the second follows as your approvals land.',
+    'The structure is the one we agreed with you: Solutions split into What we help with and How we work with you, then Industries, Testimonials, Insights, About Duco, Careers and Contact. Every page here is written and built as part of the fee. A few of them need your sign-off before they can go live, and we flag those as we go.')
+
+# ---- process
+rep('<li>Recorded training videos and 30 days of fixes</li><li>Wave two pages written and published as your approvals land</li>',
+    '<li>Recorded training videos and 30 days of fixes</li>')
+
+# ---- terms
+rep('<b style="font-weight:600;">The second wave</b><span style="font-size:14px;color:#5E5470;">The seven second-wave pages are included in the fee. We write and publish them once the approvals they depend on are in place, and there is no separate charge or new quote.</span>',
+    '<b style="font-weight:600;">Pages that need your sign-off</b><span style="font-size:14px;color:#5E5470;">A few pages wait on decisions only Duco can make: the client names on Testimonials and Our clients, and the industries list. They are written and built either way. If a decision is still open at launch we publish that page as soon as it lands, at no extra cost.</span>')
+
+# ---- investment
+rep('<span style="font-size:14px;color:#6E6380;">22 pages · WordPress · approximately 3 to 4 weeks of build time to the first wave</span>',
+    '<span style="font-size:14px;color:#6E6380;">22 pages · WordPress · approximately 3 to 4 weeks of build time</span>')
+rep('Build time · approximately 3 to 4 weeks to the first wave', 'Build time · approximately 3 to 4 weeks, after sign-off')
+rep('All 22 pages, written and built, with everything we put into our most comprehensive website work: research and keywords for every page, two rounds on the working site, schema, tracking, training and 30 days of fixes. At the figure we agreed with you.',
+    'All 22 pages, written and built, with everything we put into our most comprehensive website work: research and keywords for every page, two rounds on the working site, schema, tracking, training and 30 days of fixes. At the figure we agreed with you.')
+rep('Approximately 3 to 4 weeks of build time to the first wave, starting once the proposal is signed and your brand assets are approved.',
+    'Approximately 3 to 4 weeks of build time, starting once the proposal is signed and your brand assets are approved.')
+
+# ---- one grid again, instead of two labelled phase bands
+BAND_RX = (r'<div data-reveal="" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;'
+           r'gap:8px 20px;margin:28px 0 14px;"><span[^>]*>WAVE ONE.*?<sc-for list="\{\{ pages1 \}\}" as="pg" hint-placeholder-count="15">'
+           r'(.*?)</sc-for></div>.*?<sc-for list="\{\{ pages2 \}\}" as="pg" hint-placeholder-count="7">.*?</sc-for></div>')
+m = re.search(BAND_RX, t, re.S)
+if not m:
+    problems.append('REGEX x0 (want 1): sitemap phase bands')
+else:
+    card = m.group(1)
+    grid = ('<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;'
+            'animation:fadeUp .5s cubic-bezier(.2,.7,.2,1) both;">'
+            '<sc-for list="{{ pages }}" as="pg" hint-placeholder-count="22">' + card + '</sc-for></div>')
+    t = t[:m.start()] + grid + t[m.end():]
+    print('sitemap back to a single grid')
+
+# two page counts left over from the phased version
+rep('We write the copy for all fifteen pages,', 'We write the copy for all 22 pages,')
+rep('<li>Fifteen pages built on WordPress from the approved design, including the article template</li>',
+    '<li>Twenty-two pages built on WordPress from the approved design, including the article template</li>')
+
 print('problems:', len(problems))
 for pb in problems: print(' -', pb)
 if problems: raise SystemExit('stopping: fix the patterns above')
