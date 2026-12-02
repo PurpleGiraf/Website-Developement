@@ -753,6 +753,30 @@ for aid in ['extraProducts', 'ecomTracking', 'customShopify']:
     rx(r"\n  \{ id: '%s',[^\n]*" % aid, "")
     rx(r"\n  %s: \{ unit: '[^']*', rec: false, what: '[^']*', why: '[^']*' \}," % aid, "")
 
+
+# ============================================================================
+# 25. Duco's own logo animation, supplied by Jason as a Lottie file, runs in the
+#     cover lockup and the contents rail. Recoloured to Duco navy for the white
+#     page; the original white version is kept for dark backgrounds. The player
+#     and the animation are served from /proposals/DUCO/, not a CDN.
+# ============================================================================
+rep(WORDMARK, '<img src="/proposals/DUCO/duco-logo.svg" alt="Duco" width="350" height="125" '
+              'style="display:block;height:44px;width:auto;">')
+rep(RAILMARK, '<img src="/proposals/DUCO/duco-logo.svg" alt="Duco" width="350" height="125" '
+              'style="display:block;height:55px;width:auto;">')
+
+# The animation is Duco's own file, so building it in is part of the work, not an extra.
+rx(r"\n  \{ id: 'logoAnimation', name: 'Animated Duco logo, built from your file', price: 370, qty: false \},", "")
+rx(r"\n  logoAnimation: \{ unit: 'one-off', rec: false, what: '[^']*', why: '[^']*' \},", "")
+rep('Light and white-led, with Duco’s blue and grey in the hero, your current icons and your brand guidelines throughout, plus an animated Duco logo as an option.',
+    'Light and white-led, with Duco’s blue and grey in the hero, your current icons and your brand guidelines throughout, and your animated logo, the one at the top of this page, in the header and the home page hero.')
+rep('<li>Light and white-led, with Duco’s blue and grey in the top fold and lighter blues marking each section</li>',
+    '<li>Light and white-led, with Duco’s blue and grey in the top fold and lighter blues marking each section</li>'
+    '<li>Your logo animation in the header and the home page hero graphic, built to stay fast and to respect reduced-motion settings</li>')
+rep('<b style="font-weight:600;">From Duco:</b> Access details, brand assets (logo files, icons, and the logo animation file if you have one), your existing material for us to write from, and one contact for feedback.',
+    '<b style="font-weight:600;">From Duco:</b> Access details, brand assets (logo files and your icon set; we already have your logo animation), your existing material for us to write from, and one contact for feedback.')
+rep('<li>The logo animation file, if one exists, for the animated header and home page graphic</li>', '')
+
 print('problems:', len(problems))
 for pb in problems: print(' -', pb)
 if problems: raise SystemExit('stopping: fix the patterns above')
@@ -790,7 +814,7 @@ HEADER = '''<!DOCTYPE html>
      Still to settle before this link goes to Duco:
        - the Christmas shutdown dates behind the "indicative launch in late January" line
        - the issue and validity dates on the cover (currently 1 and 31 December 2026)
-       - Duco's logo files, for the wordmark in the header and the cover lockup
+       - Duco's static logo files (the animation is in; the vector logo set is still to come)
        - whether to reuse the existing Web3Forms key or create a Duco-specific one
        - margin: 22 written pages at $6,500 is below our usual rate for this scope, which is
          Kelly's call and is recorded here so nobody is surprised by it later
@@ -799,6 +823,9 @@ HEADER = '''<!DOCTYPE html>
      stays behind the site password until /proposals/DUCO/ is added to PUBLIC in middleware.js. -->
 '''
 out = out.replace('<!DOCTYPE html>\n', HEADER, 1)
+
+# The logo animation is a self-contained SVG served from /proposals/DUCO/duco-logo.svg, so the
+# page needs no player script: an <img> animates on its own and the app cannot disturb it.
 open(OUT, 'w', encoding='utf-8').write(out)
 print('wrote', OUT, len(out), 'chars')
 
