@@ -108,7 +108,7 @@
     var clientCopy = COPY_MODEL === 'pg';
 
     // Cover
-    c.push({ columns: [{ image: 'pgLogo', width: 150 }, { text: 'Duco', alignment: 'right', bold: true, fontSize: 34, color: PURPLE, margin: [0, 54, 0, 0] }], margin: [0, 0, 0, 22] });
+    c.push({ columns: [{ image: 'pgLogo', width: 150 }, { image: 'ducoLogo', width: 170, alignment: 'right', margin: [0, 56, 0, 0] }], margin: [0, 0, 0, 22] });
     c.push({ text: 'Website Proposal', bold: true, fontSize: 36, color: PURPLE, lineHeight: 1, margin: [0, 0, 0, 6] });
     c.push({ text: 'A website that shows what Duco’s engineers know', bold: true, fontSize: 13, color: MUTED, margin: [0, 0, 0, 24] });
     var half = Math.ceil(SECTIONS.length / 2), tocRows = [];
@@ -358,7 +358,7 @@
         th: { bold: true, fontSize: 9, color: '#FFFFFF' },
         td: { fontSize: 9, color: TEXT, lineHeight: 1.25 }
       },
-      images: { pgLogo: BASE + 'pg-logo-stacked.png', team: BASE + 'team.jpg', suba: BASE + 'suba.jpg', strip: BASE + 'footer-strip.png' },
+      images: { pgLogo: BASE + 'pg-logo-stacked.png', ducoLogo: BASE + 'duco-logo.png', team: BASE + 'team.jpg', suba: BASE + 'suba.jpg', strip: BASE + 'footer-strip.png' },
       header: function (page) {
         if (page === 1) return null;
         return { text: [{ text: DOC_TITLE, color: GREY }, { text: '  |  ', color: MUTED }, { text: 'Purple Giraffe', color: GREY }, { text: '  |  ', color: MUTED }, { text: 'page ' + (page - 1), color: HEAD }], bold: true, fontSize: 8.5, alignment: 'right', margin: [72, 34, 40, 0] };
