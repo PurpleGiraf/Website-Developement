@@ -16,34 +16,34 @@
 
 
   // Proposal content. The page passes the reader's selection; everything else is fixed here.
-  var PAGE_COUNT = 22, COPY_MODEL = 'client';
+  var PAGE_COUNT = 15, COPY_MODEL = 'pg', PHASE_TWO_PAGES = 7, PHASE_TWO_FEE = 2590;
   var URL_LIVE = 'websitedevelopment.purplegiraffetower.com/proposals/DUCO/';
   var SPLIT = [{ label: 'On signing', pct: '25%' }, { label: 'After design', pct: '25%' },
                { label: 'After build', pct: '35%' }, { label: 'At go-live', pct: '15%' }];
-  var STAGE_SCHED = [1625, 1625, 2275, 975];
+  var STAGE_SCHED = [1700, 1700, 2380, 1020];
   var PAGES = [
-    ['Home', '/', 'Rebuild', ['IT services in Adelaide, and across Australia, said in one line', 'Two routes: What we help with, How we work with you', 'Client and partner logos, testimonial highlights', 'FAQ for IT leaders, with FAQPage schema']],
-    ['Cyber security', '/solutions/cyber-security/', 'Rebuild', ['Advisory and governance: risk and maturity assessments, security review and roadmap', 'Framework alignment: Essential Eight and SMB1001', 'Managed security: Duco SOC and MDR with Arctic Wolf, managed risk, security awareness, concierge service', 'CISO service, and a Start with your devices link to Endpoint Foundation']],
-    ['Essential Eight', '/solutions/cyber-security/essential-eight/', 'New', ['What the Essential Eight is, and what each maturity level asks for', 'Where Intune and Endpoint Foundation fit, and where their scope stops', 'Hub for the articles on Intune, Maturity Level 2, Autopilot and LAPS']],
-    ['Endpoint Foundation', '/solutions/managed-it/endpoint-foundation/', 'New', ['Duco\u2019s productised Intune deployment, explained plainly', 'What is included, what you need to provide, how long it takes', 'Case study proof, with client permission']],
-    ['Cloud, Azure and M365', '/solutions/cloud/', 'Rebuild', ['Cloud assessments and advisory', 'Migration, optimisation and FinOps discovery', 'Managed infrastructure and MSA support', 'M365 services, including SharePoint']],
-    ['ServiceNow', '/solutions/servicenow/', 'Rebuild', ['ServiceNow as a Service: one managed platform on subscription, for SMBs', 'Implementation, advisory, platform reviews and roadmaps', 'Modules: ITSM, CRM, field services, operations, asset management, AI and automation']],
-    ['Domain Separation', '/solutions/servicenow/domain-separation/', 'New', ['Who needs it: multi-entity organisations, government and MSPs', 'Why the domain design has to come before CSM, HRSD, FSM or SecOps', 'How Duco approaches it']],
-    ['Data and AI', '/solutions/data-and-ai/', 'Rebuild', ['AI advisory and readiness assessment', 'Use case workshops, fast-start builds and agent implementation', 'Data standardisation, AI monitoring and enterprise support', 'Link to the Airia partner page']],
-    ['Airia', '/solutions/data-and-ai/airia/', 'Rebuild', ['Duco and Airia: what the partnership gives clients', 'How Duco implements and supports Airia', 'Enquiry form']],
-    ['Managed IT services', '/solutions/managed-it/', 'Rebuild', ['Endpoints and devices: patching, Intune and Autopilot, hardware, deskside support', 'Identity and access with Microsoft Entra ID', 'Infrastructure, networks, monitoring, backup and recovery']],
-    ['ICT professional services', '/solutions/professional-services/', 'New', ['Project work: M365 and SharePoint, devices, networks and infrastructure', 'ICT roadmaps and strategy', 'Cyber security projects']],
-    ['Resource augmentation', '/solutions/resource-augmentation/', 'Replaces Staff augmentation', ['Short and long-term engagements', 'Microsoft, cloud, ServiceNow, cyber and infrastructure specialists', 'Support desk, solution architects, senior project managers, cleared ICT resources']],
-    ['Strategic advisory', '/solutions/strategic-advisory/', 'New', ['One hub for Duco\u2019s advisory offers', 'ICT roadmaps, CISO service, ServiceNow strategy, AI readiness']],
-    ['Industries', '/industries/', 'New', ['Government, MSPs, professional services and enterprise', 'What Duco does for each, with links to the right services']],
-    ['Testimonials', '/testimonials/', 'Rebuild', ['Video and written testimonials', 'Case studies, named only with client permission']],
-    ['Our clients', '/clients/', 'New', ['Current client logos, grouped by industry', 'Links to case studies where clients have approved them']],
-    ['Insights', '/insights/', 'Replaces Outputs', ['Articles, news and case studies in one filterable list', 'Named authors from the Duco team']],
-    ['Article', '/insights/<post-name>/', 'New', ['One template for articles, news and case studies', 'Author, date, featured image and share links', 'Related posts, with Article schema']],
-    ['About Duco', '/about/', 'Rebuild', ['Duco\u2019s story, built in Adelaide', 'The team, with Person schema', 'Partner logos section, also on the home page']],
-    ['Careers', '/careers/', 'Rebuild', ['Why join Duco', 'Current roles']],
-    ['Contact', '/contact/', 'Rebuild', ['Current contact details and enquiry form', 'LinkedIn link']],
-    ['Privacy policy', '/privacy/ (linked in the footer)', 'Tidy', ['What is collected and why', 'Linked from every form']]
+    ['Home', '/', 'Rebuild', ['IT services in Adelaide, and across Australia, said in one line', 'Two routes: What we help with, How we work with you', 'Client and partner logos, testimonial highlights', 'FAQ for IT leaders, with FAQPage schema'], 1],
+    ['Cyber security', '/solutions/cyber-security/', 'Rebuild', ['Advisory and governance: risk and maturity assessments, security review and roadmap', 'Framework alignment: Essential Eight and SMB1001', 'Managed security: Duco SOC and MDR with Arctic Wolf, managed risk, security awareness, concierge service', 'CISO service, and a Start with your devices link to Endpoint Foundation'], 1],
+    ['Essential Eight', '/solutions/cyber-security/essential-eight/', 'New', ['What the Essential Eight is, and what each maturity level asks for', 'Where Intune and Endpoint Foundation fit, and where their scope stops', 'Hub for the articles on Intune, Maturity Level 2, Autopilot and LAPS'], 1],
+    ['Endpoint Foundation', '/solutions/managed-it/endpoint-foundation/', 'New', ['Duco\u2019s productised Intune deployment, explained plainly', 'What is included, what you need to provide, how long it takes', 'Case study proof, with client permission'], 1],
+    ['Cloud, Azure and M365', '/solutions/cloud/', 'Rebuild', ['Cloud assessments and advisory', 'Migration, optimisation and FinOps discovery', 'Managed infrastructure and MSA support', 'M365 services, including SharePoint'], 1],
+    ['ServiceNow', '/solutions/servicenow/', 'Rebuild', ['ServiceNow as a Service: one managed platform on subscription, for SMBs', 'Implementation, advisory, platform reviews and roadmaps', 'Modules: ITSM, CRM, field services, operations, asset management, AI and automation'], 1],
+    ['Domain Separation', '/solutions/servicenow/domain-separation/', 'New', ['Who needs it: multi-entity organisations, government and MSPs', 'Why the domain design has to come before CSM, HRSD, FSM or SecOps', 'How Duco approaches it'], 2],
+    ['Data and AI', '/solutions/data-and-ai/', 'Rebuild', ['AI advisory and readiness assessment', 'Use case workshops, fast-start builds and agent implementation', 'Data standardisation, AI monitoring and enterprise support', 'Link to the Airia partner page'], 1],
+    ['Airia', '/solutions/data-and-ai/airia/', 'Rebuild', ['Duco and Airia: what the partnership gives clients', 'How Duco implements and supports Airia', 'Enquiry form'], 2],
+    ['Managed IT services', '/solutions/managed-it/', 'Rebuild', ['Endpoints and devices: patching, Intune and Autopilot, hardware, deskside support', 'Identity and access with Microsoft Entra ID', 'Infrastructure, networks, monitoring, backup and recovery'], 1],
+    ['ICT professional services', '/solutions/professional-services/', 'New', ['Project work: M365 and SharePoint, devices, networks and infrastructure', 'ICT roadmaps and strategy', 'Cyber security projects'], 1],
+    ['Resource augmentation', '/solutions/resource-augmentation/', 'Replaces Staff augmentation', ['Short and long-term engagements', 'Microsoft, cloud, ServiceNow, cyber and infrastructure specialists', 'Support desk, solution architects, senior project managers, cleared ICT resources'], 1],
+    ['Strategic advisory', '/solutions/strategic-advisory/', 'New', ['One hub for Duco\u2019s advisory offers', 'ICT roadmaps, CISO service, ServiceNow strategy, AI readiness'], 2],
+    ['Industries', '/industries/', 'New', ['Government, MSPs, professional services and enterprise', 'What Duco does for each, with links to the right services'], 2],
+    ['Testimonials', '/testimonials/', 'Rebuild', ['Video and written testimonials', 'Case studies, named only with client permission'], 2],
+    ['Our clients', '/clients/', 'New', ['Current client logos, grouped by industry', 'Links to case studies where clients have approved them'], 2],
+    ['Insights', '/insights/', 'Replaces Outputs', ['Articles, news and case studies in one filterable list', 'Named authors from the Duco team'], 1],
+    ['Article', '/insights/<post-name>/', 'New', ['One template for articles, news and case studies', 'Author, date, featured image and share links', 'Related posts, with Article schema'], 1],
+    ['About Duco', '/about/', 'Rebuild', ['Duco\u2019s story, built in Adelaide', 'The team, with Person schema', 'Partner logos section, also on the home page'], 1],
+    ['Careers', '/careers/', 'Rebuild', ['Why join Duco', 'Current roles'], 2],
+    ['Contact', '/contact/', 'Rebuild', ['Current contact details and enquiry form', 'LinkedIn link'], 1],
+    ['Privacy policy', '/privacy/ (linked in the footer)', 'Tidy', ['What is collected and why', 'Linked from every form'], 1]
   ];
   var REDIRECTS = [
     ['/solutions/managed-it-services/', '/solutions/managed-it/'], ['/solutions/cloud-platform/', '/solutions/cloud/'],
@@ -169,29 +169,37 @@
 
     // 4. Recommendation
     c.push(h1(SECTIONS[3]));
-    c.push(p([{ text: 'Authority website, template design, with Care. ', bold: true, color: PURPLE },
-      PAGE_COUNT + ' pages on WordPress, styled to the Duco brand. Approximately 3 to 4 weeks of build time, once the proposal is signed and final copy and images are approved.']));
+    c.push(p([{ text: 'Growth website, template design, in two phases. ', bold: true, color: PURPLE },
+      PAGE_COUNT + ' pages on WordPress at launch, styled to the Duco brand, with the copy written by us. Approximately 2 to 3 weeks of build time, once the proposal is signed and your brand assets are approved. Seven more pages follow in phase two.']));
     c.push(table(['Why this fits Duco', ''], [
-      ['Authority fits the structure', 'Duco’s new menu has eight solution areas plus specialist pages, which needs more than Growth’s 10 pages. Authority covers up to 20, and the two extra pages Duco needs (Our clients and Airia) are included, with SEO and AI visibility set up and redirects included.'],
-      ['Template design, because the Duco brand is already defined', 'We style our framework to Duco’s logo, colours, icons and guidelines. It’s faster and keeps the budget on the specialist pages that win work.'],
-      ['Care keeps it current', 'Plugin, theme and security updates, backups, a monthly report and small changes each month. For a cyber security business, an unpatched website isn’t an option.'],
-      ['Your marketing package keeps it growing', 'After launch, website content can come out of Duco’s existing 20-hour monthly marketing package, starting with the Essential Eight articles. If you want more momentum, Ongoing Support adds dedicated website hours.']
+      ['Fifteen pages now, seven when you are ready', 'The structure we agreed comes to 22 pages. Fifteen can go live now. The other seven wait on approvals that are not in place yet. Splitting the build puts the pages that win work live first, and keeps phase one inside your budget at our standard rates, with no discount to unwind later.'],
+      ['We write the copy, so the timeline is ours', 'Twenty-two pages of Essential Eight, Domain Separation and FinOps copy is a large writing job, and your engineers are busy. We write it from your current site, the material we have already developed with you, and a keyword plan for each page. Your subject matter experts review the technical pages before launch.'],
+      ['Template design, because the Duco brand is already defined', 'We style our framework to Duco’s logo, colours, icons and guidelines. It is faster than a bespoke design, and it keeps the budget on the pages that win work.'],
+      ['Care keeps it safe', 'Plugin, theme and security updates, backups, a monthly report and small changes each month. For a cyber security business, an unpatched website is not an option.'],
+      ['Your retainer keeps it growing', 'After launch, phase two and the Essential Eight articles can come out of Duco’s existing 20 hours a month. If you want more momentum, Ongoing Support adds dedicated website hours.']
     ], [160, '*']));
 
     // 5. Sitemap
     c.push(h1(SECTIONS[4]));
-    c.push(p(PAGE_COUNT + ' pages, one clear structure. The new site follows the structure we’ve agreed with you: Solutions split into What we help with and How we work with you, then Industries, Testimonials, Insights, About Duco, Careers and Contact. Specialist pages sit under the service they belong to, and every insight and case study uses one article template.'));
-    c.push(table(['Page', 'Address', 'What’s on it', 'Status'], PAGES.map(function (pg) {
-      return [cell(pg[0], { bold: true }), cell(pg[1]), bullets(pg[3]), cell(pg[2])];
-    }), [82, 92, '*', 62]));
+    c.push(p('Fifteen pages now, seven when you are ready. The structure is the one we agreed with you: Solutions split into What we help with and How we work with you, then Industries, Testimonials, Insights, About Duco, Careers and Contact. Phase one builds the pages that carry a sales conversation and have search demand behind them.'));
+    var rows = function (phase) {
+      return PAGES.filter(function (pg) { return pg[4] === phase; }).map(function (pg) {
+        return [cell(pg[0], { bold: true }), cell(pg[1]), bullets(pg[3]), cell(pg[2])];
+      });
+    };
+    c.push(h2('Phase one, live at launch'));
+    c.push(table(['Page', 'Address', 'What’s on it', 'Status'], rows(1), [82, 92, '*', 62]));
+    c.push(h2('Phase two, when you are ready'));
+    c.push(p(PHASE_TWO_PAGES + ' pages at $370 each, ' + fmt(PHASE_TWO_FEE) + ' in total, built after launch or out of your existing 20 hours a month. They wait on approvals that are not in place yet, including the client names for Testimonials and Our clients.'));
+    c.push(table(['Page', 'Address', 'What’s on it', 'Status'], rows(2), [82, 92, '*', 62]));
     c.push(h2('Your copy'));
     c.push(p(clientCopy
-      ? 'Purple Giraffe writes the copy for every page from your current website, our existing Duco content and a keyword plan, with one round of your feedback. Your subject matter experts review the technical pages before launch.'
+      ? 'We write the copy for all fifteen pages, from your current website, the Essential Eight, Endpoint Foundation and ServiceNow material we have already developed with you, and a keyword plan for each page. Your subject matter experts review the technical pages, and nothing goes live without your approval. You supply the brand assets: logo files in vector format, your current icon set, photography, and the wording for your privacy policy.'
       : 'Duco supplies the copy for each page, starting from your current website and the material we’ve already developed together (Essential Eight, Endpoint Foundation, Domain Separation). We place it into the new design, format it for the web with headings, links and meta titles and descriptions, and flag anything that needs your attention. Technical pages are reviewed by your subject matter experts before launch. If you’d like us to write or rework the copy for SEO, GEO and AEO, this is an optional item in the investment.'));
 
     // 6. Process
     c.push(h1(SECTIONS[5]));
-    c.push(p('Four stages, approximately 3 to 4 weeks. Timing starts once we have signed agreement to proceed, final approved copy and images. Purple Giraffe will provide updates across the stages identified below. The timeline pauses while we wait on Duco’s feedback or approvals.'));
+    c.push(p('Four stages, approximately 2 to 3 weeks. A December start means an indicative launch in late January, after the Christmas shutdown. Timing starts once we have signed agreement to proceed and your brand assets are approved. Purple Giraffe will provide updates across the stages identified below. The timeline pauses while we wait on Duco’s feedback or approvals.'));
     c.push(table(['Stage', 'What happens', 'From Duco', 'Invoiced'], STAGES.map(function (s, i) {
       var inv = i < STAGE_SCHED.length
         ? cell([{ text: labels[i].label + ' ' + labels[i].pct + '\n' }, { text: fmt(STAGE_SCHED[i]), bold: true }])
@@ -278,15 +286,16 @@
     c.push(h1(SECTIONS[9]));
     c.push(p('Clear terms. No surprises.', { bold: true, color: PURPLE }));
     c.push(table(['Term', 'What it means'], [
-      ['Review rounds', 'Two rounds of feedback on the working site. Extra rounds are $370 (ex GST) each.'],
+      ['Review rounds', 'One round of feedback on the working site, which is what the Growth package includes. Extra rounds are $370 (ex GST) each.'],
       ['Feedback', 'One person on your side consolidates feedback and returns it within 2 business days per round. Delays move the timeline, not the price.'],
-      ['Timeline', 'Approximately 3 to 4 weeks of build time, starting once the proposal is signed and final copy and images are approved. The timeline pauses while we wait on feedback or approvals.'],
+      ['Timeline', 'Approximately 2 to 3 weeks of build time, starting once the proposal is signed and your brand assets are approved. The timeline pauses while we wait on feedback or approvals.'],
       ['Defects and changes', 'A defect is something that doesn’t work or doesn’t match what was approved, and we fix it free. A change is anything new, and we quote it before starting.'],
       ['Warranty', '30 days of fixes after launch.'],
       ['You own your accounts', 'Your domain, analytics and other accounts stay in your name. We get access, never ownership.'],
       ['Ownership of your site', 'The design and content transfer to you on final payment. Licensed third-party items (like themes and fonts) stay under their own licences.'],
       ['Your content', (clientCopy ? 'Purple Giraffe writes the copy and Duco supplies images and brand assets.' : 'Duco supplies the copy and images. We place and format them, and flag anything that needs your attention.') + ' Technical claims (for example Essential Eight scope) are confirmed by your subject matter experts before launch.'],
-      ['Case study', 'The case study partner price includes permission for Purple Giraffe to feature the Duco website as a case study, with Duco approving the case study content before it’s published.'],
+      ['Case study', 'We would like to feature the new website as a Purple Giraffe case study after launch, with Duco approving anything we publish. It is not a condition of this price.'],
+      ['Phase two', 'The seven phase two pages are $370 each, ' + fmt(PHASE_TWO_FEE) + ' in total, and can be built after launch or out of your existing marketing hours. There is no obligation to proceed.'],
       ['Training and handover', 'Recorded training videos for your team, and every login and account handed over at launch.']
     ], [130, '*']));
 
@@ -314,7 +323,7 @@
     c.push(h2('This proposal does not include'));
     c.push(ul(['Any variations to the scope set out in this proposal. All variations or additional fees will be quoted as a fixed price or hourly rate that you agree to in writing before any work starts', 'Graphic design such as infographics or iconography. This can be part of an outsourced marketing package or quoted as a standalone project', 'Any once-off or ongoing fees for third-party applications or website running costs (for example premium themes, plugins, domain registration, payment gateway fees and business email)', 'Any costs from delays caused by faults or defects in a third-party service', 'Any costs to Purple Giraffe from interruptions caused by the client’s action or inaction', 'Custom web applications, portals, multilingual websites or complex platform migrations']));
     c.push(h2('You’ll need to provide'));
-    c.push(ul(['Copy for your terms and conditions and privacy policy', 'All branding, images and video for the website, including logo files in vector format and your current icon set', 'The logo animation file, if one exists, for the animated header and home page graphic', 'Access to your domain, hosting and existing website accounts (these stay in your name)', 'One person to consolidate website feedback, returned within 2 business days per review round', 'Technical review of the Essential Eight, Endpoint Foundation and Domain Separation pages by your subject matter experts']));
+    c.push(ul(['Copy for your terms and conditions and privacy policy', 'All branding, images and video for the website, including logo files in vector format and your current icon set', 'Your existing service material for us to write the copy from', 'The logo animation file, if one exists, for the animated header and home page graphic', 'Access to your domain, hosting and existing website accounts (these stay in your name)', 'One person to consolidate website feedback, returned within 2 business days per review round', 'Technical review of the Essential Eight, Endpoint Foundation and Domain Separation pages by your subject matter experts']));
     c.push(h2('Billing'));
     c.push(ul(['Website projects are billed in ' + (labels.length === 3 ? 'three' : 'four') + ' parts: ' +
       labels.map(function (l) { return l.pct + ' ' + l.label.toLowerCase(); }).join(', ') + '. Invoices are due within 7 days',
