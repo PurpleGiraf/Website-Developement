@@ -218,11 +218,11 @@
     c.push(p('Purple Giraffe was founded in 2014 when marketing expert Lynda Schenk saw the growing need for outsourced marketing consultants. Now with offices in South Australia, Western Australia and Queensland, Purple Giraffe offers end-to-end outsourced marketing consulting services to our clients. We’re strategically driven, and we adapt our offering to suit each client’s needs, with their specific target market in mind.'));
     c.push({ image: 'team', fit: [451, 190], alignment: 'center', margin: [0, 2, 0, 12] });
     c.push(h2('Your project team'));
-    c.push({ unbreakable: true, stack: [
+    c.push({ unbreakable: true, columns: [{ image: 'alice', width: 58 }, { stack: [
       { text: 'Alice Fulton-Sherriff', bold: true, fontSize: 10.5, color: PURPLE },
       { text: 'Marketing Consultant', fontSize: 8.5, color: MUTED, margin: [0, 1, 0, 4] },
       { text: 'Alice is a marketing professional with more than a decade of experience helping businesses grow their reach, across industries including tourism, hospitality, wine, finance, healthcare, construction and trades, and IT. She already works closely with Duco, and her expertise spans digital marketing, paid and organic social, content, events and business development, including SEO, AEO, and Google and Meta Ads.', style: 'small' }
-    ], margin: [0, 0, 0, 12] });
+    ], margin: [12, 0, 0, 0] }], margin: [0, 0, 0, 12] });
     c.push({ unbreakable: true, columns: [{ image: 'suba', width: 58 }, { stack: [
       { text: 'Suba Thiyagarajah', bold: true, fontSize: 10.5, color: PURPLE },
       { text: 'AI and Digital Solutions Consultant', fontSize: 8.5, color: MUTED, margin: [0, 1, 0, 4] },
@@ -354,7 +354,7 @@
         th: { bold: true, fontSize: 9, color: '#FFFFFF' },
         td: { fontSize: 9, color: TEXT, lineHeight: 1.25 }
       },
-      images: { pgLogo: BASE + 'pg-logo-stacked.png', ducoLogo: BASE + 'duco-logo.png', team: BASE + 'team.jpg', suba: BASE + 'suba.jpg', strip: BASE + 'footer-strip.png' },
+      images: { pgLogo: BASE + 'pg-logo-stacked.png', ducoLogo: BASE + 'duco-logo.png', team: BASE + 'team.jpg', suba: BASE + 'suba.jpg', alice: BASE + 'alice.jpg', strip: BASE + 'footer-strip.png' },
       header: function (page) {
         if (page === 1) return null;
         return { text: [{ text: DOC_TITLE, color: GREY }, { text: '  |  ', color: MUTED }, { text: 'Purple Giraffe', color: GREY }, { text: '  |  ', color: MUTED }, { text: 'page ' + (page - 1), color: HEAD }], bold: true, fontSize: 8.5, alignment: 'right', margin: [72, 34, 40, 0] };

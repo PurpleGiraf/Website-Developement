@@ -864,6 +864,15 @@ rep('We write the copy for all fifteen pages,', 'We write the copy for all 22 pa
 rep('<li>Fifteen pages built on WordPress from the approved design, including the article template</li>',
     '<li>Twenty-two pages built on WordPress from the approved design, including the article template</li>')
 
+
+# ---- Alice's photo, supplied 2 December, replaces the initials placeholder on her team card
+import base64 as _b64
+_alice = _b64.b64encode(open('public/proposals/DUCO/pdf/alice.jpg', 'rb').read()).decode('ascii')
+rep('<span aria-hidden="true" style="width:110px;height:130px;border-radius:16px;flex:none;border:1px solid rgba(46,26,71,.08);'
+    'background:#F3F0F7;color:#6B4E91;font-weight:600;font-size:34px;display:grid;place-items:center;">AF</span>',
+    '<img src="data:image/jpeg;base64,' + _alice + '" alt="Alice Fulton-Sherriff" width="110" height="130" '
+    'style="width:110px;height:130px;border-radius:16px;flex:none;object-fit:cover;border:1px solid rgba(46,26,71,.08);display:block;">')
+
 print('problems:', len(problems))
 for pb in problems: print(' -', pb)
 if problems: raise SystemExit('stopping: fix the patterns above')
