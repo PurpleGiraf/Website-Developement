@@ -417,6 +417,210 @@ PAGECARD_CSS = """[data-pagecard]{position:relative;cursor:default}
 """
 rep('@keyframes fadeUp{', PAGECARD_CSS + '@keyframes fadeUp{')
 
+
+# ============================================================================
+# 23. Phased model, at full rate card, instead of a discounted Authority.
+#
+#     Phase one: Growth website, template design (10 pages, $4,950) plus five
+#     extra pages written and built by us ($1,850) = $6,800 ex GST for 15 pages.
+#     Phase two: the remaining seven pages at $370 each, $2,590, after launch.
+#     Purple Giraffe writes the copy, which is what the Growth and Authority
+#     packages include, and which keeps the timeline in our hands.
+# ============================================================================
+
+# ---- cover
+rep('Twenty-two pages on WordPress, organised around what Duco helps with and how Duco works with clients, with dedicated pages for Essential Eight, Endpoint Foundation and ServiceNow Domain Separation, and redirects so the pages people already find keep working. Launch in approximately 3 to 4 weeks of build time, once the proposal is signed and final copy and images are approved.',
+    'Fifteen pages on WordPress at launch, organised around what Duco helps with and how Duco works with clients, with dedicated pages for Essential Eight and Endpoint Foundation. We write the copy. Seven more pages follow in phase two, when the client approvals they depend on are in place. Launch in approximately 2 to 3 weeks of build time, once the proposal is signed and your brand assets are approved.')
+
+# ---- objective cards that phase one changes
+rep('>Specialist expertise front and centre</b>', '>Specialist expertise front and centre</b>')
+rep('Dedicated pages for Essential Eight, Endpoint Foundation and ServiceNow Domain Separation, so buyers see depth, not a list of services.',
+    'Dedicated pages for Essential Eight and Endpoint Foundation from launch, so buyers see depth, not a list of services. Domain Separation and Airia follow in phase two.')
+rep('Client logos, partner logos, testimonials and case studies (named only with each client’s permission), plus an FAQ on the home page.',
+    'An FAQ and testimonial highlights on the home page from launch, then the Testimonials and Our clients pages in phase two, once each client has approved being named.')
+
+# ---- recommendation
+rep('Authority website, <span style="color:#6B4E91;">template design, with Care</span>',
+    'Growth website, <span style="color:#6B4E91;">template design, in two phases</span>')
+rep('letter-spacing:-.02em;line-height:1;">Authority</span>', 'letter-spacing:-.02em;line-height:1;">Growth</span>')
+rep('22 pages · WordPress · template design', '15 pages at launch · WordPress · template design')
+rep('<span>Approximately 3 to 4 weeks of build time, once the proposal is signed and final copy and images are approved</span>',
+    '<span>Approximately 2 to 3 weeks of build time, once the proposal is signed and your brand assets are approved</span>')
+rep('>Authority fits the structure</b>', '>Fifteen pages now, seven when you’re ready</b>')
+rep('Duco’s new menu has eight solution areas plus specialist pages, which needs more than Growth’s 10 pages. Authority covers up to 20, and we’ve included the two extra pages Duco needs (Our clients and Airia) in the price, with SEO and AI visibility set up and redirects included.',
+    'The structure we agreed comes to 22 pages. Fifteen can go live now. The other seven wait on approvals that are not in place yet, including the client names for Testimonials and Our clients. Splitting the build puts the pages that win work live first, and keeps phase one inside your budget at our standard rates, with no discount to unwind later.')
+rep('>Template design, because the Duco brand is already defined</b>', '>We write the copy, so the timeline is ours</b>')
+rep('We style our framework to Duco’s logo, colours, icons and guidelines. It’s faster and keeps the budget on the specialist pages that win work.',
+    'Twenty-two pages of Essential Eight, Domain Separation and FinOps copy is a large writing job, and your engineers are busy. We write it from your current site, the material we have already developed with you, and a keyword plan for each page. Your subject matter experts review the technical pages before launch.')
+rep('>Care keeps it current</b>', '>Template design, because the Duco brand is already defined</b>')
+rep('Plugin, theme and security updates, backups, a monthly report and small changes each month. For a cyber security business, an unpatched website isn’t an option.',
+    'We style our framework to Duco’s logo, colours, icons and guidelines. It is faster than a bespoke design, and it keeps the budget on the pages that win work.')
+rep('>Your marketing package keeps it growing</b>', '>Care keeps it safe, your retainer keeps it growing</b>')
+rep('After launch, website content can come out of Duco’s existing 20-hour monthly marketing package, starting with the Essential Eight articles (Intune, Maturity Level 2, Autopilot and LAPS). If you want more momentum, Ongoing Support adds dedicated website hours.',
+    'Care covers plugin, theme and security updates, backups and a monthly report. For a cyber security business, an unpatched website is not an option. After launch, phase two and the Essential Eight articles (Intune, Maturity Level 2, Autopilot and LAPS) can come out of your existing 20 hours a month.')
+
+# ---- sitemap heading and intro
+rep('Twenty-two pages, <span style="color:#6B4E91;">one clear structure</span>',
+    'Fifteen pages now, <span style="color:#6B4E91;">seven when you’re ready</span>')
+rep('The new site follows the structure we’ve agreed with you: Solutions split into What we help with and How we work with you, then Industries, Testimonials, Insights, About Duco, Careers and Contact. Specialist pages sit under the service they belong to, and every insight and case study uses one article template.',
+    'The structure is the one we agreed with you: Solutions split into What we help with and How we work with you, then Industries, Testimonials, Insights, About Duco, Careers and Contact. Phase one builds the pages that carry a sales conversation and have search demand behind them. Phase two adds the rest at $370 a page, when you are ready.')
+
+# ---- your copy panel
+rep('<b style="font-weight:600;font-size:18px;color:#2E1A47;">Your copy</b>', '<b style="font-weight:600;font-size:18px;color:#2E1A47;">We write the copy</b>')
+rep('Duco supplies the copy for each page, starting from your current website and the material we’ve already developed together (Essential Eight, Endpoint Foundation, Domain Separation). We place it into the new design, format it for the web with headings, links and meta titles and descriptions, and flag anything that needs your attention. Technical pages are reviewed by your subject matter experts before launch.',
+    'We write the copy for all fifteen pages, from your current website, the Essential Eight, Endpoint Foundation and ServiceNow material we have already developed with you, and a keyword plan for each page. Your subject matter experts review the technical pages, and nothing goes live without your approval.')
+rep('If you’d like us to write or rework the copy for SEO, GEO and AEO, we’ve included this as an optional item in the investment.',
+    'You supply the brand assets: logo files in vector format, your current icon set, photography, and the wording for your privacy policy.')
+
+# ---- process: stages and amounts
+rep('<b style="font-weight:600;">From Duco:</b> Access details, your copy, images and brand assets (logo files, icons, and the logo animation file if you have one), and one contact for feedback.',
+    '<b style="font-weight:600;">From Duco:</b> Access details, brand assets (logo files, icons, and the logo animation file if you have one), your existing material for us to write from, and one contact for feedback.')
+rep('<li>Twenty-two pages built on WordPress from the approved design, including the article template</li>',
+    '<li>Fifteen pages built on WordPress from the approved design, including the article template</li>')
+rep('<li>Your copy placed and formatted, with meta titles and descriptions</li>',
+    '<li>Copy written by us, with meta titles and descriptions, for your approval</li>')
+rep('<li>Two rounds of feedback on the working website</li>', '<li>One round of feedback on the working website</li>')
+rep('>About 1.5 to 2 weeks of build time<', '>About 1 week of build time<')
+rep('<li>Your copy placed on all 22 pages</li>', '<li>Copy written and placed on all fifteen pages</li>')
+rep('Four stages, <span style="color:#6B4E91;">approximately 3 to 4 weeks</span>',
+    'Four stages, <span style="color:#6B4E91;">approximately 2 to 3 weeks</span>')
+rep('$1,625 on the $6,500 package', '$1,700 on the $6,800 phase one', 2)
+rep('$2,275 on the $6,500 package', '$2,380 on the $6,800 phase one')
+rep('$975 on the $6,500 package', '$1,020 on the $6,800 phase one')
+# duplicate line left over from an earlier edit
+rep('<li>Enquiry forms emailed to you and stored as a safeguard</li><li>Enquiry forms routed to the right person at Duco</li>',
+    '<li>Enquiry forms emailed to the right person at Duco and stored as a safeguard</li>')
+
+# ---- nothing gets lost: proportionate to a site with little traffic to protect
+rep('Duco’s current website already has pages that Google indexes and partners link to: your solution pages, case studies and articles. Every address is reviewed with you: it moves to its new home with a permanent redirect, or, where a page may no longer be needed, we agree together whether to move it into the new design or retire it. It’s the least glamorous part of the project, and we put the most care into it.',
+    'Your current site ranks for about 30 searches and brings in roughly 7 visits a month, so there is not much traffic at risk. What is worth protecting is the handful of addresses that Google does index and that partners link to. Every one is reviewed with you: it moves to its new home with a permanent redirect, or we agree to retire it. The bigger prize is on the other side of the move, in the Essential Eight hub and the service pages, where the searches your buyers actually run are going to people who are not Duco.')
+
+# ---- terms
+rep('Two rounds of feedback on the working site. Extra rounds are $370 (ex gst) each.',
+    'One round of feedback on the working site, which is what the Growth package includes. Extra rounds are $370 (ex gst) each.')
+rep('Approximately 3 to 4 weeks of build time, starting once the proposal is signed and final copy and images are approved. The timeline pauses while we wait on feedback or approvals.',
+    'Approximately 2 to 3 weeks of build time, starting once the proposal is signed and your brand assets are approved. The timeline pauses while we wait on feedback or approvals. A December start means an indicative launch in late January, after the Christmas shutdown.')
+rep('Duco supplies the copy and images. We place and format them, and flag anything that needs your attention. Technical claims (for example Essential Eight scope) are confirmed by your subject matter experts before launch.',
+    'We write the copy from your material. Duco supplies brand assets and images, and your subject matter experts confirm technical claims (for example Essential Eight scope) before launch.')
+rep('The case study partner price includes permission for Purple Giraffe to feature the Duco website as a case study, with Duco approving the case study content before it’s published.',
+    'We would like to feature the new website as a Purple Giraffe case study after launch, with Duco approving anything we publish. It is not a condition of this price.')
+PHASE_TILE = ('<div style="background:#FFFFFF;padding:26px;display:grid;gap:8px;align-content:start;transition:background .3s;" '
+              'style-hover="background:#FFFFFF;"><b style="font-weight:600;">Phase two</b>'
+              '<span style="font-size:14px;color:#5E5470;">The seven phase two pages are $370 each, $2,590 in total, and can be built after launch '
+              'or out of your existing marketing hours. There is no obligation to proceed.</span></div>')
+rep('<b style="font-weight:600;">Training and handover</b><span style="font-size:14px;color:#5E5470;">Recorded training videos for your team, and every login and account handed over at launch.</span></div>',
+    '<b style="font-weight:600;">Training and handover</b><span style="font-size:14px;color:#5E5470;">Recorded training videos for your team, and every login and account handed over at launch.</span></div>' + PHASE_TILE)
+
+# ---- disclaimer
+rep('<li>All branding, images and video for the website, including logo files in vector format and your current icon set</li>',
+    '<li>All branding, images and video for the website, including logo files in vector format and your current icon set</li><li>Your existing service material for us to write the copy from</li>')
+
+# ---- investment: the package card becomes phase one, priced from the rate card
+PKG_CARD_OLD = ('<span style="font-size:11px;padding:6px 12px;border-radius:999px;background:rgba(107,78,145,.14);color:#6B4E91;'
+                'border:1px solid rgba(107,78,145,.3);">CASE STUDY PARTNER PRICE</span></div><div style="display:flex;flex-wrap:wrap;'
+                'justify-content:space-between;align-items:end;gap:16px;"><div style="display:grid;gap:4px;">'
+                '<span style="font-weight:600;font-size:22px;color:#2E1A47;">Authority website, template design</span>'
+                '<span style="font-size:14px;color:#6E6380;">22 pages · WordPress · approximately 3 to 4 weeks of build time</span></div>'
+                '<div style="display:grid;justify-items:end;gap:2px;"><span style="font-size:14px;color:#6E6380;">Regular price <s>$7,950</s></span>'
+                '<span style="font-weight:300;font-size:clamp(40px,4.4vw,56px);line-height:.95;letter-spacing:-.03em;color:#2E1A47;">$6,500</span>'
+                '<span style="font-size:13px;color:#6E6380;">one-off, ex gst</span></div></div>'
+                '<p style="margin:0;font-size:14px;color:#5E5470;background:rgba(107,78,145,.06);border-radius:12px;padding:12px 16px;">'
+                'We’d like to feature Duco’s new website as a Purple Giraffe case study, so we’re offering this build at $6,500 '
+                'instead of $7,950. It includes the two pages above the Authority limit of 20 (Our clients and Airia).</p>')
+PKG_CARD_NEW = ('<span style="font-size:11px;padding:6px 12px;border-radius:999px;background:rgba(107,78,145,.14);color:#6B4E91;'
+                'border:1px solid rgba(107,78,145,.3);">PHASE ONE</span></div><div style="display:flex;flex-wrap:wrap;'
+                'justify-content:space-between;align-items:end;gap:16px;"><div style="display:grid;gap:4px;">'
+                '<span style="font-weight:600;font-size:22px;color:#2E1A47;">Growth website, template design</span>'
+                '<span style="font-size:14px;color:#6E6380;">15 pages · WordPress · approximately 2 to 3 weeks of build time</span></div>'
+                '<div style="display:grid;justify-items:end;gap:2px;"><span style="font-size:14px;color:#6E6380;">$4,950 package + $1,850 for five extra pages</span>'
+                '<span style="font-weight:300;font-size:clamp(40px,4.4vw,56px);line-height:.95;letter-spacing:-.03em;color:#2E1A47;">$6,800</span>'
+                '<span style="font-size:13px;color:#6E6380;">one-off, ex gst</span></div></div>'
+                '<p style="margin:0;font-size:14px;color:#5E5470;background:rgba(107,78,145,.06);border-radius:12px;padding:12px 16px;">'
+                'Our standard rates, with no discount: the Growth package covers ten pages, and the five pages above that are charged at '
+                '$370 each, written and built. Phase two adds the remaining seven pages for $2,590 when you are ready. '
+                'Everything below is optional, and the totals update as you choose.</p>')
+rep(PKG_CARD_OLD, PKG_CARD_NEW)
+rep('Build time · approximately 3 to 4 weeks, after sign-off', 'Build time · approximately 2 to 3 weeks, after sign-off')
+
+# ---- data: pages carry a phase, and the extras carry the sprint and phase two
+rx(r"\{ n: 'Home',", "{ phase: 1, n: 'Home',")
+for name in ['Cyber security', 'Essential Eight', 'Endpoint Foundation', 'Cloud, Azure and M365', 'ServiceNow',
+             'Data and AI', 'Managed IT services', 'ICT professional services', 'Resource augmentation',
+             'About Duco', 'Contact', 'Insights', 'Article', 'Privacy policy']:
+    rep("{ n: '%s'," % name, "{ phase: 1, n: '%s'," % name)
+for name in ['Domain Separation', 'Airia', 'Strategic advisory', 'Industries', 'Testimonials', 'Our clients', 'Careers']:
+    rep("{ n: '%s'," % name, "{ phase: 2, n: '%s'," % name)
+
+rep("const pages = PAGES.map((pg, i) => ({ ...pg, num: String(i + 1).padStart(2, '0')",
+    "const pagesAll = PAGES.slice().sort((a, b) => a.phase - b.phase);\n    const pages = pagesAll.map((pg, i) => ({ ...pg, num: String(i + 1).padStart(2, '0')")
+rep('      pages, mapToday:', '      pages, pages1: pages.filter(p => p.phase === 1), pages2: pages.filter(p => p.phase === 2), mapToday:')
+
+# The Growth package covers ten pages, so five of phase one's fifteen are extras, selected by default.
+rep("sup: (props.includeGrowthSupport ?? false) ? 'growth-0' : 'none', addons: {},",
+    "sup: (props.includeGrowthSupport ?? false) ? 'growth-0' : 'none', addons: { extraPage: 5 },")
+rep("design: props.recommendedDesign ?? 'branded', pkg: 'authority', sprint: false, care: 'care', host: 'own',",
+    "design: props.recommendedDesign ?? 'branded', pkg: 'growth', sprint: false, care: 'care', host: 'own',")
+rep("const base = pk.id === 'authority' && s.design === 'branded' ? 6500 : pk.price[s.design];",
+    "const base = pk.price[s.design];")
+rep("a.id === 'ga4gtm' && s.pkg === 'authority'", "a.id === 'ga4gtm' && s.pkg === 'growth'")
+
+rep("  { id: 'copyReview', name: 'Copy review for SEO, GEO and AEO (hours)', price: 185, qty: true },\n  { id: 'logoAnimation', name: 'Animated Duco logo (header and home page hero)', price: 1480, qty: false },",
+    "  { id: 'sprint', name: 'Website strategy sprint, before we design', price: 1900, qty: false },\n"
+    "  { id: 'extraPage', name: 'Extra page (written, designed and built)', price: 370, qty: true },\n"
+    "  { id: 'phaseTwo', name: 'Phase two: the remaining seven pages', price: 2590, qty: false },\n"
+    "  { id: 'logoAnimation', name: 'Animated Duco logo, built from your file', price: 370, qty: false },")
+# extraPage has moved up the list, so drop the old entry
+rep("  { id: 'extraPage', name: 'Extra page (written, designed and built)', price: 370, qty: true },\n  { id: 'extraPageCopy'",
+    "  { id: 'extraPageCopy'")
+# copyReview is dropped above: we write the copy, so there is nothing to review separately
+rx(r"  copyReview: \{ unit: 'per hour', rec: true,.*?\},\n", "")
+
+rx(r"  logoAnimation: \{ unit: 'one-off', rec: false, what: '[^']*', why: '[^']*' \},",
+   "  sprint: { unit: 'one-off', rec: true, what: 'A 90-minute goals and audience workshop with your team, research into five competitors, an SEO and AI visibility audit of your current site, then a recommended sitemap, a content plan and the keywords and questions worth targeting on every page, written up and presented back to you.', why: 'The 22-page structure in this proposal came from one planning conversation. The sprint tests it against what your buyers actually search for before we build, and the research stage of your website package is waived if you proceed within 60 days, so part of it comes back.' },\n"
+   "  phaseTwo: { unit: 'one-off', rec: false, what: 'The remaining seven pages written and built on your approved templates: Strategic advisory, Domain Separation, Airia, Industries, Testimonials, Our clients and Careers. Seven pages at $370 each.', why: 'Add it now if you would rather do the whole site in one go. Otherwise it waits until your client approvals are in place, and it can come out of your existing 20 hours a month instead.' },\n"
+   "  logoAnimation: { unit: 'one-off', rec: false, what: 'Your animated Duco logo in the header and the home page hero graphic, built into the site so it stays fast and respects reduced-motion settings. About two hours at $185. This is the build only.', why: 'Jason asked for it, and it only works if the animation already exists as a Lottie, SVG or video file. If it has to be created, that is design work and our graphic designer quotes it separately.' },")
+rx(r"  extraPage: \{ unit: 'per page', rec: false, what: '[^']*', why: '[^']*' \},",
+   "  extraPage: { unit: 'per page', rec: false, what: 'A page beyond the ten in the Growth package, written and built by us on one of your approved page templates. Five of these make up phase one\\u2019s fifteen pages.', why: 'Add more if the structure grows, for example an SMB1001 page or a page for each ServiceNow module.' },")
+rx(r"  extraPageCopy: \{ unit: 'per page', rec: false, what: '[^']*', why: '[^']*' \},",
+   "  extraPageCopy: { unit: 'per page', rec: false, what: 'A page beyond the ten in the Growth package, using copy your team supplies, built on one of your approved page templates.', why: 'Cheaper than a written page, for anything your team has already documented.' },")
+rx(r"  extraReview: \{ unit: 'per round', rec: false, what: '[^']*', why: '[^']*' \},",
+   "  extraReview: { unit: 'per round', rec: false, what: 'One more round of feedback and changes, on top of the round on the working site included in the Growth package.', why: 'Useful if several people at Duco need to sign off, for example technical reviewers for the Essential Eight and Endpoint Foundation pages.' },")
+
+# ---- ongoing support: name the development track as well
+rep('<span style="font-size:13px;color:#6E6380;">One-off changes instead: $185 per hour ex GST (1 hour minimum), or $930 ex GST for a 5-hour block used within 3 months.</span>',
+    '<span style="font-size:13px;color:#6E6380;">If you would rather have build hours than content hours, our website development retainer is $929 a month for 5 hours or $1,759 for 10 (ex GST). One-off changes instead: $185 per hour ex GST (1 hour minimum), or $930 ex GST for a 5-hour block used within 3 months.</span>')
+
+# ---- hosting: offer the handover route a security team is likelier to accept
+rep('We build on your existing hosting provider. You keep paying them directly, and we need access to the account.',
+    'We build on your existing hosting provider. You keep paying them directly. Either you give us access, or we build on our staging and hand your team a deployable package to put live themselves.')
+
+# ---- PDF payload
+rep("const sel = { pkg: { name: 'Authority website, template design', regular: 7950, price: c.base }",
+    "const sel = { pkg: { name: 'Growth website, template design, phase one', regular: c.base, price: c.base }")
+
+
+# ---- the sitemap grid becomes two grids, one per phase
+GRID_RX = (r'(<div style="display:grid;grid-template-columns:repeat\(auto-fill,minmax\(min\(100%,280px\),1fr\)\);gap:12px;'
+           r'animation:fadeUp \.5s cubic-bezier\(\.2,\.7,\.2,1\) both;">)\s*<sc-for list="\{\{ pages \}\}" as="pg" '
+           r'hint-placeholder-count="8">(.*?)</sc-for>\s*</div>')
+m = re.search(GRID_RX, t, re.S)
+if not m:
+    problems.append('REGEX x0 (want 1): sitemap pages grid')
+else:
+    grid_open, card = m.group(1), m.group(2)
+    def band(eyebrow, note):
+        return ('<div data-reveal="" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;'
+                'gap:8px 20px;margin:28px 0 14px;"><span style="font-size:12px;letter-spacing:.12em;color:#6B4E91;">' + eyebrow +
+                '</span><span style="font-size:14px;color:#5E5470;">' + note + '</span></div>')
+    blocks = (
+        band('PHASE ONE · LIVE AT LAUNCH', 'Fifteen pages, written and built by us, in the $6,800 phase one price') +
+        grid_open + '<sc-for list="{{ pages1 }}" as="pg" hint-placeholder-count="15">' + card + '</sc-for></div>' +
+        band('PHASE TWO · WHEN YOU’RE READY', 'Seven pages at $370 each, $2,590 in total, or out of your marketing hours') +
+        grid_open + '<sc-for list="{{ pages2 }}" as="pg" hint-placeholder-count="7">' + card + '</sc-for></div>'
+    )
+    t = t[:m.start()] + blocks + t[m.end():]
+    print('sitemap split into two phases')
+
 print('problems:', len(problems))
 for pb in problems: print(' -', pb)
 if problems: raise SystemExit('stopping: fix the patterns above')
@@ -443,12 +647,25 @@ out = out.replace('<title>Australian Women in Wine · Website proposal · Purple
 
 HEADER = '''<!DOCTYPE html>
 <!-- Duco website proposal (PG-WEB-2026-002). Built from the Purple Giraffe interactive web proposal
-     template, with the structure from Alice Fulton-Sherriff's email of 30 November 2026.
-     Served raw at /proposals/DUCO/ by src/pages/proposals/DUCO/index.astro.
-     Still to settle before this link goes to Duco: the $6,500 case study price and its wording,
-     who writes the copy, the payment split, the issue and validity dates, and the Duco logo files.
-     The page is noindex and stays behind the site password until /proposals/DUCO/ is added to
-     PUBLIC in middleware.js. -->
+     template, with the structure from Alice Fulton-Sherriff's email of 30 November 2026 and the
+     prices from the Purple Giraffe proposal template, February 2026 (pages 23 to 28).
+
+     The shape of the offer: phase one is a Growth website, template design, at $4,950 for ten pages
+     plus five extra pages at $370 each, so $6,800 ex GST for fifteen pages, at standard rates with
+     no discount. Phase two is the remaining seven pages at $370 each, $2,590, after launch or out of
+     Duco's existing 20 hours a month. Purple Giraffe writes the copy, which is what the package
+     includes and what keeps the timeline in our hands.
+
+     Still to settle before this link goes to Duco:
+       - Kelly and Lynda to confirm the phased shape, and whether $6,500 was a ceiling or an aim
+       - how the $1,900 strategy sprint credits against the package if Duco proceeds within 60 days
+       - the Christmas shutdown dates behind the "indicative launch in late January" line
+       - the issue and validity dates on the cover (currently 1 and 31 December 2026)
+       - Duco's logo files, for the wordmark in the header and the cover lockup
+       - whether to reuse the existing Web3Forms key or create a Duco-specific one
+
+     Served raw at /proposals/DUCO/ by src/pages/proposals/DUCO/index.astro. The page is noindex and
+     stays behind the site password until /proposals/DUCO/ is added to PUBLIC in middleware.js. -->
 '''
 out = out.replace('<!DOCTYPE html>\n', HEADER, 1)
 open(OUT, 'w', encoding='utf-8').write(out)
