@@ -900,6 +900,24 @@ rep('<b style="font-weight:600;">Warranty</b><span style="font-size:14px;color:#
 rep('We would like to feature the new website as a Purple Giraffe case study after launch, with Duco approving anything we publish. It is not a condition of this price.',
     'We would like to feature the new website as a Purple Giraffe case study once it launches, and we have built that into this price. You approve the wording and the images before anything is published.')
 
+
+# 2. Kelly asked for named clients. The two anonymous lines are not written anywhere on
+#    purplegiraffe.com.au (they appear to be spoken in the video reel), so they are replaced with
+#    named written testimonials taken verbatim from purplegiraffe.com.au/testimonial/, chosen
+#    because they speak to a B2B buyer like Duco.
+rep('"I would thoroughly recommend Purple Giraffe. Their staff is experienced and they understand our brand."</blockquote>'
+    '<figcaption style="font-size:11px;color:#6B4E91;">PG CLIENT</figcaption>',
+    '"Since working with Purple Giraffe, our brand awareness has been raised with more people knowing who we are and what we are '
+    'capable of. Purple Giraffe are responsive, they are professional, and they deliver."</blockquote>'
+    '<figcaption style="font-size:11px;color:#6B4E91;">MICHAEL JONES · CLARKE ENERGY</figcaption>')
+rep('"The return on investment that you will get with them is absolutely brilliant."</blockquote>'
+    '<figcaption style="font-size:11px;color:#6B4E91;">PG CLIENT</figcaption>',
+    '"They are the complete outsourced marketing department without the payroll costs. Their unbiased advice, strategic thinking '
+    'and organisational support are invaluable."</blockquote>'
+    '<figcaption style="font-size:11px;color:#6B4E91;">ANTOINETTE BROPHY · DIRECTOR, O’NEILLS INTERNATIONAL SPORTS AUSTRALIA</figcaption>')
+# the quotes are long, so ease the display size a little on these cards
+rep('<blockquote style="margin:0;font-weight:300;font-size:28px;line-height:1.2;">', '<blockquote style="margin:0;font-weight:300;font-size:23px;line-height:1.25;">', 3)
+
 print('problems:', len(problems))
 for pb in problems: print(' -', pb)
 if problems: raise SystemExit('stopping: fix the patterns above')
