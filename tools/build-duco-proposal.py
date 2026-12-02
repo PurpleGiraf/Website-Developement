@@ -777,6 +777,23 @@ rep('<b style="font-weight:600;">From Duco:</b> Access details, brand assets (lo
     '<b style="font-weight:600;">From Duco:</b> Access details, brand assets (logo files and your icon set; we already have your logo animation), your existing material for us to write from, and one contact for feedback.')
 rep('<li>The logo animation file, if one exists, for the animated header and home page graphic</li>', '')
 
+
+# ---- the Purple Giraffe logo was small next to Duco's wordmark in the cover lockup
+rep('<img src="f16ea72b-3fe3-4bb0-9575-03b73ebf3770" alt="Purple Giraffe" style="height:52px;width:auto;display:block;">',
+    '<img src="f16ea72b-3fe3-4bb0-9575-03b73ebf3770" alt="Purple Giraffe" style="height:72px;width:auto;display:block;">')
+rep('<img src="/proposals/DUCO/duco-logo.svg" alt="Duco" width="350" height="125" style="display:block;height:44px;width:auto;">',
+    '<img src="/proposals/DUCO/duco-logo.svg" alt="Duco" width="350" height="125" style="display:block;height:50px;width:auto;">')
+
+# ---- the recommendation card: hold the left pane while the reasons scroll past it.
+# overflow:hidden on an ancestor stops position:sticky working, so both wrappers use
+# overflow:clip, which still clips to the rounded corners.
+rep('<div data-reveal="" style="position:relative;border-radius:32px;border:2px solid #2E1A47;overflow:hidden;box-shadow:0 60px 140px -50px rgba(107,78,145,.55);">\n      <div style="position:relative;border-radius:31px;background:#FFFFFF;display:flex;flex-wrap:wrap;overflow:hidden;">\n        <div style="flex:1 1 380px;padding:clamp(28px,4vw,48px);display:grid;gap:24px;align-content:start;background:#FFFFFF;">',
+    '<div data-reveal="" style="position:relative;border-radius:32px;border:2px solid #2E1A47;overflow:clip;box-shadow:0 60px 140px -50px rgba(107,78,145,.55);">\n      <div style="position:relative;border-radius:31px;background:#FFFFFF;display:flex;flex-wrap:wrap;overflow:clip;">\n        <div data-sticky-col="" style="flex:1 1 380px;padding:clamp(28px,4vw,48px);display:grid;gap:24px;align-content:start;background:#FFFFFF;">')
+STICKY_CSS = """[data-sticky-col]{align-self:flex-start}
+@media (min-width:900px){[data-sticky-col]{position:sticky;top:24px}}
+"""
+rep('[data-pagecard]{position:relative;cursor:default}', STICKY_CSS + '[data-pagecard]{position:relative;cursor:default}')
+
 print('problems:', len(problems))
 for pb in problems: print(' -', pb)
 if problems: raise SystemExit('stopping: fix the patterns above')
