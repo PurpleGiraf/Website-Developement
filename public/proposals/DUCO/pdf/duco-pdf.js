@@ -231,8 +231,8 @@
     c.push(h2('What our clients say'));
     c.push(table(['Client', 'What they said'], [
       ['Riverland Wine', '“They do everything to a very high quality. They get things done.”'],
-      ['Purple Giraffe client', '“I would thoroughly recommend Purple Giraffe. Their staff is experienced and they understand our brand.”'],
-      ['Purple Giraffe client', '“The return on investment that you will get with them is absolutely brilliant.”']
+      ['Michael Jones, Clarke Energy', '“Since working with Purple Giraffe, our brand awareness has been raised with more people knowing who we are and what we are capable of. Purple Giraffe are responsive, they are professional, and they deliver.”'],
+      ['Antoinette Brophy, Director, O’Neills International Sports Australia', '“They are the complete outsourced marketing department without the payroll costs. Their unbiased advice, strategic thinking and organisational support are invaluable.”']
     ], [100, '*']));
     var vids = [['Purple Giraffe testimonial highlights', 'https://vimeo.com/848960312/b4deaee89b'], ['Magain', 'https://vimeo.com/1161264603/415b14a6fb'], ['Treasure Boxes', 'https://vimeo.com/1123788160/a758795ade'], ['ARAS', 'https://vimeo.com/1116673613/370a7cb05d'], ['PRG Strategic Advisors', 'https://vimeo.com/1115071689/511a2dda3f']];
     c.push({ ul: vids.map(function (v) { return { text: [{ text: v[0], bold: true, color: PURPLE, link: v[1] }, { text: ': watch the video testimonial', link: v[1] }] }; }), style: 'list' });
