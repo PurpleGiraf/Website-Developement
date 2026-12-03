@@ -1090,6 +1090,17 @@ rx(r'<span style="font-size:16px;color:#3D3449;">You supply the brand assets: lo
 rep('<b style="font-weight:600;">Pages that need your sign-off</b><span style="font-size:14px;color:#5E5470;">A few pages wait on decisions only Duco can make: the client names on Testimonials and Our clients, and the industries list. They are written and built either way. If a decision is still open at launch we publish that page as soon as it lands, at no extra cost.</span>',
     '<b style="font-weight:600;">Your sign-off</b><span style="font-size:14px;color:#5E5470;">You approve every page before it goes live. Some also wait on decisions only Duco can make, such as the client names on Testimonials and Our clients, and the industries list. If one of those is still open at launch, we publish that page as soon as it lands, at no extra cost.</span>')
 
+# ============================================================================
+# 29. Match the terms Duco already executed in August: invoices at 14 days, and
+#     60 days' notice to cancel care, hosting and ongoing support. The template
+#     carried Purple Giraffe's standard 7 and 30.
+# ============================================================================
+rep('Invoices are due within 7 days', 'Invoices are due within 14 days')
+rep("Care, hosting and ongoing support are billed monthly, with 30 days' notice to cancel",
+    "Care, hosting and ongoing support are billed monthly, with 60 days' notice to cancel")
+rep("Keeps your new website updated, secure and backed up after launch, on your hosting or ours. Month-to-month with 30 days' notice. Without a care plan, updates, backups and security sit with your team.",
+    "Keeps your new website updated, secure and backed up after launch, on your hosting or ours. Month-to-month with 60 days' notice. Without a care plan, updates, backups and security sit with your team.")
+
 print('problems:', len(problems))
 for pb in problems: print(' -', pb)
 if problems: raise SystemExit('stopping: fix the patterns above')
