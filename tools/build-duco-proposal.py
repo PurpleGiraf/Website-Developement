@@ -1041,12 +1041,41 @@ NAV = ('<div data-reveal="" style="margin:0 0 28px;border-radius:24px;border:1px
          'The footer carries LinkedIn, your contact details and the privacy policy. The home page opens with an FAQ.</span></div>'
        '</div>')
 
+# The 22 page tiles now sit behind a disclosure directly under the menu, so the menu reads first.
+# A checkbox and label do the work: no JavaScript, and the x-dc runtime cannot undo a DOM property
+# the way it rewrites attributes. Printing and the PDF always show the list.
+TOGGLE = ('<input type="checkbox" id="pgall" data-pagestoggleinput="">'
+          '<label for="pgall" data-pagestoggle="" role="button">'
+          '<span data-lblclosed="">Show the 22 pages we\u2019ll build</span>'
+          '<span data-lblopen="">Hide the page list</span>'
+          '<svg data-chev="" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+          '<path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+          'stroke-linejoin="round"/></svg></label>')
+
+REVEAL_CSS = """[data-pagestoggleinput]{position:absolute;width:1px;height:1px;opacity:0;margin:0;pointer-events:none}
+[data-pagestoggle]{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;padding:12px 20px;border-radius:999px;border:1px solid rgba(46,26,71,.14);background:#FFFFFF;color:#2E1A47;font-size:15px;font-weight:600;cursor:pointer;transition:background .25s,border-color .25s}
+[data-pagestoggle]:hover{background:#F3F0F7;border-color:rgba(107,78,145,.45)}
+[data-pagestoggleinput]:focus-visible+[data-pagestoggle]{outline:2px solid #6B4E91;outline-offset:3px}
+[data-chev]{transition:transform .25s ease;flex:none}
+[data-lblopen]{display:none}
+[data-pagesreveal]{display:none}
+[data-pagestoggleinput]:checked+[data-pagestoggle] [data-lblclosed]{display:none}
+[data-pagestoggleinput]:checked+[data-pagestoggle] [data-lblopen]{display:inline}
+[data-pagestoggleinput]:checked+[data-pagestoggle] [data-chev]{transform:rotate(180deg)}
+[data-pagestoggleinput]:checked~[data-pagesreveal]{display:block}
+@media (prefers-reduced-motion:reduce){[data-chev]{transition:none}}
+@media print{[data-pagestoggle]{display:none}[data-pagesreveal]{display:block!important}}
+"""
+rep('@keyframes fadeUp{', REVEAL_CSS + '@keyframes fadeUp{')
+
 m = re.search(r'(<sc-if value="\{\{ mapProposed \}\}" hint-placeholder-val="\{\{ true \}\}">)', t)
 if not m:
     problems.append('REGEX x0 (want 1): sitemap grid anchor for the navigation block')
 else:
-    t = t[:m.start()] + NAV + t[m.start():]
-    print('navigation block added above the page tiles')
+    end = t.index('</sc-if>', m.start()) + len('</sc-if>')
+    t = (t[:m.start()] + NAV + TOGGLE + '<div data-pagesreveal="">'
+         + t[m.start():end] + '</div>' + t[end:])
+    print('navigation block added, page tiles moved behind the disclosure')
 
 # ---- Alice: we write the copy, in her words, and drop the line about assets we already hold
 rep('We write the copy for all 22 pages, from your current website, the Essential Eight, Endpoint Foundation and ServiceNow material we have already developed with you, and a keyword plan for each page. Your subject matter experts review the technical pages, and nothing goes live without your approval.',
