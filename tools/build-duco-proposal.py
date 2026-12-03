@@ -1077,6 +1077,10 @@ else:
          + t[m.start():end] + '</div>' + t[end:])
     print('navigation block added, page tiles moved behind the disclosure')
 
+# The copy note ran to 820px against a full-width grid, so it read as a half-finished column.
+rep('margin-top:12px;border-radius:24px;background:#F3F0F7;padding:clamp(24px,3vw,36px);display:grid;gap:10px;max-width:820px;',
+    'margin-top:28px;border-radius:24px;background:#F3F0F7;padding:clamp(24px,3vw,36px);display:grid;gap:10px;')
+
 # ---- Alice: we write the copy, in her words, and drop the line about assets we already hold
 rep('We write the copy for all 22 pages, from your current website, the Essential Eight, Endpoint Foundation and ServiceNow material we have already developed with you, and a keyword plan for each page. Your subject matter experts review the technical pages, and nothing goes live without your approval.',
     'We’ll write the copy for all 22 pages, drawing on your current website, the content we’ve already developed together and a keyword plan tailored to each page. Your subject matter experts will review the technical pages, and you’ll approve all copy before it goes live.')
