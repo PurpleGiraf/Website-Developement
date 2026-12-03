@@ -918,6 +918,93 @@ rep('"The return on investment that you will get with them is absolutely brillia
 # the quotes are long, so ease the display size a little on these cards
 rep('<blockquote style="margin:0;font-weight:300;font-size:28px;line-height:1.2;">', '<blockquote style="margin:0;font-weight:300;font-size:23px;line-height:1.25;">', 3)
 
+
+# ============================================================================
+# 28. Lynda and Alice, 3 December. Less is more, nothing that reads as AI, and
+#     nothing that claims Duco has agreed to something they have not.
+# ============================================================================
+
+# ---- cover: a plain title, Alice's line, and nothing else before the thank you
+rep('A website that shows what <span style="color:#6B4E91;">Duco’s engineers know.</span>',
+    'A proposal for <span style="color:#6B4E91;">Duco’s new website.</span>')
+rep('A new website for Duco, planned by marketers and built by our in-house team, so IT leaders can find Duco’s specialist expertise on Google and in AI search.',
+    'Easier to find. Easier to navigate. A new website that helps prospective clients discover Duco in search and quickly get to the services they need.')
+rx(r'<p style="margin:0;font-size:clamp\(15px,1\.15vw,17px\);color:#5E5470;">Twenty-two pages on WordPress.*?</p>', '')
+
+# ---- thank you
+rep('The following pages set out how we’ll build it and our interpretation of our discussions about what Duco needs. We have provided some options for your consideration.',
+    'The following pages outline our approach to building Duco’s new website and how it addresses the priorities we discussed.')
+rep('As your outsourced marketing team, we already know Duco well, from your marketing action plan through to your Essential Eight, Endpoint Foundation and ServiceNow content, and this website brings that work together in one place.',
+    'As your outsourced marketing team, we already know Duco well, your services and the clients you want to reach. Building your new website is a natural extension of the work we already do together.')
+
+# ---- objectives
+rep('Dedicated pages for Essential Eight, Endpoint Foundation, ServiceNow Domain Separation and Airia, so buyers see depth, not a list of services.',
+    'Dedicated pages for specialist services, giving buyers the detail they’re looking for and giving search engines more to find.')
+rep('<span>Set up to support your LinkedIn, email, events and webinars</span>', '<span>Set up to support your LinkedIn, email and events</span>')
+
+# ---- "brand assets are approved" goes, everywhere
+rep('<span>Approximately 3 to 4 weeks of build time, once the proposal is signed and your brand assets are approved</span>',
+    '<span>Approximately 3 to 4 weeks of build time, once the proposal is signed</span>')
+rep('Approximately 3 to 4 weeks of build time, starting once the proposal is signed and your brand assets are approved.',
+    'Approximately 3 to 4 weeks of build time, starting once the proposal is signed.')
+rep('Timing starts once we have signed agreement to proceed, final approved copy and images.',
+    'Timing starts once we have signed agreement to proceed.')
+
+# ---- the four reasons: headline plus one short line
+rep('>The whole structure, nothing left out</b>', '>Every page, in one build</b>')
+rep('Every page in the structure we agreed is in this build: the eight solution areas, the specialist pages for Essential Eight, Endpoint Foundation, Domain Separation and Airia, Industries, Testimonials, Our clients, Insights with its article template, About Duco, Careers, Contact and the privacy policy. Twenty-two in all, written and built, with the research and keywords behind each one.',
+    'Twenty-two pages, written and built, with the research and keywords behind each one.')
+rep('We style our website framework to Duco’s logo, colours, icons and brand guidelines, with the white-led look Jason asked for and your blues marking each section. It is faster than designing from scratch, and it keeps the work on the pages that win business.',
+    'We style our framework to Duco’s logo, colours, icons and brand guidelines, with the white-led look Jason asked for.')
+rep('Care covers plugin, theme and security updates, backups and a monthly report. For a cyber security business, an unpatched website is not an option. After launch, the Essential Eight articles (Intune, Maturity Level 2, Autopilot and LAPS) can come out of your existing 20 hours a month.',
+    'Care covers updates, backups and monitoring after launch. New content can come out of your existing monthly hours.')
+
+# ---- sitemap: lead with the navigation, and drop any claim that Duco has agreed the structure
+rep('The structure is the one we agreed with you: Solutions split into What we help with and How we work with you, then Industries, Testimonials, Insights, About Duco, Careers and Contact. Every page here is written and built as part of the fee. A few of them need your sign-off before they can go live, and we flag those as we go.',
+    'Here is how the new site is organised, starting with the main menu. Every page is written and built as part of the fee, and you approve each one before it goes live.')
+
+# ---- Alice: show the navigation, not just a list of pages
+NAV = ('<div data-reveal="" style="margin:0 0 28px;border-radius:24px;border:1px solid rgba(46,26,71,.08);background:#FFFFFF;'
+       'padding:clamp(24px,3vw,32px);display:grid;gap:18px;">'
+       '<span style="font-size:12px;letter-spacing:.12em;color:#6B4E91;">THE MAIN MENU</span>'
+       '<div style="display:flex;flex-wrap:wrap;gap:8px;">'
+       + ''.join('<span style="font-size:14px;font-weight:600;color:#2E1A47;background:#F3F0F7;border-radius:999px;padding:8px 14px;">'
+                 + x + '</span>' for x in ['Solutions', 'Industries', 'Testimonials', 'Insights', 'About Duco', 'Careers', 'Contact'])
+       + '</div>'
+       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px 32px;border-top:1px solid rgba(46,26,71,.07);padding-top:18px;">'
+       '<div style="display:grid;gap:10px;align-content:start;">'
+       '<span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B4E91;">Solutions · what we help with</span>'
+       '<ol style="margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px;color:#3D3449;">'
+       '<li>Cyber security<span style="color:#6E6380;"> · including Essential Eight</span></li>'
+       '<li>Cloud, Azure and M365</li>'
+       '<li>ServiceNow<span style="color:#6E6380;"> · including Domain Separation</span></li>'
+       '<li>Data and AI<span style="color:#6E6380;"> · including Airia</span></li></ol></div>'
+       '<div style="display:grid;gap:10px;align-content:start;">'
+       '<span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B4E91;">Solutions · how we work with you</span>'
+       '<ol start="5" style="margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px;color:#3D3449;">'
+       '<li>Managed IT services<span style="color:#6E6380;"> · including Endpoint Foundation</span></li>'
+       '<li>ICT professional services</li>'
+       '<li>Resource augmentation</li>'
+       '<li>Strategic advisory</li></ol></div></div>'
+       '<span style="font-size:14px;color:#5E5470;">Insights holds the articles, news and case studies. Our clients is linked from '
+       'Testimonials, About Duco and the home page. The footer carries LinkedIn, your contact details and the privacy policy.</span>'
+       '</div>')
+m = re.search(r'(<sc-if value="\{\{ mapProposed \}\}" hint-placeholder-val="\{\{ true \}\}">)', t)
+if not m:
+    problems.append('REGEX x0 (want 1): sitemap grid anchor for the navigation block')
+else:
+    t = t[:m.start()] + NAV + t[m.start():]
+    print('navigation block added above the page tiles')
+
+# ---- Alice: we write the copy, in her words, and drop the line about assets we already hold
+rep('We write the copy for all 22 pages, from your current website, the Essential Eight, Endpoint Foundation and ServiceNow material we have already developed with you, and a keyword plan for each page. Your subject matter experts review the technical pages, and nothing goes live without your approval.',
+    'We’ll write the copy for all 22 pages, drawing on your current website, the content we’ve already developed together and a keyword plan tailored to each page. Your subject matter experts will review the technical pages, and you’ll approve all copy before it goes live.')
+rx(r'<span style="font-size:16px;color:#3D3449;">You supply the brand assets: logo files in vector format[^<]*</span>', '')
+
+# ---- Alice: everything will need sign-off, so say that once
+rep('<b style="font-weight:600;">Pages that need your sign-off</b><span style="font-size:14px;color:#5E5470;">A few pages wait on decisions only Duco can make: the client names on Testimonials and Our clients, and the industries list. They are written and built either way. If a decision is still open at launch we publish that page as soon as it lands, at no extra cost.</span>',
+    '<b style="font-weight:600;">Your sign-off</b><span style="font-size:14px;color:#5E5470;">You approve every page before it goes live. Some also wait on decisions only Duco can make, such as the client names on Testimonials and Our clients, and the industries list. If one of those is still open at launch, we publish that page as soon as it lands, at no extra cost.</span>')
+
 print('problems:', len(problems))
 for pb in problems: print(' -', pb)
 if problems: raise SystemExit('stopping: fix the patterns above')

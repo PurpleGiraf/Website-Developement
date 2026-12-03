@@ -110,7 +110,7 @@
     // Cover
     c.push({ columns: [{ image: 'pgLogo', width: 150 }, { image: 'ducoLogo', width: 170, alignment: 'right', margin: [0, 56, 0, 0] }], margin: [0, 0, 0, 22] });
     c.push({ text: 'Website Proposal', bold: true, fontSize: 36, color: PURPLE, lineHeight: 1, margin: [0, 0, 0, 6] });
-    c.push({ text: 'A website that shows what Duco’s engineers know', bold: true, fontSize: 13, color: MUTED, margin: [0, 0, 0, 24] });
+    c.push({ text: 'Easier to find. Easier to navigate.', bold: true, fontSize: 13, color: MUTED, margin: [0, 0, 0, 24] });
     var half = Math.ceil(SECTIONS.length / 2), tocRows = [];
     for (var i = 0; i < half; i++) {
       var r = [];
@@ -137,8 +137,8 @@
     // 1. Thank you
     c.push(h1(SECTIONS[0]));
     c.push(p('Thank you for the opportunity to provide this proposal for a new Duco website.', { bold: true, color: PURPLE }));
-    c.push(p('The following pages set out how we’ll build it and our interpretation of our discussions about what Duco needs. We have provided some options for your consideration.'));
-    c.push(p('As your outsourced marketing team, we already know Duco well, from your marketing action plan through to your Essential Eight, Endpoint Foundation and ServiceNow content, and this website brings that work together in one place. Our goal is to support your business as if we are your internal marketing team, we simply don’t sit in your office. “When you win, we win.”'));
+    c.push(p('The following pages outline our approach to building Duco’s new website and how it addresses the priorities we discussed.'));
+    c.push(p('As your outsourced marketing team, we already know Duco well, your services and the clients you want to reach. Building your new website is a natural extension of the work we already do together. Our goal is to support your business as if we are your internal marketing team, we simply don’t sit in your office. “When you win, we win.”'));
     c.push({ text: 'Lynda Schenk', bold: true, color: PURPLE, fontSize: 10, margin: [0, 10, 0, 0] });
     c.push({ text: 'Head Giraffe, Purple Giraffe', color: MUTED, fontSize: 9, margin: [0, 0, 0, 6] });
 
@@ -147,7 +147,7 @@
     c.push(table(['Outcome', 'What it means for Duco'], [
       ['Clear paths for the people who buy from Duco', 'Routes from the home page for IT managers, CIOs, ServiceNow platform owners and MSPs, organised by what Duco helps with and how Duco works with you.'],
       ['A design that follows the Duco brand', 'Light and white-led, with Duco’s blue and grey in the hero, your current icons and your brand guidelines throughout, plus an animated Duco logo as an option.'],
-      ['Specialist expertise front and centre', 'Dedicated pages for Essential Eight, Endpoint Foundation and ServiceNow Domain Separation, so buyers see depth, not a list of services.'],
+      ['Specialist expertise front and centre', 'Dedicated pages for specialist services, giving buyers the detail they’re looking for and giving search engines more to find.'],
       ['Found on Google and in AI search', 'Question-led page structure, schema and an Essential Eight content hub, set up for SEO, GEO and AEO from day one.'],
       ['Proof that builds trust', 'Client logos, partner logos, testimonials and case studies (named only with each client’s permission), plus an FAQ on the home page.'],
       ['Secure, accessible and easy to update', 'Built to WCAG 2.2 AA on WordPress, with recorded training videos for your team and security updates on the care plan.']
@@ -157,7 +157,7 @@
     c.push(h1(SECTIONS[2]));
     c.push(h2('A marketing asset, not just a build'));
     c.push(p('Most websites are built by developers to a brief. Ours are planned and built by a team of marketing consultants, so your website works as a marketing asset from day one.'));
-    c.push(ul(['Planned around Duco’s buyers and the actions you want them to take', 'Clear routes for IT leaders, platform owners and partners', 'Set up to support your LinkedIn, email, events and webinars']));
+    c.push(ul(['Planned around Duco’s buyers and the actions you want them to take', 'Clear routes for IT leaders, platform owners and partners', 'Set up to support your LinkedIn, email and events']));
     c.push(h2('Found on Google and in AI search'));
     c.push(p('Our AI and digital team sets the website up for search from the start, including the AI tools more people now use to shortlist IT providers.'));
     c.push(ul(['Page structure, meta titles and descriptions, and schema for SEO', 'Clear, well-structured answers for GEO and AEO', 'Performance: fast load times, mobile first, images compressed', 'Tracking from launch with GA4, Tag Manager and Search Console']));
@@ -170,18 +170,18 @@
     // 4. Recommendation
     c.push(h1(SECTIONS[3]));
     c.push(p([{ text: 'Your new website, all twenty-two pages. ', bold: true, color: PURPLE },
-      PAGE_COUNT + ' pages on WordPress, styled to the Duco brand, with the copy written by us. Approximately 3 to 4 weeks of build time, once the proposal is signed and your brand assets are approved.']));
+      PAGE_COUNT + ' pages on WordPress, styled to the Duco brand, with the copy written by us. Approximately 3 to 4 weeks of build time, once the proposal is signed.']));
     c.push(table(['Why this fits Duco', ''], [
-      ['The whole structure, nothing left out', 'Every page in the structure we agreed is in this build: the eight solution areas, the specialist pages for Essential Eight, Endpoint Foundation, Domain Separation and Airia, Industries, Testimonials, Our clients, Insights with its article template, About Duco, Careers, Contact and the privacy policy. Twenty-two in all, written and built, with the research and keywords behind each one.'],
+      ['Every page, in one build', 'Twenty-two pages, written and built, with the research and keywords behind each one.'],
       ['We write the copy, to reflect your business objectives', 'Twenty-two pages of Essential Eight, Domain Separation and FinOps copy is a large writing job, and your engineers are busy. We write it from your current site, the material we have already developed with you to reflect your business needs, and a keyword plan for each page. Your subject matter experts review the technical pages before launch.'],
-      ['Your brand, not a redesign of it', 'We style our website framework to Duco’s logo, colours, icons and brand guidelines, with the white-led look Jason asked for and your blues marking each section. It is faster than designing from scratch, and it keeps the work on the pages that win business.'],
-      ['Care keeps it safe', 'Plugin, theme and security updates, backups, a monthly report and small changes each month. For a cyber security business, an unpatched website is not an option.'],
-      ['Your retainer keeps it growing', 'After launch, the Essential Eight articles can come out of Duco’s existing 20 hours a month. If you want more momentum, Ongoing Support adds dedicated website hours.']
+      ['Your brand, not a redesign of it', 'We style our framework to Duco’s logo, colours, icons and brand guidelines, with the white-led look Jason asked for.'],
+      ['Care keeps it safe', 'Updates, backups and monitoring after launch.'],
+      ['Your retainer keeps it growing', 'New content can come out of Duco’s existing monthly hours. If you want more momentum, Ongoing Support adds dedicated website hours.']
     ], [160, '*']));
 
     // 5. Sitemap
     c.push(h1(SECTIONS[4]));
-    c.push(p('Twenty-two pages, one clear structure. The structure is the one we agreed with you: Solutions split into What we help with and How we work with you, then Industries, Testimonials, Insights, About Duco, Careers and Contact. Every page here is written and built as part of the fee. A few of them need your sign-off before they can go live, and we flag those as we go.'));
+    c.push(p('Twenty-two pages, one clear structure. The main menu runs Solutions, Industries, Testimonials, Insights, About Duco, Careers and Contact. Solutions splits into What we help with (Cyber security including Essential Eight, Cloud Azure and M365, ServiceNow including Domain Separation, Data and AI including Airia) and How we work with you (Managed IT services including Endpoint Foundation, ICT professional services, Resource augmentation, Strategic advisory). Every page is written and built as part of the fee, and you approve each one before it goes live.'));
     var rows = function () {
       return PAGES.map(function (pg) {
         return [cell(pg[0], { bold: true }), cell(pg[1]), bullets(pg[3]), cell(pg[2])];
@@ -190,12 +190,12 @@
         c.push(table(['Page', 'Address', 'What’s on it', 'Status'], rows(), [82, 92, '*', 62]));
     c.push(h2('Your copy'));
     c.push(p(clientCopy
-      ? 'We write the copy for all 22 pages, from your current website, the Essential Eight, Endpoint Foundation and ServiceNow material we have already developed with you, and a keyword plan for each page. Your subject matter experts review the technical pages, and nothing goes live without your approval. You supply the brand assets: logo files in vector format, your current icon set, photography, and the wording for your privacy policy.'
+      ? 'We’ll write the copy for all 22 pages, drawing on your current website, the content we’ve already developed together and a keyword plan tailored to each page. Your subject matter experts will review the technical pages, and you’ll approve all copy before it goes live.'
       : 'Duco supplies the copy for each page, starting from your current website and the material we’ve already developed together (Essential Eight, Endpoint Foundation, Domain Separation). We place it into the new design, format it for the web with headings, links and meta titles and descriptions, and flag anything that needs your attention. Technical pages are reviewed by your subject matter experts before launch. If you’d like us to write or rework the copy for SEO, GEO and AEO, this is an optional item in the investment.'));
 
     // 6. Process
     c.push(h1(SECTIONS[5]));
-    c.push(p('Four stages, approximately 3 to 4 weeks. A December start means an indicative launch in late January, after the Christmas shutdown. Timing starts once we have signed agreement to proceed and your brand assets are approved. Purple Giraffe will provide updates across the stages identified below. The timeline pauses while we wait on Duco’s feedback or approvals.'));
+    c.push(p('Four stages, approximately 3 to 4 weeks. A December start means an indicative launch in late January, after the Christmas shutdown. Timing starts once we have signed agreement to proceed. Purple Giraffe will provide updates across the stages identified below. The timeline pauses while we wait on Duco’s feedback or approvals.'));
     c.push(table(['Stage', 'What happens', 'From Duco', 'Invoiced'], STAGES.map(function (s, i) {
       var inv = i < STAGE_SCHED.length
         ? cell([{ text: labels[i].label + ' ' + labels[i].pct + '\n' }, { text: fmt(STAGE_SCHED[i]), bold: true }])
@@ -283,7 +283,7 @@
     c.push(table(['Term', 'What it means'], [
       ['Review rounds', 'Two rounds of feedback on the working site. Extra rounds are $370 (ex GST) each.'],
       ['Feedback', 'One person on your side consolidates feedback and returns it within 2 business days per round. Delays move the timeline, not the price.'],
-      ['Timeline', 'Approximately 3 to 4 weeks of build time, starting once the proposal is signed and your brand assets are approved. The timeline pauses while we wait on feedback or approvals.'],
+      ['Timeline', 'Approximately 3 to 4 weeks of build time, starting once the proposal is signed. The timeline pauses while we wait on feedback or approvals.'],
       ['Defects and changes', 'A defect is something that doesn’t work or doesn’t match what was approved, and we fix it free. A change is anything new, and we quote it before starting.'],
       ['Warranty', '30 days of fixes after launch.'],
       ['Looking after it after launch', 'We fix defects free for 30 days after launch. After that, if you look after hosting, updates and backups yourself, Purple Giraffe is not responsible for problems that come from the hosting environment or from updates we have not made. We are always happy to help, quoted at our hourly rate or out of your marketing hours.'],
@@ -291,7 +291,7 @@
       ['Ownership of your site', 'The design and content transfer to you on final payment. Licensed third-party items (like themes and fonts) stay under their own licences.'],
       ['Your content', (clientCopy ? 'Purple Giraffe writes the copy and Duco supplies images and brand assets.' : 'Duco supplies the copy and images. We place and format them, and flag anything that needs your attention.') + ' Technical claims (for example Essential Eight scope) are confirmed by your subject matter experts before launch.'],
       ['Case study', 'We would like to feature the new website as a Purple Giraffe case study once it launches, and we have built that into this price. You approve the wording and the images before anything is published.'],
-      ['Pages that need your sign-off', 'A few pages wait on decisions only Duco can make: the client names on Testimonials and Our clients, and the industries list. They are written and built either way. If a decision is still open at launch we publish that page as soon as it lands, at no extra cost.'],
+      ['Your sign-off', 'You approve every page before it goes live. Some also wait on decisions only Duco can make, such as the client names on Testimonials and Our clients, and the industries list. If one of those is still open at launch, we publish that page as soon as it lands, at no extra cost.'],
       ['Training and handover', 'Recorded training videos for your team, and every login and account handed over at launch.']
     ], [130, '*']));
 
