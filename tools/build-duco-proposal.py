@@ -1101,6 +1101,13 @@ rep("Care, hosting and ongoing support are billed monthly, with 30 days' notice 
 rep("Keeps your new website updated, secure and backed up after launch, on your hosting or ours. Month-to-month with 30 days' notice. Without a care plan, updates, backups and security sit with your team.",
     "Keeps your new website updated, secure and backed up after launch, on your hosting or ours. Month-to-month with 60 days' notice. Without a care plan, updates, backups and security sit with your team.")
 
+# IP: the proposal promised the design and content would transfer on final payment. The agreement
+# Duco executed in August says the opposite (clause 11.4: Purple Giraffe owns what it creates;
+# 11.5: Duco holds a perpetual, irrevocable, royalty-free licence; 11.7: no right to commercialise).
+# Say what was signed.
+rep('The design and content transfer to you on final payment. Licensed third-party items (like themes and fonts) stay under their own licences.',
+    'Your copy, brand and images stay yours. For the website itself, the agreement already in place applies: Purple Giraffe owns what we create, and Duco holds a perpetual, royalty-free licence to use it for your own business, for as long as you want it (clause 11). Licensed third-party items, like themes and fonts, stay under their own licences.')
+
 print('problems:', len(problems))
 for pb in problems: print(' -', pb)
 if problems: raise SystemExit('stopping: fix the patterns above')
