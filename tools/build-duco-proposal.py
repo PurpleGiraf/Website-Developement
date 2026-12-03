@@ -964,31 +964,83 @@ rep('The structure is the one we agreed with you: Solutions split into What we h
     'Here is how the new site is organised, starting with the main menu. Every page is written and built as part of the fee, and you approve each one before it goes live.')
 
 # ---- Alice: show the navigation, not just a list of pages
+AREAS = [
+    ('1', 'Cyber security', [
+        'Advisory and governance: risk and maturity assessments, security review and roadmap',
+        'Framework alignment: Essential Eight and SMB1001',
+        ('Essential Eight', 'its own page, and the hub for the Intune, ML2, Autopilot and LAPS articles'),
+        'Managed security: Duco SOC and MDR with Arctic Wolf, managed risk, security awareness, concierge service',
+        'CISO service: executive-level cyber leadership without a permanent hire',
+        'Start with your devices, linking through to Endpoint Foundation']),
+    ('2', 'Cloud, Azure and M365', [
+        'Cloud assessments and advisory', 'Migration services', 'Optimisation and FinOps discovery',
+        'Managed infrastructure and MSA support', 'M365 services, including SharePoint']),
+    ('3', 'ServiceNow', [
+        'ServiceNow as a Service: one managed platform on subscription pricing, aimed at SMBs',
+        'Implementation', 'Advisory, platform reviews, strategy and roadmaps',
+        ('Domain Separation', 'its own page, for multi-entity organisations, government and MSPs'),
+        'Modules: IT service management, CRM, field services, operations management, asset management, AI and automation']),
+    ('4', 'Data and AI', [
+        'AI advisory and readiness assessment', 'Use case workshops and fast start build', 'Agent implementation',
+        'Data standardisation', 'AI monitoring and enterprise support', ('Airia', 'partner page')]),
+    ('5', 'Managed IT services', [
+        'Endpoint and devices: managed endpoint, patching, Intune and Autopilot, hardware, deskside support',
+        ('Endpoint Foundation', 'its own page, your productised Intune deployment'),
+        'Identity and access: Microsoft Entra ID',
+        'Infrastructure and networks: design, MACD and port management, monitoring',
+        'Backup and recovery: managed backups']),
+    ('6', 'ICT professional services', [
+        'Project work', 'M365 and SharePoint', 'End-user devices, Intune and Autopilot',
+        'Networks and infrastructure', 'ICT roadmaps and strategy', 'Cyber security projects']),
+    ('7', 'Resource augmentation', [
+        'Short and long-term engagements',
+        'Microsoft, cloud, ServiceNow, cyber security and infrastructure specialists',
+        'Support desk and end-user compute', 'Solution architects and senior project managers',
+        'Cleared ICT resources']),
+    ('8', 'Strategic advisory', [
+        'A hub linking to the advisory offer in each area: ICT roadmaps, CISO service, ServiceNow strategy, AI readiness']),
+]
+REST = [('Industries', ''), ('Testimonials', 'including case studies'), ('Insights', 'articles, news and case studies'),
+        ('About Duco', 'including the team'), ('Careers', ''), ('Contact', 'your current details and an enquiry form')]
+
+def area_card(num, name, items):
+    lis = []
+    for it in items:
+        if isinstance(it, tuple):
+            lis.append('<li><b style="font-weight:600;color:#2E1A47;">' + it[0] + '</b>'
+                       '<span style="color:#6E6380;"> \u00B7 ' + it[1] + '</span></li>')
+        else:
+            lis.append('<li>' + it + '</li>')
+    return ('<div style="display:grid;gap:8px;align-content:start;border-radius:18px;background:rgba(46,26,71,.025);padding:18px 20px;">'
+            '<span style="font-size:12px;color:#8E829C;">' + num + '</span>'
+            '<b style="font-weight:600;font-size:17px;color:#2E1A47;letter-spacing:-.01em;">' + name + '</b>'
+            '<ul style="margin:0;padding-left:16px;display:grid;gap:5px;font-size:13.5px;line-height:1.45;color:#5E5470;">'
+            + ''.join(lis) + '</ul></div>')
+
+def group(label, areas):
+    return ('<div style="display:grid;gap:12px;">'
+            '<span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B4E91;">' + label + '</span>'
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;">'
+            + ''.join(area_card(*a) for a in areas) + '</div></div>')
+
 NAV = ('<div data-reveal="" style="margin:0 0 28px;border-radius:24px;border:1px solid rgba(46,26,71,.08);background:#FFFFFF;'
-       'padding:clamp(24px,3vw,32px);display:grid;gap:18px;">'
+       'padding:clamp(24px,3vw,34px);display:grid;gap:22px;">'
+       '<div style="display:grid;gap:12px;">'
        '<span style="font-size:12px;letter-spacing:.12em;color:#6B4E91;">THE MAIN MENU</span>'
        '<div style="display:flex;flex-wrap:wrap;gap:8px;">'
        + ''.join('<span style="font-size:14px;font-weight:600;color:#2E1A47;background:#F3F0F7;border-radius:999px;padding:8px 14px;">'
                  + x + '</span>' for x in ['Solutions', 'Industries', 'Testimonials', 'Insights', 'About Duco', 'Careers', 'Contact'])
-       + '</div>'
-       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px 32px;border-top:1px solid rgba(46,26,71,.07);padding-top:18px;">'
-       '<div style="display:grid;gap:10px;align-content:start;">'
-       '<span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B4E91;">Solutions · what we help with</span>'
-       '<ol style="margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px;color:#3D3449;">'
-       '<li>Cyber security<span style="color:#6E6380;"> · including Essential Eight</span></li>'
-       '<li>Cloud, Azure and M365</li>'
-       '<li>ServiceNow<span style="color:#6E6380;"> · including Domain Separation</span></li>'
-       '<li>Data and AI<span style="color:#6E6380;"> · including Airia</span></li></ol></div>'
-       '<div style="display:grid;gap:10px;align-content:start;">'
-       '<span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B4E91;">Solutions · how we work with you</span>'
-       '<ol start="5" style="margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px;color:#3D3449;">'
-       '<li>Managed IT services<span style="color:#6E6380;"> · including Endpoint Foundation</span></li>'
-       '<li>ICT professional services</li>'
-       '<li>Resource augmentation</li>'
-       '<li>Strategic advisory</li></ol></div></div>'
-       '<span style="font-size:14px;color:#5E5470;">Insights holds the articles, news and case studies. Our clients is linked from '
-       'Testimonials, About Duco and the home page. The footer carries LinkedIn, your contact details and the privacy policy.</span>'
+       + '</div></div>'
+       + group('Solutions \u00B7 what we help with', AREAS[:4])
+       + group('Solutions \u00B7 how we work with you', AREAS[4:])
+       + '<div style="display:grid;gap:8px;border-top:1px solid rgba(46,26,71,.07);padding-top:16px;">'
+         '<span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B4E91;">The rest of the menu</span>'
+         '<span style="font-size:14px;color:#5E5470;">'
+       + ', '.join(n + (' (' + d + ')' if d else '') for n, d in REST)
+       + '. The Our clients page is linked from Testimonials, About Duco and the home page logo strip. '
+         'The footer carries LinkedIn, your contact details and the privacy policy. The home page opens with an FAQ.</span></div>'
        '</div>')
+
 m = re.search(r'(<sc-if value="\{\{ mapProposed \}\}" hint-placeholder-val="\{\{ true \}\}">)', t)
 if not m:
     problems.append('REGEX x0 (want 1): sitemap grid anchor for the navigation block')
