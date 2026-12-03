@@ -193,7 +193,7 @@
       [cell('7. Resource augmentation', { bold: true }), bullets(['Short and long-term engagements', 'Microsoft, cloud, ServiceNow, cyber security and infrastructure specialists', 'Support desk and end-user compute', 'Solution architects and senior project managers', 'Cleared ICT resources'])],
       [cell('8. Strategic advisory', { bold: true }), bullets(['A hub linking to the advisory offer in each area: ICT roadmaps, CISO service, ServiceNow strategy, AI readiness'])]
     ], [120, '*']));
-    c.push(p('The rest of the menu: Industries, Testimonials (including case studies), Insights (articles, news and case studies), About Duco (including the team), Careers, and Contact (your current details and an enquiry form). The Our clients page is linked from Testimonials, About Duco and the home page logo strip. The footer carries LinkedIn, your contact details and the privacy policy. The home page opens with an FAQ.', { style: 'small' }));
+    c.push(p('The rest of the menu: Industries, Testimonials (including case studies), Insights (blog articles, news), About Duco (including the team), Careers, and Contact (your current details and enquiry form). The Our clients list appears on the home page as a logo strip. The footer carries LinkedIn, your contact details and the privacy policy. The home page closes with an FAQ.', { style: 'small' }));
     c.push(h2('Every page we will build'));
     var rows = function () {
       return PAGES.map(function (pg) {
@@ -201,14 +201,14 @@
       });
     };
         c.push(table(['Page', 'Address', 'What’s on it', 'Status'], rows(), [82, 92, '*', 62]));
-    c.push(h2('Your copy'));
+    c.push(h2('Website copy aligned with your business goals'));
     c.push(p(clientCopy
-      ? 'We’ll write the copy for all 22 pages, drawing on your current website, the content we’ve already developed together and a keyword plan tailored to each page. Your subject matter experts will review the technical pages, and you’ll approve all copy before it goes live.'
+      ? 'We’ll write all 22 pages drawing on your current website and the content we’ve developed together and a keyword plan for each page. Your subject matter experts will review the technical pages before launch.'
       : 'Duco supplies the copy for each page, starting from your current website and the material we’ve already developed together (Essential Eight, Endpoint Foundation, Domain Separation). We place it into the new design, format it for the web with headings, links and meta titles and descriptions, and flag anything that needs your attention. Technical pages are reviewed by your subject matter experts before launch. If you’d like us to write or rework the copy for SEO, GEO and AEO, this is an optional item in the investment.'));
 
     // 6. Process
     c.push(h1(SECTIONS[5]));
-    c.push(p('Four stages, approximately 3 to 4 weeks. A December start means an indicative launch in late January, after the Christmas shutdown. Timing starts once we have signed agreement to proceed. Purple Giraffe will provide updates across the stages identified below. The timeline pauses while we wait on Duco’s feedback or approvals.'));
+    c.push(p('Four stages, approximately 3 to 4 weeks. The build runs in January, after the Christmas shutdown, with an indicative launch in late January. Timing starts once we have signed agreement to proceed. Purple Giraffe will provide updates across the stages identified below. The timeline pauses while we wait on Duco’s feedback or approvals.'));
     c.push(table(['Stage', 'What happens', 'From Duco', 'Invoiced'], STAGES.map(function (s, i) {
       var inv = i < STAGE_SCHED.length
         ? cell([{ text: labels[i].label + ' ' + labels[i].pct + '\n' }, { text: fmt(STAGE_SCHED[i]), bold: true }])
@@ -296,7 +296,7 @@
     c.push(table(['Term', 'What it means'], [
       ['Review rounds', 'Two rounds of feedback on the working site. Extra rounds are $370 (ex GST) each.'],
       ['Feedback', 'One person on your side consolidates feedback and returns it within 2 business days per round. Delays move the timeline, not the price.'],
-      ['Timeline', 'Approximately 3 to 4 weeks of build time, starting once the proposal is signed. The timeline pauses while we wait on feedback or approvals.'],
+      ['Timeline', 'Approximately 3 to 4 weeks of build time. The build runs in January, after the Christmas shutdown. The timeline pauses while we wait on feedback or approvals.'],
       ['Defects and changes', 'A defect is something that doesn’t work or doesn’t match what was approved, and we fix it free. A change is anything new, and we quote it before starting.'],
       ['Warranty', '30 days of fixes after launch.'],
       ['Looking after it after launch', 'We fix defects free for 30 days after launch. After that, if you look after hosting, updates and backups yourself, Purple Giraffe is not responsible for problems that come from the hosting environment or from updates we have not made. We are always happy to help, quoted at our hourly rate or out of your marketing hours.'],
