@@ -1114,27 +1114,29 @@ out = out[:m2.start(1)] + json.dumps(t).replace('</', '<\\/') + out[m2.end(1):]
 out = out.replace('<title>Australian Women in Wine · Website proposal · Purple Giraffe</title>',
                   '<title>Duco · Website proposal · Purple Giraffe</title>')
 
-HEADER = '''<!DOCTYPE html>
-<!-- Duco website proposal (PG-WEB-2026-002). Built from the Purple Giraffe interactive web proposal
-     template, with the structure from Alice Fulton-Sherriff's email of 30 November 2026.
-
-     The offer, per Kelly on 2 December: do not name the package, the fee is the $6,500 already
-     agreed with Duco, and let the scope speak for itself. All 22 pages are included and written by
-     us, delivered in two waves because seven of them wait on approvals Duco does not have yet
-     (the client names behind Testimonials and Our clients, and the industries list). The value is
-     stated once, in the investment card, and never as a discount.
-
-     Still to settle before this link goes to Duco:
-       - the Christmas shutdown dates behind the "indicative launch in late January" line
-       - the issue and validity dates on the cover (currently 1 and 31 December 2026)
-       - Duco's static logo files (the animation is in; the vector logo set is still to come)
-       - whether to reuse the existing Web3Forms key or create a Duco-specific one
-       - margin: 22 written pages at $6,500 is below our usual rate for this scope, which is
-         Kelly's call and is recorded here so nobody is surprised by it later
-
-     Served raw at /proposals/DUCO/ by src/pages/proposals/DUCO/index.astro. The page is noindex and
-     stays behind the site password until /proposals/DUCO/ is added to PUBLIC in middleware.js. -->
-'''
+# NOTE: nothing below is written into the shipped page. The generated HTML carries only a
+# one-line neutral comment, because Duco's engineers will read view-source.
+#
+# Duco website proposal (PG-WEB-2026-002). Built from the Purple Giraffe interactive web proposal
+# template, with the structure from Alice Fulton-Sherriff's email of 30 November 2026.
+#
+# The offer, per Kelly on 2 December: do not name the package, the fee is the $6,500 already
+# agreed with Duco, and let the scope speak for itself. All 22 pages are included and written by
+# us. The value is stated once, in the investment card, and never as a discount.
+#
+# Still to settle before this link goes to Duco:
+#   - the Christmas shutdown dates behind the "indicative launch in late January" line
+#   - the issue and validity dates on the cover (currently 1 and 31 December 2026)
+#   - Duco's static logo files (the animation is in; the vector logo set is still to come)
+#   - whether to reuse the existing Web3Forms key or create a Duco-specific one
+#   - the three clashes with the executed August terms: invoices 7 vs 14 days, notice to cancel
+#     30 vs 60 days, and IP ownership (clause 11.4) -- Lynda's call
+#   - margin: 22 written pages at $6,500 is below our usual rate for this scope, which is
+#     Kelly's call and is recorded here so nobody is surprised by it later
+#
+# Served raw at /proposals/DUCO/ by src/pages/proposals/DUCO/index.astro. The page is noindex and
+# stays behind the site password until /proposals/DUCO/ is added to PUBLIC in middleware.js.
+HEADER = '<!DOCTYPE html>\n<!-- Duco website proposal PG-WEB-2026-002 \u00B7 Purple Giraffe -->\n'
 out = out.replace('<!DOCTYPE html>\n', HEADER, 1)
 
 # The logo animation is a self-contained SVG served from /proposals/DUCO/duco-logo.svg, so the
