@@ -1000,8 +1000,8 @@ AREAS = [
     ('8', 'Strategic advisory', [
         'A hub linking to the advisory offer in each area: ICT roadmaps, CISO service, ServiceNow strategy, AI readiness']),
 ]
-REST = [('Industries', ''), ('Testimonials', 'including case studies'), ('Insights', 'articles, news and case studies'),
-        ('About Duco', 'including the team'), ('Careers', ''), ('Contact', 'your current details and an enquiry form')]
+REST = [('Industries', ''), ('Testimonials', 'including case studies'), ('Insights', 'blog articles, news'),
+        ('About Duco', 'including the team'), ('Careers', ''), ('Contact', 'your current details and enquiry form')]
 
 def area_card(num, name, items):
     lis = []
@@ -1037,8 +1037,8 @@ NAV = ('<div data-reveal="" style="margin:0 0 28px;border-radius:24px;border:1px
          '<span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B4E91;">The rest of the menu</span>'
          '<span style="font-size:14px;color:#5E5470;">'
        + ', '.join(n + (' (' + d + ')' if d else '') for n, d in REST)
-       + '. The Our clients page is linked from Testimonials, About Duco and the home page logo strip. '
-         'The footer carries LinkedIn, your contact details and the privacy policy. The home page opens with an FAQ.</span></div>'
+       + '. The Our clients list appears on the home page as a logo strip. '
+         'The footer carries LinkedIn, your contact details and the privacy policy. The home page closes with an FAQ.</span></div>'
        '</div>')
 
 # The 22 page tiles now sit behind a disclosure directly under the menu, so the menu reads first.
@@ -1106,6 +1106,24 @@ rep("Keeps your new website updated, secure and backed up after launch, on your 
 # as a licence, with no reference to the clause and nothing that reopens the point.
 rep('The design and content transfer to you on final payment. Licensed third-party items (like themes and fonts) stay under their own licences.',
     'Your copy, brand and images stay yours. The website we build is licensed to you to use for your business for as long as you want it, under the terms of our agreement. Licensed third-party items, like themes and fonts, stay under their own licences.')
+
+# ============================================================================
+# 30. Alice, 3 December (second review).
+# ============================================================================
+
+# ---- her wording for the copy section, heading and body
+rep('<b style="font-weight:600;font-size:18px;color:#2E1A47;">We write the copy</b>',
+    '<b style="font-weight:600;font-size:18px;color:#2E1A47;">Website copy aligned with your business goals</b>')
+rep('We\u2019ll write the copy for all 22 pages, drawing on your current website, the content we\u2019ve already developed together and a keyword plan tailored to each page. Your subject matter experts will review the technical pages, and you\u2019ll approve all copy before it goes live.',
+    'We\u2019ll write all 22 pages drawing on your current website and the content we\u2019ve developed together and a keyword plan for each page. Your subject matter experts will review the technical pages before launch.')
+
+# ---- do not let anything read as a pre-Christmas launch: the build runs in January
+rep('Approximately 3 to 4 weeks of build time, starting once the proposal is signed. The timeline pauses while we wait on feedback or approvals. A December start means an indicative launch in late January, after the Christmas shutdown.',
+    'Approximately 3 to 4 weeks of build time. The build runs in January, after the Christmas shutdown, with an indicative launch in late January. The timeline pauses while we wait on feedback or approvals.')
+
+# ---- the cover logo loops, so it is not missed; the contents rail keeps the one-shot version
+rep('<img src="/proposals/DUCO/duco-logo.svg" alt="Duco" width="350" height="125" style="display:block;height:50px;width:auto;">',
+    '<img src="/proposals/DUCO/duco-logo-loop.svg" alt="Duco" width="350" height="125" style="display:block;height:50px;width:auto;">')
 
 print('problems:', len(problems))
 for pb in problems: print(' -', pb)
