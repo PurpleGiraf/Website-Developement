@@ -181,7 +181,20 @@
 
     // 5. Sitemap
     c.push(h1(SECTIONS[4]));
-    c.push(p('Twenty-two pages, one clear structure. The main menu runs Solutions, Industries, Testimonials, Insights, About Duco, Careers and Contact. Solutions splits into What we help with (Cyber security including Essential Eight, Cloud Azure and M365, ServiceNow including Domain Separation, Data and AI including Airia) and How we work with you (Managed IT services including Endpoint Foundation, ICT professional services, Resource augmentation, Strategic advisory). Every page is written and built as part of the fee, and you approve each one before it goes live.'));
+    c.push(p('Twenty-two pages, one clear structure. The main menu runs Solutions, Industries, Testimonials, Insights, About Duco, Careers and Contact. Every page is written and built as part of the fee, and you approve each one before it goes live.'));
+    c.push(h2('The main menu'));
+    c.push(table(['Solutions', 'What sits under it'], [
+      [cell('1. Cyber security', { bold: true }), bullets(['Advisory and governance: risk and maturity assessments, security review and roadmap', 'Framework alignment: Essential Eight and SMB1001', 'Essential Eight: its own page, and the hub for the Intune, ML2, Autopilot and LAPS articles', 'Managed security: Duco SOC and MDR with Arctic Wolf, managed risk, security awareness, concierge service', 'CISO service: executive-level cyber leadership without a permanent hire', 'Start with your devices, linking through to Endpoint Foundation'])],
+      [cell('2. Cloud, Azure and M365', { bold: true }), bullets(['Cloud assessments and advisory', 'Migration services', 'Optimisation and FinOps discovery', 'Managed infrastructure and MSA support', 'M365 services, including SharePoint'])],
+      [cell('3. ServiceNow', { bold: true }), bullets(['ServiceNow as a Service: one managed platform on subscription pricing, aimed at SMBs', 'Implementation', 'Advisory, platform reviews, strategy and roadmaps', 'Domain Separation: its own page, for multi-entity organisations, government and MSPs', 'Modules: IT service management, CRM, field services, operations management, asset management, AI and automation'])],
+      [cell('4. Data and AI', { bold: true }), bullets(['AI advisory and readiness assessment', 'Use case workshops and fast start build', 'Agent implementation', 'Data standardisation', 'AI monitoring and enterprise support', 'Airia: partner page'])],
+      [cell('5. Managed IT services', { bold: true }), bullets(['Endpoint and devices: managed endpoint, patching, Intune and Autopilot, hardware, deskside support', 'Endpoint Foundation: its own page, your productised Intune deployment', 'Identity and access: Microsoft Entra ID', 'Infrastructure and networks: design, MACD and port management, monitoring', 'Backup and recovery: managed backups'])],
+      [cell('6. ICT professional services', { bold: true }), bullets(['Project work', 'M365 and SharePoint', 'End-user devices, Intune and Autopilot', 'Networks and infrastructure', 'ICT roadmaps and strategy', 'Cyber security projects'])],
+      [cell('7. Resource augmentation', { bold: true }), bullets(['Short and long-term engagements', 'Microsoft, cloud, ServiceNow, cyber security and infrastructure specialists', 'Support desk and end-user compute', 'Solution architects and senior project managers', 'Cleared ICT resources'])],
+      [cell('8. Strategic advisory', { bold: true }), bullets(['A hub linking to the advisory offer in each area: ICT roadmaps, CISO service, ServiceNow strategy, AI readiness'])]
+    ], [120, '*']));
+    c.push(p('The rest of the menu: Industries, Testimonials (including case studies), Insights (articles, news and case studies), About Duco (including the team), Careers, and Contact (your current details and an enquiry form). The Our clients page is linked from Testimonials, About Duco and the home page logo strip. The footer carries LinkedIn, your contact details and the privacy policy. The home page opens with an FAQ.', { style: 'small' }));
+    c.push(h2('Every page we will build'));
     var rows = function () {
       return PAGES.map(function (pg) {
         return [cell(pg[0], { bold: true }), cell(pg[1]), bullets(pg[3]), cell(pg[2])];
