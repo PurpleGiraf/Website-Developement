@@ -288,7 +288,7 @@
     c.push(table(labels.map(function (l) { return l.label + ' (' + l.pct + ')'; }),
       [sched.map(function (v) { return cell(fmt(v), { bold: true, color: PURPLE, fontSize: 11 }); })],
       labels.map(function () { return '*'; })));
-    c.push(p('Third-party running costs (like domains and premium plugins) are paid directly by you, as is the Maison Neue web font licence if it is used. To start, we’ll need access to your hosting account or hosting provider. Care, hosting and ongoing support are billed monthly, with 30 days’ notice to cancel.', { style: 'small' }));
+    c.push(p('Third-party running costs (like domains and premium plugins) are paid directly by you, as is the Maison Neue web font licence if it is used. To start, we’ll need access to your hosting account or hosting provider. Care, hosting and ongoing support are billed monthly, with 60 days’ notice to cancel.', { style: 'small' }));
 
     // 10. Terms
     c.push(h1(SECTIONS[9]));
@@ -335,8 +335,8 @@
     c.push(ul(['Copy for your terms and conditions and privacy policy', 'All branding, images and video for the website, including logo files in vector format and your current icon set', 'Your existing service material for us to write the copy from', 'The logo animation file, if one exists, for the animated header and home page graphic', 'Access to your domain, hosting and existing website accounts (these stay in your name)', 'One person to consolidate website feedback, returned within 2 business days per review round', 'Technical review of the Essential Eight, Endpoint Foundation and Domain Separation pages by your subject matter experts']));
     c.push(h2('Billing'));
     c.push(ul(['Website projects are billed in ' + (labels.length === 3 ? 'three' : 'four') + ' parts: ' +
-      labels.map(function (l) { return l.pct + ' ' + l.label.toLowerCase(); }).join(', ') + '. Invoices are due within 7 days',
-      'Care, hosting and ongoing support are billed monthly, with 30 days’ notice to cancel']));
+      labels.map(function (l) { return l.pct + ' ' + l.label.toLowerCase(); }).join(', ') + '. Invoices are due within 14 days',
+      'Care, hosting and ongoing support are billed monthly, with 60 days’ notice to cancel']));
     c.push(h2('Typical running costs paid directly by you'));
     c.push(p('Indicative, so check current pricing: domain about $15 to $30 a year; premium plugins, budget $0 to $200 a month; Maison Neue web font licence, if used, quoted by the foundry. Card fees depend on your payment gateway.'));
     c.push({ text: [{ text: 'When you win, ' }, { text: 'we win.', color: MUTED }], bold: true, fontSize: 18, color: PURPLE, margin: [0, 24, 0, 0] });
